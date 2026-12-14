@@ -316,8 +316,10 @@
     function normalizeOrderCode(raw) {
       var code = String(raw || '').trim().replace(/^#+/, '').toUpperCase();
       if (!code) return '';
+      // Sửa lỗi bộ gõ Unikey biến dấu / thành | hoặc \
       code = code.replace(/[|\\]/g, '/');
-      var fullOrderMatch = code.match(/(\d{7,}(?:-\d+\/\d+)?)$/);
+      // Bắt trọn cụm mã đơn (giữ nguyên tiền tố như POUR-, AM-, hậu tố -01, -1/2, PM-1...)
+      var fullOrderMatch = code.match(/([A-Z0-9]+-[A-Z0-9\/-]+|[A-Z]*\d{5,}[A-Z0-9\/-]*)$/);
       if (fullOrderMatch) {
         return fullOrderMatch[1];
       }
