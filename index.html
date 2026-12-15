@@ -33,7 +33,7 @@
     .btn-sync { background: none; border: none; color: #2563eb; font-weight: 600; cursor: pointer; font-size: 11px; }
     .btn-sync:disabled { color: #94a3b8; cursor: not-allowed; }
 
-    /* Khung Camera nằm trên cùng để đúng tầm mắt khi cầm điện thoại */
+    /* Khung Camera */
     #cameraOverlay { display: none; margin-bottom: 10px; border: 2px solid #059669; border-radius: 8px; overflow: hidden; background: #000; position: relative; width: 100%; }
     #cameraView { width: 100%; min-height: 220px; }
     .scan-hint { color: #fef08a; font-size: 11px; text-align: center; padding: 5px; background: #1e293b; font-weight: 500; border-top: 1px solid #334155; }
@@ -67,7 +67,7 @@
     .btn-folder-link { background: #0284c7; color: #fff; text-decoration: none; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
     .btn-ai-download { background: #ea580c; color: #fff; text-decoration: none; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
     
-    /* Khung hiển thị thiết kế tự co giãn full màn hình */
+    /* Khung hiển thị thiết kế */
     .pdf-container { background: #fff; border-radius: 10px; border: 1px solid #cbd5e1; padding: 8px; width: 100%; height: calc(100vh - 20px); position: sticky; top: 10px; display: flex; flex-direction: column; }
     .pdf-toolbar { display: none; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 6px; flex-wrap: wrap; flex-shrink: 0; }
     .zoom-controls { display: flex; align-items: center; gap: 6px; }
@@ -87,7 +87,7 @@
     .file-pill:hover { background: #f1f5f9; }
     .file-pill.active { background: #2563eb; color: #ffffff; border-color: #1d4ed8; }
 
-    /* Thông báo hỗ trợ riêng cho file .AI ngoài Drive */
+    /* Thông báo hỗ trợ file .AI */
     .ai-notice-bar { display: none; align-items: center; justify-content: space-between; gap: 8px; background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; font-size: 12px; padding: 6px 10px; border-radius: 6px; margin-bottom: 6px; flex-shrink: 0; }
     
     .pdf-scroll-wrapper { flex: 1; min-height: 0; width: 100%; height: 100%; overflow: auto; -webkit-overflow-scrolling: touch; border-radius: 6px; background: #ffffff; position: relative; }
@@ -256,7 +256,6 @@
     var currentZoom = 100;
     var lastScanTimestamp = 0;
 
-    // Trạng thái danh sách nhiều file trong Folder hiện tại
     var currentFolderFiles = [];
     var currentFileIndex = 0;
 
@@ -313,12 +312,18 @@
       return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 900;
     }
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
+    }
+
     function normalizeOrderCode(raw) {
       var code = String(raw || '').trim().replace(/^#+/, '').toUpperCase();
       if (!code) return '';
-      // Sửa lỗi bộ gõ Unikey biến dấu / thành | hoặc \
       code = code.replace(/[|\\]/g, '/');
-      // Bắt trọn cụm mã đơn (giữ nguyên tiền tố như POUR-, AM-, hậu tố -01, -1/2, PM-1...)
       var fullOrderMatch = code.match(/([A-Z0-9]+-[A-Z0-9\/-]+|[A-Z]*\d{5,}[A-Z0-9\/-]*)$/);
       if (fullOrderMatch) {
         return fullOrderMatch[1];
@@ -656,12 +661,12 @@
       }
     }
 
-    // Hiển thị một URL thiết kế cụ thể vào khung xem bên phải
     function renderSingleFileUrl(fileUrl) {
       resetZoom();
       btnTabEl.href = fileUrl;
       btnTabEl.style.display = 'inline-block';
       btnToolbarFullEl.href = fileUrl;
+      btnToolbarFullEl.style.display = 'inline-flex';
       pdfToolbarEl.style.display = 'flex';
       pdfScrollWrapperEl.style.display = 'block';
       pdfEmptyEl.style.display = 'none';
@@ -692,7 +697,6 @@
       }
     }
 
-    // Cập nhật thanh chọn danh sách file trong Folder
     function updateMultiFileBar() {
       var total = currentFolderFiles.length;
       if (total <= 1) {
@@ -709,7 +713,7 @@
       for (var i = 0; i < total; i++) {
         var f = currentFolderFiles[i];
         var activeCls = (i === currentFileIndex) ? ' active' : '';
-        var safeName = String(f.name || ('File ' + (i + 1))).replace(/</g, '<').replace(/>/g, '>');
+        var safeName = escapeHtml(f.name || ('File ' + (i + 1)));
         pillsHtml += '<button class="file-pill' + activeCls + '" onclick="selectFolderFile(' + i + ')" title="' + safeName + '">' + (i + 1) + '. ' + safeName + '</button>';
       }
       multiFilePillsEl.innerHTML = pillsHtml;
@@ -734,7 +738,6 @@
       currentFolderFiles = Array.isArray(folderFiles) ? folderFiles : [];
       currentFileIndex = 0;
 
-      // Nếu là Folder Drive, hiện nút Mở Folder gốc trên thanh công cụ
       if (isFolder && origUrl && origUrl.indexOf('/folders/') !== -1) {
         btnOpenFolderEl.href = origUrl;
         btnOpenFolderEl.style.display = 'inline-flex';
@@ -753,6 +756,7 @@
         }
       } else {
         btnTabEl.style.display = 'none';
+        btnToolbarFullEl.style.display = 'none';
         pdfToolbarEl.style.display = isFolder ? 'flex' : 'none';
         multiFileBarEl.style.display = 'none';
         aiNoticeBarEl.style.display = 'none';
@@ -763,8 +767,8 @@
         designImageEl.removeAttribute('src');
         pdfEmptyEl.style.display = 'flex';
         pdfEmptyEl.innerHTML = isFolder
-          ? '<div style="font-size:40px;">📭</div><div style="color:#b91c1c;font-weight:600;">Thư mục Drive của đơn #' + orderCode + ' hiện đang trống (0 file).</div>'
-          : '<div style="font-size:40px;">⚠️</div><div style="color:#b91c1c;font-weight:600;">Đơn hàng #' + orderCode + ' chưa có link file thiết kế.</div>';
+          ? '<div style="font-size:40px;">📭</div><div style="color:#b91c1c;font-weight:600;">Thư mục Drive của đơn #' + escapeHtml(orderCode) + ' hiện đang trống (0 file).</div>'
+          : '<div style="font-size:40px;">⚠️</div><div style="color:#b91c1c;font-weight:600;">Đơn hàng #' + escapeHtml(orderCode) + ' chưa có link file thiết kế.</div>';
       }
     }
 
@@ -919,7 +923,7 @@
           aiNoticeBarEl.style.display = 'none';
           pdfScrollWrapperEl.style.display = 'none';
           pdfEmptyEl.style.display = 'flex';
-          pdfEmptyEl.innerHTML = '<div style="font-size:40px;">🔴</div><div style="color:#b91c1c;font-weight:600;">' + res.message + '</div>';
+          pdfEmptyEl.innerHTML = '<div style="font-size:40px;">🔴</div><div style="color:#b91c1c;font-weight:600;">' + escapeHtml(res.message) + '</div>';
           addHistory(cleanCode, '', null, false, [], false, '');
         }
 
@@ -1166,8 +1170,8 @@
       historyItems.forEach(function(item, idx) {
         var countBadge = (item.files && item.files.length > 1) ? (' <span style="color:#2563eb;font-weight:600;">[' + item.files.length + ' file]</span>') : '';
         html += '<div class="history-item">';
-        html += '<span>' + (item.success ? '🟢' : '🔴') + ' <b>#' + item.code + '</b>' + countBadge + ' <span style="color:#94a3b8">(' + item.time + ')</span></span>';
-        if (item.url) {
+        html += '<span>' + (item.success ? '🟢' : '🔴') + ' <b>#' + escapeHtml(item.code) + '</b>' + countBadge + ' <span style="color:#94a3b8">(' + escapeHtml(item.time) + ')</span></span>';
+        if (item.success) {
           html += '<button class="history-link" onclick="previewFromHistory(' + idx + ')">👁️ Xem</button>';
         } else {
           html += '<span style="color:#cbd5e1;">N/A</span>';
@@ -1202,8 +1206,8 @@
 
     function previewFromHistory(idx) {
       var item = historyItems[idx];
-      if (item && item.url) {
-        displayOrder(item.code, item.specs, item.url, true, item.files, item.isFolder, item.origUrl);
+      if (item && item.success) {
+        displayOrder(item.code, item.specs, item.url, Boolean(item.url), item.files, item.isFolder, item.origUrl);
         inputEl.focus();
       }
     }
