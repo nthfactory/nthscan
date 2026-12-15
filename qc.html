@@ -213,7 +213,7 @@
           <img src="nthfactory.png" alt="NTH Logo" class="header-logo" onerror="this.style.display='none'">
           <div class="header-text">
             <h1>NTH - QC & Tiến Độ <span style="font-size:10px; background:#059669; padding:2px 5px; border-radius:4px;">v3.3</span></h1>
-            <p>Soi thiết kế, Chốt nhanh & Check ngược công đoạn</p>
+            <p>Kiểm tra thiết kế, Chốt nhanh & Check ngược công đoạn</p>
           </div>
         </div>
       </div>
@@ -287,7 +287,7 @@
 
           <!-- CÔNG TẮC 3 CHẾ ĐỘ -->
           <div class="qc-mode-bar">
-            <button id="btnModeVerify" class="qc-mode-btn active-verify" onclick="setQcMode('verify')">🔍 Soi file & Chốt</button>
+            <button id="btnModeVerify" class="qc-mode-btn active-verify" onclick="setQcMode('verify')">🔍 Kiểm tra file & Chốt</button>
             <button id="btnModeTrack" class="qc-mode-btn" onclick="setQcMode('track')">📍 Check tiến độ</button>
             <button id="btnModeFast" class="qc-mode-btn" onclick="setQcMode('fast')">⚡ Chốt nhanh</button>
           </div>
@@ -315,7 +315,7 @@
             <button id="syncBtn" class="btn-sync" onclick="preloadRecentOrders(true)">🔄 Làm mới</button>
           </div>
 
-          <input type="text" id="orderInput" class="input-box" placeholder="Bắn mã Order để soi thiết kế & tiến độ..." autocomplete="off">
+          <input type="text" id="orderInput" class="input-box" placeholder="Bắn mã Order để Kiểm tra thiết kế & tiến độ..." autocomplete="off">
 
           <div class="btn-group">
             <button id="searchBtn" class="btn btn-primary" onclick="handleMainAction()">🔍 Kiểm tra</button>
@@ -392,7 +392,7 @@
 
         <div id="pdfEmptyState" class="pdf-empty">
           <div style="font-size: 40px;">🔎</div>
-          <div id="emptyStateText">Đăng nhập tài khoản bên trái, sau đó bắn mã vạch hoặc bấm <b>Quét mã</b> để soi bản vẽ và check tiến độ công đoạn.</div>
+          <div id="emptyStateText">Đăng nhập tài khoản bên trái, sau đó bắn mã vạch hoặc bấm <b>Quét mã</b> để kiểm tra Thiết kế và check tiến độ công đoạn.</div>
         </div>
 
         <div id="pdfScrollWrapper" class="pdf-scroll-wrapper" style="display:none;">
@@ -857,7 +857,7 @@
         liveBadge.style.display = 'none';
 
         inputEl.className = 'input-box';
-        inputEl.placeholder = 'Bắn mã Order để soi thiết kế & tiến độ...';
+        inputEl.placeholder = 'Bắn mã Order để kiểm tra thiết kế & tiến độ...';
         btnEl.className = 'btn btn-primary';
         btnEl.innerHTML = '🔍 Kiểm tra';
         document.getElementById('scanHintText').innerText = 'Đưa mã vạch / QR vào khung sáng';
@@ -972,14 +972,14 @@
       }
 
       if (qcMode === 'track') {
-        // Chỉ check ngược tiến độ, giữ camera mở để soi liên tiếp nhiều tem
+        // Chỉ check ngược tiến độ, giữ camera mở để kiểm tra liên tiếp nhiều tem
         activeOrderCode = cleanCode;
         checkOrderStageProgress(cleanCode);
         safeFocusInput();
         return;
       }
 
-      // Chế độ 1: Soi thiết kế + Check tiến độ + Nút chốt
+      // Chế độ 1: Kiểm tra thiết kế + Check tiến độ + Nút chốt
       if (isCameraRunning) stopCamera();
       runDesignLookup(cleanCode);
       checkOrderStageProgress(cleanCode);
@@ -1279,7 +1279,7 @@
         }
         html += '<div class="history-item">';
         html += '<span>' + (item.completed ? '✅' : (item.success ? '🟢' : '🔴')) + ' <b>#' + escapeHtml(item.code) + '</b>' + badge + '</span>';
-        html += '<button class="btn-sync" onclick="previewFromHistory(' + idx + ')">👁️ Soi file</button>';
+        html += '<button class="btn-sync" onclick="previewFromHistory(' + idx + ')">👁️ Kiểm tra file</button>';
         html += '</div>';
       });
       historyEl.innerHTML = html;
