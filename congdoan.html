@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>NTH - Báo Hoàn Thành Công Đoạn</title>
+  <title>NTH - Ghi Nhận Công Đoạn</title>
   <link rel="icon" type="image/png" href="nthfactory.png">
   <link rel="apple-touch-icon" href="nthfactory.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
@@ -22,6 +22,32 @@
 
     .card { background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border: 1px solid #cbd5e1; }
 
+    /* Màn hình đăng nhập / Thiết lập 1 lần */
+    .setup-title { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; color: #065f46; margin-bottom: 4px; }
+    .setup-desc { font-size: 12.5px; color: #475569; margin-bottom: 14px; line-height: 1.4; }
+    .field-group { margin-bottom: 12px; }
+    .field-label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    .select-box, .text-input {
+      width: 100%; padding: 11px 12px; font-size: 14px; border: 1.5px solid #cbd5e1;
+      border-radius: 8px; background: #f8fafc; color: #0f172a; font-weight: 600; outline: none;
+    }
+    .select-box:focus, .text-input:focus { border-color: #059669; background: #fff; }
+
+    /* Thanh hiển thị tài khoản đã đăng nhập */
+    .user-badge-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: #ecfdf5; border: 1.5px solid #6ee7b7; border-radius: 8px;
+      padding: 9px 12px; margin-bottom: 12px;
+    }
+    .user-info { display: flex; flex-direction: column; gap: 2px; }
+    .user-name-line { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; color: #064e3b; }
+    .user-stage-line { font-size: 12px; font-weight: 600; color: #047857; }
+    .btn-switch-user {
+      background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 6px;
+      padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .btn-switch-user:hover { background: #f1f5f9; }
+
     /* Camera */
     #cameraOverlay { display: none; margin-bottom: 12px; border: 2px solid #059669; border-radius: 8px; overflow: hidden; background: #000; }
     #cameraView { width: 100%; min-height: 220px; }
@@ -29,28 +55,20 @@
     .cam-controls { display: flex; gap: 6px; padding: 6px; background: #0f172a; }
     .cam-controls .btn { flex: 1; padding: 9px; font-size: 12px; }
 
-    /* Form cấu hình công đoạn */
-    .field-group { margin-bottom: 10px; }
-    .field-label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
-    .select-box, .text-input {
-      width: 100%; padding: 10px 12px; font-size: 14px; border: 1.5px solid #cbd5e1;
-      border-radius: 8px; background: #f8fafc; color: #0f172a; font-weight: 600; outline: none;
-    }
-    .select-box:focus, .text-input:focus { border-color: #059669; background: #fff; }
-
     /* Ô bắn mã Order */
     .order-input {
-      width: 100%; padding: 12px; font-size: 16px; border: 2px solid #059669;
+      width: 100%; padding: 13px 12px; font-size: 17px; border: 2px solid #059669;
       border-radius: 8px; outline: none; font-weight: 700; margin-bottom: 10px;
-      background: #ecfdf5; color: #064e3b;
+      background: #fff; color: #064e3b;
     }
-    .order-input:focus { box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2); background: #fff; }
+    .order-input:focus { box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2); }
 
     .btn-group { display: flex; gap: 8px; }
     .btn {
       padding: 12px 10px; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
       border: none; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
+    .btn-full { width: 100%; padding: 13px; font-size: 14px; }
     .btn-submit { flex: 1.3; background: #059669; color: #fff; }
     .btn-submit:hover { background: #047857; }
     .btn-camera { flex: 1.3; background: #2563eb; color: #fff; }
@@ -70,11 +88,11 @@
     .status-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
     .status-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
 
-    /* Lịch sử ghi nhận */
+    /* Lịch sử */
     .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .history-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 13px; color: #334155; text-transform: uppercase; }
     .btn-clear { background: none; border: none; color: #94a3b8; font-size: 11px; cursor: pointer; text-decoration: underline; }
-    #historyList { max-height: 320px; overflow-y: auto; }
+    #historyList { max-height: 300px; overflow-y: auto; }
     .history-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #f1f5f9; font-size: 12.5px; gap: 8px; }
     .history-item:last-child { border-bottom: none; }
     .badge-stage { background: #e0f2fe; color: #0369a1; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 700; }
@@ -90,25 +108,34 @@
       <div class="header-brand">
         <img src="nthfactory.png" alt="NTH Logo" class="header-logo" onerror="this.style.display='none'">
         <div class="header-text">
-          <h1>Ghi Nhận Công Đoạn</h1>
-          <p>Quét mã Order để báo hoàn thành về Sheet</p>
+          <h1>NTH - Báo Công Đoạn</h1>
+          <p>Quét mã Order ghi nhận hoàn thành</p>
         </div>
       </div>
     </div>
 
-    <div class="card">
-      <div id="cameraOverlay">
-        <div id="cameraView"></div>
-        <div class="scan-hint">Đưa mã vạch / QR vào khung sáng</div>
-        <div class="cam-controls">
-          <button id="flashBtn" class="btn btn-flash" style="display:none;" onclick="toggleFlash()">🔦 Bật đèn</button>
-          <button class="btn btn-danger" onclick="stopCamera()">✖ Đóng Cam</button>
-        </div>
+    <!-- MÀN HÌNH 1: CHỌN TÊN 1 LẦN DUY NHẤT -->
+    <div id="setupCard" class="card" style="display:none;">
+      <div class="setup-title">👋 Thiết lập tài khoản thao tác</div>
+      <div class="setup-desc">Chỉ cần chọn thông tin 1 lần trên máy này. Từ lần sau mở trang sẽ vào thẳng màn hình quét mã.</div>
+
+      <div class="field-group">
+        <label class="field-label" for="workerSelect">1. Chọn tên của bạn:</label>
+        <select id="workerSelect" class="select-box" onchange="toggleCustomWorkerInput()">
+          <option value="">-- Chọn nhân sự --</option>
+          <option value="Chiến">Đỗ Xuân Chiến</option>
+          <option value="Thu">Vũ Thị Thu (Tổ Custom)</option>
+          <option value="Hoài">Vũ Thị Thu Hoài (QC)</option>
+          <option value="Tuấn">Lê Anh Tuấn (Thiết kế)</option>
+          <option value="Đức">Trần Quang Đức (KHSX)</option>
+          <option value="OTHER">✏️ Nhập tên khác...</option>
+        </select>
+        <input type="text" id="customWorkerInput" class="text-input" style="display:none; margin-top:8px;" placeholder="Gõ họ tên của bạn...">
       </div>
 
       <div class="field-group">
-        <label class="field-label" for="stageSelect">1. Công đoạn hoàn thành:</label>
-        <select id="stageSelect" class="select-box" onchange="savePrefs()">
+        <label class="field-label" for="stageSelect">2. Công đoạn phụ trách mặc định:</label>
+        <select id="stageSelect" class="select-box">
           <option value="Thiết kế">🎨 Thiết kế</option>
           <option value="In UV">🖨️ In UV</option>
           <option value="Cắt Laser / CNC">✂️ Cắt Laser / CNC</option>
@@ -118,15 +145,29 @@
         </select>
       </div>
 
-      <div class="field-group">
-        <label class="field-label" for="workerInput">2. Người thao tác / Tổ:</label>
-        <input type="text" id="workerInput" class="text-input" placeholder="Nhập tên nhân sự hoặc tổ..." oninput="savePrefs()">
+      <button class="btn btn-submit btn-full" onclick="saveAccountProfile()">💾 Lưu & Bắt đầu quét mã</button>
+    </div>
+
+    <!-- MÀN HÌNH 2: MÀN HÌNH LÀM VIỆC CHÍNH (TỰ ĐỘNG MỞ TỪ LẦN SAU) -->
+    <div id="workCard" class="card" style="display:none;">
+      <div class="user-badge-bar">
+        <div class="user-info">
+          <div class="user-name-line" id="displayWorkerName">👤 ...</div>
+          <div class="user-stage-line" id="displayStageName">Công đoạn: ...</div>
+        </div>
+        <button class="btn-switch-user" onclick="openAccountSetup()">⚙️ Đổi người / Công đoạn</button>
       </div>
 
-      <div class="field-group" style="margin-bottom:0;">
-        <label class="field-label" for="orderInput">3. Quét hoặc nhập mã Order:</label>
-        <input type="text" id="orderInput" class="order-input" placeholder="Bắn mã vạch hoặc bấm Quét mã..." autofocus autocomplete="off">
+      <div id="cameraOverlay">
+        <div id="cameraView"></div>
+        <div class="scan-hint">Đưa mã vạch / QR vào khung sáng</div>
+        <div class="cam-controls">
+          <button id="flashBtn" class="btn btn-flash" style="display:none;" onclick="toggleFlash()">🔦 Bật đèn</button>
+          <button class="btn btn-danger" onclick="stopCamera()">✖ Đóng Cam</button>
+        </div>
       </div>
+
+      <input type="text" id="orderInput" class="order-input" placeholder="Bắn mã vạch hoặc bấm Quét mã..." autofocus autocomplete="off">
 
       <div class="btn-group">
         <button id="submitBtn" class="btn btn-submit" onclick="handleRecord()">✅ Ghi nhận</button>
@@ -140,9 +181,9 @@
       <div id="statusBanner" class="status-banner"></div>
     </div>
 
-    <div class="card">
+    <div id="historyCard" class="card" style="display:none;">
       <div class="history-header">
-        <div class="history-title">📋 Nhật ký đã ghi nhận trên máy này</div>
+        <div class="history-title">📋 Nhật ký đã ghi nhận</div>
         <button class="btn-clear" onclick="clearHistory()">Xóa</button>
       </div>
       <div id="historyList">
@@ -152,23 +193,26 @@
   </div>
 
   <script>
-    // DÁN LINK APPS SCRIPT MỚI TẠO Ở BƯỚC 1 VÀO ĐÂY:
-    var GAS_STAGE_URL = "https://script.google.com/macros/s/AKfycbysIfHagt9vEbogI_zrovUd5rZ9N_I6lIw9CrzeDQYCI8fW6qxVETAD9WT-EclBE0Ca/exec";
+    // DÁN LINK APPS SCRIPT CỦA BẠN VÀO ĐÂY:
+    var GAS_STAGE_URL = "DAN_LINK_WEB_APP_CUA_BAN_VAO_DAY";
 
-    var PREF_KEY = "nth_stage_test_prefs_v1";
+    var PROFILE_KEY = "nth_worker_account_v1";
     var HISTORY_KEY = "nth_stage_test_history_v1";
 
+    var currentProfile = null; // { worker: "...", stage: "..." }
+    var historyItems = [];
+    var lastScanTime = 0;
+
+    var setupCardEl = document.getElementById('setupCard');
+    var workCardEl = document.getElementById('workCard');
+    var historyCardEl = document.getElementById('historyCard');
     var inputEl = document.getElementById('orderInput');
     var submitBtnEl = document.getElementById('submitBtn');
     var snapBtnEl = document.getElementById('snapBtn');
     var flashBtnEl = document.getElementById('flashBtn');
     var statusEl = document.getElementById('statusBanner');
     var historyEl = document.getElementById('historyList');
-    var stageEl = document.getElementById('stageSelect');
-    var workerEl = document.getElementById('workerInput');
 
-    var historyItems = [];
-    var lastScanTime = 0;
     var html5QrCode = null;
     var isCameraRunning = false;
     var isScanLocked = false;
@@ -183,24 +227,89 @@
       Html5QrcodeSupportedFormats.DATA_MATRIX
     ];
 
-    // Khôi phục cấu hình công đoạn & tên người dùng
-    (function initPrefs() {
-      try {
-        var p = JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
-        if (p.stage) stageEl.value = p.stage;
-        if (p.worker) workerEl.value = p.worker;
-      } catch (e) {}
-    })();
-
-    function savePrefs() {
-      try {
-        localStorage.setItem(PREF_KEY, JSON.stringify({
-          stage: stageEl.value,
-          worker: workerEl.value
-        }));
-      } catch (e) {}
+    /* --- QUẢN LÝ TÀI KHOẢN NHÂN SỰ --- */
+    function toggleCustomWorkerInput() {
+      var sel = document.getElementById('workerSelect').value;
+      var customIn = document.getElementById('customWorkerInput');
+      if (sel === 'OTHER') {
+        customIn.style.display = 'block';
+        customIn.focus();
+      } else {
+        customIn.style.display = 'none';
+      }
     }
 
+    function saveAccountProfile() {
+      var sel = document.getElementById('workerSelect').value;
+      var customName = document.getElementById('customWorkerInput').value.trim();
+      var worker = (sel === 'OTHER') ? customName : sel;
+      var stage = document.getElementById('stageSelect').value;
+
+      if (!worker) {
+        alert('Vui lòng chọn hoặc nhập tên của bạn trước khi bắt đầu!');
+        return;
+      }
+
+      currentProfile = { worker: worker, stage: stage };
+      try {
+        localStorage.setItem(PROFILE_KEY, JSON.stringify(currentProfile));
+      } catch (e) {}
+
+      applyProfileToUI();
+    }
+
+    function openAccountSetup() {
+      if (isCameraRunning) stopCamera();
+      workCardEl.style.display = 'none';
+      historyCardEl.style.display = 'none';
+      setupCardEl.style.display = 'block';
+
+      if (currentProfile) {
+        var selEl = document.getElementById('workerSelect');
+        var customIn = document.getElementById('customWorkerInput');
+        var foundOption = false;
+        for (var i = 0; i < selEl.options.length; i++) {
+          if (selEl.options[i].value === currentProfile.worker) {
+            selEl.value = currentProfile.worker;
+            foundOption = true;
+            break;
+          }
+        }
+        if (!foundOption) {
+          selEl.value = 'OTHER';
+          customIn.style.display = 'block';
+          customIn.value = currentProfile.worker;
+        } else {
+          customIn.style.display = 'none';
+        }
+        document.getElementById('stageSelect').value = currentProfile.stage;
+      }
+    }
+
+    function applyProfileToUI() {
+      setupCardEl.style.display = 'none';
+      workCardEl.style.display = 'block';
+      historyCardEl.style.display = 'block';
+
+      document.getElementById('displayWorkerName').innerText = '👤 ' + currentProfile.worker;
+      document.getElementById('displayStageName').innerText = 'Công đoạn: ' + currentProfile.stage;
+      inputEl.focus();
+    }
+
+    // Kiểm tra ngay khi mở trang: Đã lưu tài khoản chưa?
+    (function bootstrapAccount() {
+      try {
+        var saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
+        if (saved && saved.worker && saved.stage) {
+          currentProfile = saved;
+          applyProfileToUI();
+          return;
+        }
+      } catch (e) {}
+      setupCardEl.style.display = 'block';
+    })();
+
+    /* --- XỬ LÝ MÃ ORDER & GỬI DỮ LIỆU --- */
     function normalizeOrderCode(raw) {
       var code = String(raw || '').trim().replace(/^#+/, '').toUpperCase();
       if (!code) return '';
@@ -237,6 +346,11 @@
     }
 
     function handleRecord() {
+      if (!currentProfile) {
+        openAccountSetup();
+        return;
+      }
+
       var now = Date.now();
       if (now - lastScanTime < 600) {
         inputEl.value = '';
@@ -256,12 +370,12 @@
       }
 
       lastScanTime = now;
-      var stage = stageEl.value;
-      var worker = workerEl.value.trim();
+      var stage = currentProfile.stage;
+      var worker = currentProfile.worker;
 
       submitBtnEl.disabled = true;
       submitBtnEl.innerHTML = '<span class="spinner"></span>';
-      showStatus('loading', '⏳ Đang gửi #' + cleanCode + ' (' + stage + ') về Sheet...');
+      showStatus('loading', '⏳ Đang gửi #' + cleanCode + ' (' + stage + ')...');
 
       var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
       var cbName = 'nthStageTest_' + Date.now();
@@ -274,7 +388,7 @@
         cleanup();
         submitBtnEl.disabled = false;
         submitBtnEl.innerHTML = '✅ Ghi nhận';
-        showStatus('error', '❌ Quá thời gian chờ mạng. Vui lòng thử lại!');
+        showStatus('error', '❌ Mạng phản hồi chậm. Vui lòng bắn lại!');
         inputEl.focus();
       }, 15000);
 
@@ -311,7 +425,7 @@
         cleanup();
         submitBtnEl.disabled = false;
         submitBtnEl.innerHTML = '✅ Ghi nhận';
-        showStatus('error', '❌ Không kết nối được Apps Script. Kiểm tra mạng hoặc quyền Deploy!');
+        showStatus('error', '❌ Lỗi kết nối tới Google Sheet!');
         inputEl.focus();
       };
 
