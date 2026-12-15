@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>NTH - Ghi Nhận Công Đoạn (v3.1)</title>
+  <title>NTH - Ghi Nhận Công Đoạn (v3.2)</title>
   <link rel="icon" type="image/png" href="nthfactory.png">
   <link rel="apple-touch-icon" href="nthfactory.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
@@ -35,31 +35,41 @@
     }
     .select-box:focus, .text-input:focus { border-color: #059669; background: #fff; }
 
-    /* Ô nhập mật khẩu có nút hiện/ẩn */
     .pass-wrapper { position: relative; display: flex; align-items: center; }
     .pass-wrapper .text-input { padding-right: 44px; letter-spacing: 1px; }
     .btn-toggle-pass {
       position: absolute; right: 8px; background: none; border: none;
       font-size: 16px; cursor: pointer; padding: 4px 6px; color: #64748b;
     }
-    .login-error {
-      display: none; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5;
-      border-radius: 7px; padding: 8px 10px; font-size: 12.5px; font-weight: 700; margin-bottom: 10px;
+    .msg-box {
+      display: none; border-radius: 7px; padding: 8px 10px; font-size: 12.5px; font-weight: 700; margin-bottom: 10px; line-height: 1.35;
     }
+    .msg-err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .msg-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
 
     /* Thẻ tài khoản đã đăng nhập */
     .user-badge-bar {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       background: #ecfdf5; border: 1.5px solid #6ee7b7; border-radius: 8px;
-      padding: 9px 12px; margin-bottom: 10px;
+      padding: 9px 10px; margin-bottom: 10px; flex-wrap: wrap;
     }
     .user-info { display: flex; flex-direction: column; gap: 2px; }
     .user-name-line { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; color: #064e3b; }
     .user-stage-line { font-size: 12px; font-weight: 600; color: #047857; }
-    .btn-switch-user {
+    .user-actions { display: flex; gap: 5px; }
+    .btn-mini {
       background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 6px;
-      padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      padding: 6px 8px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
+    .btn-mini:hover { background: #f1f5f9; }
+
+    /* Khung đổi mật khẩu */
+    .change-pass-box {
+      display: none; background: #f8fafc; border: 1.5px solid #93c5fd; border-radius: 8px;
+      padding: 12px; margin-bottom: 10px;
+    }
+    .change-pass-title { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: #1e3a8a; margin-bottom: 8px; }
+    .change-pass-actions { display: flex; gap: 8px; margin-top: 4px; }
 
     /* Thanh trạng thái đồng bộ ngầm */
     .queue-bar {
@@ -96,7 +106,7 @@
 
     .btn-group { display: flex; gap: 8px; }
     .btn {
-      padding: 12px 10px; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
+      padding: 11px 10px; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
       border: none; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
     .btn-full { width: 100%; padding: 13px; font-size: 14px; }
@@ -139,7 +149,7 @@
       <div class="header-brand">
         <img src="nthfactory.png" alt="NTH Logo" class="header-logo" onerror="this.style.display='none'">
         <div class="header-text">
-          <h1>NTH - Báo Công Đoạn <span style="font-size:10px; background:#059669; padding:2px 5px; border-radius:4px;">v3.1</span></h1>
+          <h1>NTH - Báo Công Đoạn <span style="font-size:10px; background:#059669; padding:2px 5px; border-radius:4px;">v3.2</span></h1>
           <p>Đăng nhập tài khoản & Quét liên tiếp</p>
         </div>
       </div>
@@ -164,7 +174,7 @@
         <label class="field-label" for="passwordInput">2. Mật khẩu:</label>
         <div class="pass-wrapper">
           <input type="password" id="passwordInput" class="text-input" placeholder="Nhập mật khẩu của bạn..." autocomplete="current-password">
-          <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility()" title="Hiện/Ẩn mật khẩu">👁️</button>
+          <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('passwordInput')" title="Hiện/Ẩn mật khẩu">👁️</button>
         </div>
       </div>
 
@@ -180,7 +190,7 @@
         </select>
       </div>
 
-      <div id="loginErrorBox" class="login-error"></div>
+      <div id="loginErrorBox" class="msg-box msg-err"></div>
 
       <button id="loginBtn" class="btn btn-submit btn-full" onclick="verifyAndLogin()">🔓 Đăng nhập & Bắt đầu quét</button>
     </div>
@@ -192,7 +202,38 @@
           <div class="user-name-line" id="displayWorkerName">👤 ...</div>
           <div class="user-stage-line" id="displayStageName">Công đoạn: ...</div>
         </div>
-        <button class="btn-switch-user" onclick="logoutAndSwitchUser()">🚪 Đăng xuất / Đổi</button>
+        <div class="user-actions">
+          <button class="btn-mini" onclick="openChangePassBox()">🔑 Đổi MK</button>
+          <button class="btn-mini" onclick="logoutAndSwitchUser()">🚪 Đăng xuất</button>
+        </div>
+      </div>
+
+      <!-- BẢNG ĐỔI MẬT KHẨU CÁ NHÂN -->
+      <div id="changePassBox" class="change-pass-box">
+        <div class="change-pass-title">🔑 Đổi mật khẩu tài khoản</div>
+        <div class="field-group" style="margin-bottom:8px;">
+          <div class="pass-wrapper">
+            <input type="password" id="oldPassInput" class="text-input" style="padding:9px 38px 9px 10px; font-size:13px;" placeholder="Nhập mật khẩu cũ...">
+            <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('oldPassInput')">👁️</button>
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:8px;">
+          <div class="pass-wrapper">
+            <input type="password" id="newPassInput" class="text-input" style="padding:9px 38px 9px 10px; font-size:13px;" placeholder="Nhập mật khẩu mới (tối thiểu 4 ký tự)...">
+            <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('newPassInput')">👁️</button>
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom:8px;">
+          <div class="pass-wrapper">
+            <input type="password" id="confirmPassInput" class="text-input" style="padding:9px 38px 9px 10px; font-size:13px;" placeholder="Nhập lại mật khẩu mới...">
+            <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('confirmPassInput')">👁️</button>
+          </div>
+        </div>
+        <div id="changePassMsg" class="msg-box"></div>
+        <div class="change-pass-actions">
+          <button id="saveNewPassBtn" class="btn btn-submit" style="flex:1; padding:9px; font-size:12px;" onclick="submitChangePassword()">💾 Lưu mật khẩu mới</button>
+          <button class="btn btn-snap" style="flex:0.6; padding:9px; font-size:12px;" onclick="closeChangePassBox()">Hủy</button>
+        </div>
       </div>
 
       <!-- THANH ĐỒNG BỘ NGẦM -->
@@ -312,7 +353,7 @@
     }
 
     function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function formatNowVi() {
@@ -322,9 +363,10 @@
         + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
     }
 
-    /* --- ĐĂNG NHẬP TÊN + MẬT KHẨU --- */
-    function togglePasswordVisibility() {
-      passwordInputEl.type = (passwordInputEl.type === 'password') ? 'text' : 'password';
+    /* --- ĐĂNG NHẬP & ĐỔI MẬT KHẨU --- */
+    function togglePasswordVisibility(inputId) {
+      var el = document.getElementById(inputId);
+      if (el) el.type = (el.type === 'password') ? 'text' : 'password';
     }
 
     passwordInputEl.addEventListener('keypress', function(e) {
@@ -404,10 +446,93 @@
       document.body.appendChild(s);
     }
 
+    function openChangePassBox() {
+      document.getElementById('oldPassInput').value = '';
+      document.getElementById('newPassInput').value = '';
+      document.getElementById('confirmPassInput').value = '';
+      var msgEl = document.getElementById('changePassMsg');
+      msgEl.style.display = 'none';
+      document.getElementById('changePassBox').style.display = 'block';
+      document.getElementById('oldPassInput').focus();
+    }
+
+    function closeChangePassBox() {
+      document.getElementById('changePassBox').style.display = 'none';
+      safeFocusInput();
+    }
+
+    function submitChangePassword() {
+      if (!currentProfile) return;
+      var oldP = document.getElementById('oldPassInput').value.trim();
+      var newP = document.getElementById('newPassInput').value.trim();
+      var confirmP = document.getElementById('confirmPassInput').value.trim();
+      var msgEl = document.getElementById('changePassMsg');
+      var saveBtn = document.getElementById('saveNewPassBtn');
+
+      msgEl.style.display = 'none';
+      if (!oldP) { msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ Vui lòng nhập mật khẩu cũ!'; msgEl.style.display = 'block'; return; }
+      if (newP.length < 4) { msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ Mật khẩu mới phải từ 4 ký tự trở lên!'; msgEl.style.display = 'block'; return; }
+      if (newP !== confirmP) { msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ Xác nhận mật khẩu mới chưa khớp!'; msgEl.style.display = 'block'; return; }
+
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = '<span class="spinner"></span> Đang lưu...';
+
+      var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
+      var cbName = 'nthChgPass_' + Date.now();
+      var s = document.createElement('script');
+      var finished = false;
+
+      var timer = setTimeout(function() {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = '💾 Lưu mật khẩu mới';
+        msgEl.className = 'msg-box msg-err';
+        msgEl.innerText = '❌ Mạng chậm, vui lòng bấm Lưu lại!';
+        msgEl.style.display = 'block';
+      }, 15000);
+
+      function cleanup() {
+        clearTimeout(timer);
+        delete window[cbName];
+        if (s.parentNode) s.parentNode.removeChild(s);
+      }
+
+      window[cbName] = function(res) {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = '💾 Lưu mật khẩu mới';
+
+        if (res && res.success) {
+          msgEl.className = 'msg-box msg-ok';
+          msgEl.innerText = '✅ ' + res.message;
+          msgEl.style.display = 'block';
+          setTimeout(closeChangePassBox, 1500);
+        } else {
+          msgEl.className = 'msg-box msg-err';
+          msgEl.innerText = '❌ ' + (res && res.message ? res.message : 'Lỗi đổi mật khẩu');
+          msgEl.style.display = 'block';
+        }
+      };
+
+      var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
+      s.src = cleanUrl + sep
+        + 'action=changePassword'
+        + '&worker=' + encodeURIComponent(currentProfile.worker)
+        + '&oldPass=' + encodeURIComponent(oldP)
+        + '&newPass=' + encodeURIComponent(newP)
+        + '&callback=' + cbName;
+      document.body.appendChild(s);
+    }
+
     function logoutAndSwitchUser() {
       if (isCameraRunning) stopCamera();
       currentProfile = null;
       try { localStorage.removeItem(PROFILE_KEY); } catch (e) {}
+      closeChangePassBox();
       workCardEl.style.display = 'none';
       historyCardEl.style.display = 'none';
       setupCardEl.style.display = 'block';
