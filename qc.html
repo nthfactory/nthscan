@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>NTH - QC Kiểm Tra & Quét Liên Tiếp (v3.2)</title>
+  <title>NTH - QC Kiểm Tra & Check Tiến Độ (v3.3)</title>
   <link rel="icon" type="image/png" href="nthfactory.png">
   <link rel="apple-touch-icon" href="nthfactory.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
@@ -15,7 +15,7 @@
     body { padding: 10px; }
 
     .main-layout { display: flex; gap: 12px; align-items: stretch; width: 100%; min-height: calc(100vh - 20px); }
-    .left-panel { width: 370px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; }
+    .left-panel { width: 375px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; }
     .right-panel { flex: 1; min-width: 0; width: 100%; display: flex; }
 
     /* Header */
@@ -27,7 +27,7 @@
 
     .card { background: #fff; border-radius: 10px; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); border: 1px solid #cbd5e1; width: 100%; }
 
-    /* Form đăng nhập Tên + Mật khẩu */
+    /* Form đăng nhập */
     .setup-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 12px; }
     .setup-title { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; color: #065f46; margin-bottom: 4px; }
     .setup-desc { font-size: 12px; color: #475569; margin-bottom: 10px; line-height: 1.4; }
@@ -39,13 +39,8 @@
     .select-box:focus, .text-input:focus { border-color: #059669; }
     .pass-wrapper { position: relative; display: flex; align-items: center; margin-bottom: 9px; }
     .pass-wrapper .text-input { margin-bottom: 0; padding-right: 40px; letter-spacing: 1px; }
-    .btn-toggle-pass {
-      position: absolute; right: 6px; background: none; border: none;
-      font-size: 16px; cursor: pointer; padding: 4px 6px; color: #64748b;
-    }
-    .msg-box {
-      display: none; border-radius: 6px; padding: 8px 10px; font-size: 12px; font-weight: 700; margin-bottom: 9px; line-height: 1.35;
-    }
+    .btn-toggle-pass { position: absolute; right: 6px; background: none; border: none; font-size: 16px; cursor: pointer; padding: 4px 6px; color: #64748b; }
+    .msg-box { display: none; border-radius: 6px; padding: 8px 10px; font-size: 12px; font-weight: 700; margin-bottom: 9px; line-height: 1.35; }
     .msg-err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .msg-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
 
@@ -58,31 +53,26 @@
     .user-name-line { font-family: 'Montserrat', sans-serif; font-size: 13.5px; font-weight: 700; color: #064e3b; }
     .user-stage-line { font-size: 11.5px; font-weight: 600; color: #047857; }
     .user-actions { display: flex; gap: 5px; }
-    .btn-mini {
-      background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 6px;
-      padding: 5px 8px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
+    .btn-mini { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 6px; padding: 5px 8px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 
     /* Khung đổi mật khẩu */
-    .change-pass-box {
-      display: none; background: #f8fafc; border: 1.5px solid #93c5fd; border-radius: 8px;
-      padding: 10px; margin-bottom: 8px;
-    }
+    .change-pass-box { display: none; background: #f8fafc; border: 1.5px solid #93c5fd; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
     .change-pass-title { font-family: 'Montserrat', sans-serif; font-size: 12.5px; font-weight: 700; color: #1e3a8a; margin-bottom: 8px; }
     .change-pass-actions { display: flex; gap: 6px; margin-top: 4px; }
 
-    /* Công tắc 2 chế độ QC */
+    /* Công tắc 3 chế độ QC */
     .qc-mode-bar {
-      display: flex; gap: 5px; background: #f1f5f9; padding: 4px; border-radius: 8px;
+      display: flex; gap: 4px; background: #f1f5f9; padding: 4px; border-radius: 8px;
       border: 1px solid #cbd5e1; margin-bottom: 8px;
     }
     .qc-mode-btn {
-      flex: 1; padding: 9px 6px; border: none; border-radius: 6px;
-      font-family: 'Montserrat', sans-serif; font-size: 11.5px; font-weight: 700;
+      flex: 1; padding: 8px 4px; border: none; border-radius: 6px;
+      font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700;
       cursor: pointer; background: transparent; color: #475569; transition: all 0.15s; line-height: 1.25;
     }
-    .qc-mode-btn.active-verify { background: #2563eb; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
-    .qc-mode-btn.active-fast { background: #059669; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+    .qc-mode-btn.active-verify { background: #2563eb; color: #fff; }
+    .qc-mode-btn.active-fast { background: #059669; color: #fff; }
+    .qc-mode-btn.active-track { background: #7c3aed; color: #fff; }
 
     /* Thanh trạng thái hàng đợi đồng bộ ngầm */
     .queue-bar {
@@ -95,15 +85,8 @@
     /* Camera */
     #cameraOverlay { display: none; margin-bottom: 8px; border: 3px solid #059669; border-radius: 8px; overflow: hidden; background: #000; position: relative; }
     #cameraView { width: 100%; min-height: 220px; }
-    .cam-live-badge {
-      position: absolute; top: 8px; left: 8px; z-index: 10;
-      background: rgba(5, 150, 105, 0.92); color: #fff; font-size: 11px; font-weight: 700;
-      padding: 4px 8px; border-radius: 5px;
-    }
-    .cam-flash-effect {
-      position: absolute; inset: 0; background: rgba(74, 222, 128, 0.35);
-      pointer-events: none; opacity: 0; transition: opacity 0.2s; z-index: 9;
-    }
+    .cam-live-badge { position: absolute; top: 8px; left: 8px; z-index: 10; background: rgba(5, 150, 105, 0.92); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 5px; }
+    .cam-flash-effect { position: absolute; inset: 0; background: rgba(74, 222, 128, 0.35); pointer-events: none; opacity: 0; transition: opacity 0.2s; z-index: 9; }
     .scan-hint { color: #fef08a; font-size: 11.5px; text-align: center; padding: 6px; background: #1e293b; font-weight: 700; }
     .cam-controls { display: flex; gap: 6px; padding: 6px; background: #0f172a; }
     .cam-controls .btn { flex: 1; padding: 9px; font-size: 12px; }
@@ -114,13 +97,14 @@
 
     /* Input & Nút quét */
     .input-box { width: 100%; padding: 11px 12px; font-size: 15px; border: 2px solid #2563eb; border-radius: 8px; outline: none; font-weight: 700; margin-bottom: 8px; }
-    .input-box:focus { box-shadow: 0 0 0 3px rgba(37,99,235,0.2); }
     .input-box.fast-input { border-color: #059669; background: #f0fdf4; color: #064e3b; }
+    .input-box.track-input { border-color: #7c3aed; background: #f5f3ff; color: #4c1d95; }
 
     .btn-group { display: flex; gap: 6px; width: 100%; }
     .btn { padding: 10px; font-family: 'Montserrat', sans-serif; font-size: 12.5px; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
     .btn-primary { flex: 1; background: #2563eb; color: #fff; }
     .btn-fast-submit { flex: 1; background: #059669; color: #fff; }
+    .btn-track-submit { flex: 1; background: #7c3aed; color: #fff; }
     .btn-camera { flex: 1.3; background: #0f766e; color: #fff; }
     .btn-snap { flex: 0.8; background: #e2e8f0; color: #1e293b; border: 1px solid #cbd5e1; }
     .btn-danger { background: #dc2626; color: #fff; }
@@ -128,20 +112,42 @@
     .btn-flash.active { background: #fef08a; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    /* Banner thông báo tức thì */
     .fast-toast {
       display: none; margin-top: 8px; padding: 10px 12px; border-radius: 8px;
       font-size: 13px; font-weight: 700; line-height: 1.35;
       background: #dcfce7; color: #166534; border: 2px solid #22c55e;
     }
 
-    /* KHỐI CHỐT HOÀN THÀNH SAU KHI SOI FILE (CHẾ ĐỘ 1) */
+    /* BẢNG LỘ TRÌNH TIẾN ĐỘ 6 CÔNG ĐOẠN (CHECK NGƯỢC MÃ) */
+    .progress-tracker-box {
+      display: none; margin-top: 10px; padding: 10px; border-radius: 9px;
+      background: #f8fafc; border: 1.5px solid #cbd5e1;
+    }
+    .tracker-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .tracker-title { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: #1e293b; }
+    .tracker-status-pill { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: #e2e8f0; color: #334155; }
+    .tracker-status-pill.has-data { background: #ede9fe; color: #5b21b6; }
+    .stage-steps-list { display: flex; flex-direction: column; gap: 5px; }
+    .stage-step-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 6px 8px; border-radius: 6px; font-size: 12px;
+      background: #fff; border: 1px solid #e2e8f0; color: #64748b;
+    }
+    .stage-step-row.done { background: #f0fdf4; border-color: #86efac; color: #14532d; font-weight: 600; }
+    .stage-step-row.latest { border: 1.5px solid #16a34a; box-shadow: 0 1px 3px rgba(22,163,74,0.12); }
+    .stage-step-meta { font-size: 11px; text-align: right; color: #15803d; }
+
+    /* KHỐI CHỐT HOÀN THÀNH */
     .signoff-box {
       display: none; margin-top: 10px; padding: 10px; border-radius: 9px;
       background: #f0fdf4; border: 2px solid #16a34a;
     }
     .signoff-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .signoff-code { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; color: #14532d; }
+    .dup-warn-banner {
+      display: none; background: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
+      font-size: 11.5px; font-weight: 700; padding: 6px 8px; border-radius: 6px; margin-bottom: 8px;
+    }
     .btn-complete-big {
       width: 100%; padding: 13px 12px; font-family: 'Montserrat', sans-serif; font-size: 13.5px; font-weight: 700;
       background: #16a34a; color: #fff; border: none; border-radius: 8px; cursor: pointer;
@@ -152,7 +158,7 @@
 
     /* Quy cách sản phẩm */
     .result-box { display: none; margin-top: 10px; }
-    .specs-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; font-size: 12.5px; line-height: 1.55; color: #334155; white-space: pre-wrap; font-weight: 500; max-height: 230px; overflow-y: auto; }
+    .specs-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; font-size: 12.5px; line-height: 1.55; color: #334155; white-space: pre-wrap; font-weight: 500; max-height: 210px; overflow-y: auto; }
 
     /* Khung hiển thị thiết kế bên phải */
     .pdf-container { background: #fff; border-radius: 10px; border: 1px solid #cbd5e1; padding: 8px; width: 100%; height: calc(100vh - 20px); position: sticky; top: 10px; display: flex; flex-direction: column; }
@@ -177,7 +183,7 @@
 
     .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .history-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12.5px; color: #334155; text-transform: uppercase; }
-    #historyList { max-height: 240px; overflow-y: auto; }
+    #historyList { max-height: 220px; overflow-y: auto; }
     .history-item { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid #f1f5f9; font-size: 12px; }
     .badge-ok { background: #dcfce7; color: #166534; padding: 2px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 700; }
     .badge-queue { background: #fef9c3; color: #854d0e; padding: 2px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 700; }
@@ -206,14 +212,14 @@
         <div class="header-brand">
           <img src="nthfactory.png" alt="NTH Logo" class="header-logo" onerror="this.style.display='none'">
           <div class="header-text">
-            <h1>NTH - QC & Công Đoạn <span style="font-size:10px; background:#059669; padding:2px 5px; border-radius:4px;">v3.2</span></h1>
-            <p>Đăng nhập tài khoản & Quét liên tiếp</p>
+            <h1>NTH - QC & Tiến Độ <span style="font-size:10px; background:#059669; padding:2px 5px; border-radius:4px;">v3.3</span></h1>
+            <p>Soi thiết kế, Chốt nhanh & Check ngược công đoạn</p>
           </div>
         </div>
       </div>
 
       <div class="card scan-card">
-        <!-- MÀN HÌNH ĐĂNG NHẬP TÊN + MẬT KHẨU -->
+        <!-- MÀN HÌNH ĐĂNG NHẬP -->
         <div id="setupBox" class="setup-box" style="display:none;">
           <div class="setup-title">🔐 Đăng nhập tài khoản QC / Nhân sự</div>
           <div class="setup-desc">Chọn tên và nhập mật khẩu cá nhân (chỉ cần đăng nhập 1 lần trên máy này).</div>
@@ -227,7 +233,7 @@
           <div class="field-label"><span>2. Mật khẩu:</span></div>
           <div class="pass-wrapper">
             <input type="password" id="passwordInput" class="text-input" placeholder="Nhập mật khẩu..." autocomplete="current-password">
-            <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('passwordInput')" title="Hiện/Ẩn mật khẩu">👁️</button>
+            <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('passwordInput')">👁️</button>
           </div>
 
           <div class="field-label"><span>3. Công đoạn thực hiện:</span></div>
@@ -241,13 +247,11 @@
           </select>
 
           <div id="loginErrorBox" class="msg-box msg-err"></div>
-
           <button id="loginBtn" class="btn btn-primary" style="width:100%; background:#059669; padding:11px;" onclick="verifyAndLogin()">🔓 Đăng nhập & Bắt đầu</button>
         </div>
 
-        <!-- KHU VỰC LÀM VIỆC SAU KHI ĐĂNG NHẬP -->
+        <!-- KHU VỰC LÀM VIỆC -->
         <div id="workSection" style="display:none;">
-          <!-- THẺ TÀI KHOẢN ĐÃ ĐĂNG NHẬP -->
           <div class="user-badge-bar">
             <div>
               <div class="user-name-line" id="displayWorkerName">👤 ...</div>
@@ -259,7 +263,7 @@
             </div>
           </div>
 
-          <!-- BẢNG ĐỔI MẬT KHẨU CÁ NHÂN -->
+          <!-- ĐỔI MẬT KHẨU -->
           <div id="changePassBox" class="change-pass-box">
             <div class="change-pass-title">🔑 Đổi mật khẩu tài khoản</div>
             <div class="pass-wrapper">
@@ -281,19 +285,20 @@
             </div>
           </div>
 
-          <!-- CÔNG TẮC 2 CHẾ ĐỘ -->
+          <!-- CÔNG TẮC 3 CHẾ ĐỘ -->
           <div class="qc-mode-bar">
-            <button id="btnModeVerify" class="qc-mode-btn active-verify" onclick="setQcMode('verify')">🔍 Soi thiết kế rồi chốt</button>
-            <button id="btnModeFast" class="qc-mode-btn" onclick="setQcMode('fast')">⚡ Quét nhanh liên tiếp</button>
+            <button id="btnModeVerify" class="qc-mode-btn active-verify" onclick="setQcMode('verify')">🔍 Soi file & Chốt</button>
+            <button id="btnModeTrack" class="qc-mode-btn" onclick="setQcMode('track')">📍 Check tiến độ</button>
+            <button id="btnModeFast" class="qc-mode-btn" onclick="setQcMode('fast')">⚡ Chốt nhanh</button>
           </div>
 
-          <!-- THANH ĐỒNG BỘ NGẦM LÊN SHEET -->
+          <!-- THANH ĐỒNG BỘ NGẦM -->
           <div id="queueStatusBar" class="queue-bar">
             <span id="queueStatusText">☁️ Sẵn sàng ghi nhận tức thì</span>
             <button type="button" class="btn-sync" onclick="flushSyncQueue(true)">Đẩy ngay</button>
           </div>
 
-          <!-- CAMERA QUÉT LIÊN TỤC -->
+          <!-- CAMERA -->
           <div id="cameraOverlay">
             <div id="camLiveBadge" class="cam-live-badge">🔁 Đang mở quét liên tiếp</div>
             <div id="camFlashEffect" class="cam-flash-effect"></div>
@@ -310,7 +315,7 @@
             <button id="syncBtn" class="btn-sync" onclick="preloadRecentOrders(true)">🔄 Làm mới</button>
           </div>
 
-          <input type="text" id="orderInput" class="input-box" placeholder="Bắn mã Order hoặc bấm Quét mã..." autocomplete="off">
+          <input type="text" id="orderInput" class="input-box" placeholder="Bắn mã Order để soi thiết kế & tiến độ..." autocomplete="off">
 
           <div class="btn-group">
             <button id="searchBtn" class="btn btn-primary" onclick="handleMainAction()">🔍 Kiểm tra</button>
@@ -321,15 +326,24 @@
           <input type="file" id="nativeCameraInput" accept="image/*" style="display:none;" onchange="handleNativePhoto(event)">
           <div id="fileScanReader" style="display:none;"></div>
 
-          <!-- THÔNG BÁO TỨC THÌ KHI QUÉT NHANH -->
           <div id="fastToast" class="fast-toast"></div>
 
-          <!-- KHỐI CHỐT HOÀN THÀNH SAU KHI SOI FILE (CHẾ ĐỘ 1) -->
+          <!-- BẢNG LỘ TRÌNH 6 CÔNG ĐOẠN (CHECK NGƯỢC MÃ ĐANG Ở ĐÂU) -->
+          <div id="progressTrackerBox" class="progress-tracker-box">
+            <div class="tracker-header">
+              <span class="tracker-title" id="trackerOrderTitle">📍 Tiến độ đơn #...</span>
+              <span class="tracker-status-pill" id="trackerSummaryPill">Đang tải...</span>
+            </div>
+            <div id="stageStepsList" class="stage-steps-list"></div>
+          </div>
+
+          <!-- KHỐI CHỐT HOÀN THÀNH -->
           <div id="signoffBox" class="signoff-box">
             <div class="signoff-header">
               <span class="signoff-code" id="signoffOrderLabel">Đơn: #...</span>
               <a id="btnNewTab" href="#" target="_blank" class="btn-tab" style="display:none;">↗ Tab riêng</a>
             </div>
+            <div id="dupWarnBanner" class="dup-warn-banner"></div>
             <button id="btnCompleteStage" class="btn-complete-big" onclick="confirmStageComplete()">
               ✅ ĐẠT QC — CHỐT HOÀN THÀNH
             </button>
@@ -378,7 +392,7 @@
 
         <div id="pdfEmptyState" class="pdf-empty">
           <div style="font-size: 40px;">🔎</div>
-          <div id="emptyStateText">Đăng nhập tài khoản bên trái, sau đó bắn mã vạch hoặc bấm <b>Quét mã</b> để soi bản vẽ và chốt công đoạn.</div>
+          <div id="emptyStateText">Đăng nhập tài khoản bên trái, sau đó bắn mã vạch hoặc bấm <b>Quét mã</b> để soi bản vẽ và check tiến độ công đoạn.</div>
         </div>
 
         <div id="pdfScrollWrapper" class="pdf-scroll-wrapper" style="display:none;">
@@ -399,11 +413,21 @@
     var GAS_STAGE_URL = "https://script.google.com/macros/s/AKfycbysIfHagt9vEbogI_zrovUd5rZ9N_I6lIw9CrzeDQYCI8fW6qxVETAD9WT-EclBE0Ca/exec";
 
     var PROFILE_KEY = "nth_qc_auth_v3";
-    var QC_MODE_KEY = "nth_qc_scan_mode_v1";
+    var QC_MODE_KEY = "nth_qc_scan_mode_v2";
     var STAFF_CACHE_KEY = "nth_staff_list_cache_v1";
     var HISTORY_STORAGE_KEY = "nth_qc_history_v1";
     var SYNC_QUEUE_KEY = "nth_qc_sync_queue_v1";
     var PRELOAD_STORAGE_KEY = "nth_scan_preload_tracuu_v1";
+
+    // 6 công đoạn chuẩn theo thứ tự chuyền sản xuất
+    var PRODUCTION_STAGES = [
+      { key: "Thiết kế", icon: "🎨" },
+      { key: "In UV", icon: "🖨️" },
+      { key: "Cắt Laser / CNC", icon: "✂️" },
+      { key: "Gia công / Lắp ráp", icon: "🛠️" },
+      { key: "QC Kiểm tra", icon: "🔎" },
+      { key: "Đóng gói / Xuất kho", icon: "📦" }
+    ];
 
     var FALLBACK_STAFF = [
       { name: "Vũ Thị Thu Hoài", dept: "QC Chất lượng", defaultStage: "QC Kiểm tra" },
@@ -415,7 +439,7 @@
       { name: "Trần Quang Đức", dept: "KHSX / Kho", defaultStage: "Đóng gói / Xuất kho" }
     ];
 
-    var qcMode = "verify";
+    var qcMode = "verify"; // 'verify' | 'track' | 'fast'
     var staffDirectory = [];
     var currentProfile = null;
     var activeOrderCode = "";
@@ -450,8 +474,13 @@
     var queueStatusBarEl = document.getElementById('queueStatusBar');
     var queueStatusTextEl = document.getElementById('queueStatusText');
     var fastToastEl = document.getElementById('fastToast');
+    var trackerBoxEl = document.getElementById('progressTrackerBox');
+    var trackerTitleEl = document.getElementById('trackerOrderTitle');
+    var trackerPillEl = document.getElementById('trackerSummaryPill');
+    var stageStepsListEl = document.getElementById('stageStepsList');
     var signoffBoxEl = document.getElementById('signoffBox');
     var signoffLabelEl = document.getElementById('signoffOrderLabel');
+    var dupWarnEl = document.getElementById('dupWarnBanner');
     var btnCompleteEl = document.getElementById('btnCompleteStage');
     var signoffFbEl = document.getElementById('signoffFeedback');
     var resultEl = document.getElementById('resultBox');
@@ -488,16 +517,13 @@
     function isMobileDevice() {
       return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 900;
     }
-
     function safeFocusInput() {
       if (isMobileDevice() || isCameraRunning || !currentProfile) return;
       try { inputEl.focus(); } catch (e) {}
     }
-
     function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(str || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
     }
-
     function formatNowVi() {
       var d = new Date();
       var pad = function(n) { return n < 10 ? '0' + n : n; };
@@ -505,20 +531,101 @@
         + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
     }
 
+    /* --- CHECK NGƯỢC LỘ TRÌNH TIẾN ĐỘ CÔNG ĐOẠN --- */
+    function checkOrderStageProgress(orderCode) {
+      trackerBoxEl.style.display = 'block';
+      trackerTitleEl.innerText = '📍 Tiến độ đơn #' + orderCode;
+      trackerPillEl.className = 'tracker-status-pill';
+      trackerPillEl.innerText = '⏳ Đang tra cứu Sheet...';
+      dupWarnEl.style.display = 'none';
+
+      // Vẽ khung chờ 6 công đoạn trước
+      renderStageProgressSteps([], '', orderCode);
+
+      var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
+      var cbName = 'nthCheckProg_' + Date.now();
+      var s = document.createElement('script');
+
+      window[cbName] = function(res) {
+        delete window[cbName];
+        if (s.parentNode) s.parentNode.removeChild(s);
+
+        if (res && res.success) {
+          var logs = Array.isArray(res.logs) ? res.logs : [];
+          // Gộp thêm các đơn vừa quét trong hàng đợi cục bộ chưa kịp đẩy lên Sheet
+          syncQueue.forEach(function(q) {
+            if (q.code === orderCode) {
+              logs.push({ time: q.ts, stage: q.stage, worker: q.worker + ' (vừa quét)', status: 'Đã hoàn thành' });
+            }
+          });
+
+          var latestStage = logs.length > 0 ? logs[logs.length - 1].stage : '';
+          if (latestStage) {
+            trackerPillEl.className = 'tracker-status-pill has-data';
+            trackerPillEl.innerText = '✅ Mới nhất: ' + latestStage;
+          } else {
+            trackerPillEl.className = 'tracker-status-pill';
+            trackerPillEl.innerText = '⚪ Chưa ghi nhận công đoạn nào';
+          }
+
+          renderStageProgressSteps(logs, latestStage, orderCode);
+        } else {
+          trackerPillEl.innerText = '⚠️ Không tải được tiến độ';
+        }
+      };
+
+      s.onerror = function() {
+        delete window[cbName];
+        if (s.parentNode) s.parentNode.removeChild(s);
+        trackerPillEl.innerText = '⚠️ Lỗi mạng khi check tiến độ';
+      };
+
+      var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
+      s.src = cleanUrl + sep + 'action=checkProgress&code=' + encodeURIComponent(orderCode) + '&callback=' + cbName;
+      document.body.appendChild(s);
+    }
+
+    function renderStageProgressSteps(logs, latestStage, orderCode) {
+      // Map công đoạn -> bản ghi mới nhất của công đoạn đó
+      var stageMap = {};
+      logs.forEach(function(item) {
+        stageMap[item.stage] = item;
+      });
+
+      var html = '';
+      PRODUCTION_STAGES.forEach(function(st) {
+        var record = stageMap[st.key];
+        if (record) {
+          var isLatest = (st.key === latestStage) ? ' latest' : '';
+          html += '<div class="stage-step-row done' + isLatest + '">';
+          html += '<span>✅ ' + st.icon + ' <b>' + escapeHtml(st.key) + '</b></span>';
+          html += '<span class="stage-step-meta">' + escapeHtml(record.worker) + '<br>' + escapeHtml(record.time) + '</span>';
+          html += '</div>';
+        } else {
+          html += '<div class="stage-step-row">';
+          html += '<span>⬜ ' + st.icon + ' ' + escapeHtml(st.key) + '</span>';
+          html += '<span style="font-size:11px; color:#94a3b8;">Chưa xong</span>';
+          html += '</div>';
+        }
+      });
+      stageStepsListEl.innerHTML = html;
+
+      // Cảnh báo nếu công đoạn hiện tại của tài khoản đã được chốt trước đó rồi
+      if (currentProfile && stageMap[currentProfile.stage] && activeOrderCode === orderCode) {
+        var prevRec = stageMap[currentProfile.stage];
+        dupWarnEl.style.display = 'block';
+        dupWarnEl.innerText = '⚠️ Lưu ý: Đơn #' + orderCode + ' đã được [' + prevRec.worker + '] chốt xong "' + currentProfile.stage + '" lúc ' + prevRec.time + '!';
+      }
+    }
+
     /* --- ĐĂNG NHẬP & ĐỔI MẬT KHẨU --- */
     function togglePasswordVisibility(inputId) {
       var el = document.getElementById(inputId);
       if (el) el.type = (el.type === 'password') ? 'text' : 'password';
     }
+    passwordInputEl.addEventListener('keypress', function(e) { if (e.key === 'Enter') verifyAndLogin(); });
 
-    passwordInputEl.addEventListener('keypress', function(e) {
-      if (e.key === 'Enter') verifyAndLogin();
-    });
-
-    function showLoginError(msg) {
-      loginErrorEl.style.display = 'block';
-      loginErrorEl.innerText = '❌ ' + msg;
-    }
+    function showLoginError(msg) { loginErrorEl.style.display = 'block'; loginErrorEl.innerText = '❌ ' + msg; }
 
     function verifyAndLogin() {
       loginErrorEl.style.display = 'none';
@@ -530,7 +637,7 @@
       if (!password) { showLoginError('Vui lòng nhập mật khẩu!'); passwordInputEl.focus(); return; }
 
       loginBtnEl.disabled = true;
-      loginBtnEl.innerHTML = '<span class="spinner"></span> Đang kiểm tra mật khẩu...';
+      loginBtnEl.innerHTML = '<span class="spinner"></span> Đang kiểm tra...';
 
       var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
       var cbName = 'nthQcLoginCb_' + Date.now();
@@ -539,25 +646,17 @@
 
       var timer = setTimeout(function() {
         if (finished) return;
-        finished = true;
-        cleanup();
-        loginBtnEl.disabled = false;
-        loginBtnEl.innerHTML = '🔓 Đăng nhập & Bắt đầu';
+        finished = true; cleanup();
+        loginBtnEl.disabled = false; loginBtnEl.innerHTML = '🔓 Đăng nhập & Bắt đầu';
         showLoginError('Mạng phản hồi chậm. Vui lòng bấm Đăng nhập lại!');
       }, 15000);
 
-      function cleanup() {
-        clearTimeout(timer);
-        delete window[cbName];
-        if (s.parentNode) s.parentNode.removeChild(s);
-      }
+      function cleanup() { clearTimeout(timer); delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s); }
 
       window[cbName] = function(res) {
         if (finished) return;
-        finished = true;
-        cleanup();
-        loginBtnEl.disabled = false;
-        loginBtnEl.innerHTML = '🔓 Đăng nhập & Bắt đầu';
+        finished = true; cleanup();
+        loginBtnEl.disabled = false; loginBtnEl.innerHTML = '🔓 Đăng nhập & Bắt đầu';
 
         if (res && res.success) {
           currentProfile = { worker: worker, stage: stage, loggedInAt: Date.now() };
@@ -570,21 +669,8 @@
         }
       };
 
-      s.onerror = function() {
-        if (finished) return;
-        finished = true;
-        cleanup();
-        loginBtnEl.disabled = false;
-        loginBtnEl.innerHTML = '🔓 Đăng nhập & Bắt đầu';
-        showLoginError('Không kết nối được tới máy chủ Google Sheet!');
-      };
-
       var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
-      s.src = cleanUrl + sep
-        + 'action=login'
-        + '&worker=' + encodeURIComponent(worker)
-        + '&password=' + encodeURIComponent(password)
-        + '&callback=' + cbName;
+      s.src = cleanUrl + sep + 'action=login&worker=' + encodeURIComponent(worker) + '&password=' + encodeURIComponent(password) + '&callback=' + cbName;
       document.body.appendChild(s);
     }
 
@@ -594,13 +680,8 @@
       document.getElementById('confirmPassInput').value = '';
       document.getElementById('changePassMsg').style.display = 'none';
       document.getElementById('changePassBox').style.display = 'block';
-      document.getElementById('oldPassInput').focus();
     }
-
-    function closeChangePassBox() {
-      document.getElementById('changePassBox').style.display = 'none';
-      safeFocusInput();
-    }
+    function closeChangePassBox() { document.getElementById('changePassBox').style.display = 'none'; safeFocusInput(); }
 
     function submitChangePassword() {
       if (!currentProfile) return;
@@ -611,61 +692,27 @@
       var saveBtn = document.getElementById('saveNewPassBtn');
 
       msgEl.style.display = 'none';
-      if (!oldP) { msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ Vui lòng nhập mật khẩu cũ!'; msgEl.style.display = 'block'; return; }
-      if (newP.length < 4) { msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ Mật khẩu mới phải từ 4 ký tự trở lên!'; msgEl.style.display = 'block'; return; }
-      if (newP !== confirmP) { msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ Xác nhận mật khẩu mới chưa khớp!'; msgEl.style.display = 'block'; return; }
+      if (!oldP) { msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ Nhập mật khẩu cũ!'; msgEl.style.display = 'block'; return; }
+      if (newP.length < 4) { msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ Mật khẩu mới tối thiểu 4 ký tự!'; msgEl.style.display = 'block'; return; }
+      if (newP !== confirmP) { msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ Mật khẩu mới không khớp!'; msgEl.style.display = 'block'; return; }
 
-      saveBtn.disabled = true;
-      saveBtn.innerHTML = '<span class="spinner"></span> Đang lưu...';
+      saveBtn.disabled = true; saveBtn.innerHTML = '<span class="spinner"></span>';
 
       var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
       var cbName = 'nthQcChgPass_' + Date.now();
       var s = document.createElement('script');
-      var finished = false;
-
-      var timer = setTimeout(function() {
-        if (finished) return;
-        finished = true;
-        cleanup();
-        saveBtn.disabled = false;
-        saveBtn.innerHTML = '💾 Lưu MK mới';
-        msgEl.className = 'msg-box msg-err';
-        msgEl.innerText = '❌ Mạng chậm, vui lòng bấm Lưu lại!';
-        msgEl.style.display = 'block';
-      }, 15000);
-
-      function cleanup() {
-        clearTimeout(timer);
-        delete window[cbName];
-        if (s.parentNode) s.parentNode.removeChild(s);
-      }
-
       window[cbName] = function(res) {
-        if (finished) return;
-        finished = true;
-        cleanup();
-        saveBtn.disabled = false;
-        saveBtn.innerHTML = '💾 Lưu MK mới';
-
+        delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s);
+        saveBtn.disabled = false; saveBtn.innerHTML = '💾 Lưu MK mới';
         if (res && res.success) {
-          msgEl.className = 'msg-box msg-ok';
-          msgEl.innerText = '✅ ' + res.message;
-          msgEl.style.display = 'block';
+          msgEl.className = 'msg-box msg-ok'; msgEl.innerText = '✅ ' + res.message; msgEl.style.display = 'block';
           setTimeout(closeChangePassBox, 1500);
         } else {
-          msgEl.className = 'msg-box msg-err';
-          msgEl.innerText = '❌ ' + (res && res.message ? res.message : 'Lỗi đổi mật khẩu');
-          msgEl.style.display = 'block';
+          msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ ' + (res && res.message ? res.message : 'Lỗi đổi MK'); msgEl.style.display = 'block';
         }
       };
-
       var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
-      s.src = cleanUrl + sep
-        + 'action=changePassword'
-        + '&worker=' + encodeURIComponent(currentProfile.worker)
-        + '&oldPass=' + encodeURIComponent(oldP)
-        + '&newPass=' + encodeURIComponent(newP)
-        + '&callback=' + cbName;
+      s.src = cleanUrl + sep + 'action=changePassword&worker=' + encodeURIComponent(currentProfile.worker) + '&oldPass=' + encodeURIComponent(oldP) + '&newPass=' + encodeURIComponent(newP) + '&callback=' + cbName;
       document.body.appendChild(s);
     }
 
@@ -692,20 +739,12 @@
       setQcMode(qcMode);
     }
 
-    /* --- HÀNG ĐỢI GOM LÔ ĐỒNG BỘ NGẦM --- */
+    /* --- HÀNG ĐỢI ĐỒNG BỘ NGẦM --- */
     function loadSyncQueue() {
-      try {
-        var saved = JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY) || '[]');
-        if (Array.isArray(saved)) syncQueue = saved;
-      } catch (e) {}
+      try { var saved = JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY) || '[]'); if (Array.isArray(saved)) syncQueue = saved; } catch (e) {}
       updateQueueUI();
     }
-
-    function saveSyncQueue() {
-      try { localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(syncQueue)); } catch (e) {}
-      updateQueueUI();
-    }
-
+    function saveSyncQueue() { try { localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(syncQueue)); } catch (e) {} updateQueueUI(); }
     function updateQueueUI() {
       if (syncQueue.length === 0) {
         queueStatusBarEl.className = 'queue-bar';
@@ -719,19 +758,11 @@
     function enqueueStageCompletion(orderCode, preserveExistingHistory) {
       if (!currentProfile) { logoutAndSwitchUser(); return; }
       var ts = formatNowVi();
-      syncQueue.push({
-        id: Date.now() + '_' + Math.random().toString(36).substr(2, 5),
-        code: orderCode,
-        stage: currentProfile.stage,
-        worker: currentProfile.worker,
-        ts: ts
-      });
+      syncQueue.push({ id: Date.now() + '_' + Math.random().toString(36).substr(2, 5), code: orderCode, stage: currentProfile.stage, worker: currentProfile.worker, ts: ts });
       saveSyncQueue();
 
       if (preserveExistingHistory) {
-        historyItems.forEach(function(h) {
-          if (h.code === orderCode) { h.completed = true; h.synced = false; }
-        });
+        historyItems.forEach(function(h) { if (h.code === orderCode) { h.completed = true; h.synced = false; } });
         try { localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyItems)); } catch (e) {}
         renderHistory();
       } else {
@@ -739,20 +770,12 @@
       }
 
       if (batchDebounceTimer) clearTimeout(batchDebounceTimer);
-      batchDebounceTimer = setTimeout(function() {
-        flushSyncQueue(false);
-      }, 1200);
+      batchDebounceTimer = setTimeout(function() { flushSyncQueue(false); }, 1200);
     }
 
     function flushSyncQueue(isManual) {
-      if (isSyncingQueue) return;
-      if (syncQueue.length === 0) {
-        if (isManual) updateQueueUI();
-        return;
-      }
-
-      isSyncingQueue = true;
-      updateQueueUI();
+      if (isSyncingQueue || syncQueue.length === 0) { if (isManual) updateQueueUI(); return; }
+      isSyncingQueue = true; updateQueueUI();
 
       var batch = syncQueue.slice(0, 30);
       var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
@@ -760,105 +783,84 @@
       var s = document.createElement('script');
       var finished = false;
 
-      var timer = setTimeout(function() {
-        if (finished) return;
-        finished = true;
-        cleanup();
-        isSyncingQueue = false;
-        updateQueueUI();
-      }, 15000);
-
-      function cleanup() {
-        clearTimeout(timer);
-        delete window[cbName];
-        if (s.parentNode) s.parentNode.removeChild(s);
-      }
+      var timer = setTimeout(function() { if (finished) return; finished = true; cleanup(); isSyncingQueue = false; updateQueueUI(); }, 15000);
+      function cleanup() { clearTimeout(timer); delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s); }
 
       window[cbName] = function(res) {
         if (finished) return;
-        finished = true;
-        cleanup();
-        isSyncingQueue = false;
-
+        finished = true; cleanup(); isSyncingQueue = false;
         if (res && res.success) {
-          var sentIds = {};
-          var sentCodes = {};
-          batch.forEach(function(item) {
-            sentIds[item.id] = true;
-            sentCodes[item.code] = true;
-          });
+          var sentIds = {}, sentCodes = {};
+          batch.forEach(function(item) { sentIds[item.id] = true; sentCodes[item.code] = true; });
           syncQueue = syncQueue.filter(function(item) { return !sentIds[item.id]; });
           saveSyncQueue();
-
-          historyItems.forEach(function(h) {
-            if (sentCodes[h.code]) h.synced = true;
-          });
+          historyItems.forEach(function(h) { if (sentCodes[h.code]) h.synced = true; });
           try { localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyItems)); } catch (e) {}
           renderHistory();
-
-          if (syncQueue.length > 0) {
-            setTimeout(function() { flushSyncQueue(false); }, 300);
-          }
-        } else {
-          updateQueueUI();
-        }
+          if (syncQueue.length > 0) setTimeout(function() { flushSyncQueue(false); }, 300);
+        } else { updateQueueUI(); }
       };
 
-      s.onerror = function() {
-        if (finished) return;
-        finished = true;
-        cleanup();
-        isSyncingQueue = false;
-        updateQueueUI();
-      };
-
-      var payload = batch.map(function(b) {
-        return { code: b.code, stage: b.stage, worker: b.worker, ts: b.ts };
-      });
+      var payload = batch.map(function(b) { return { code: b.code, stage: b.stage, worker: b.worker, ts: b.ts }; });
       var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
       s.src = cleanUrl + sep + 'action=batchComplete&items=' + encodeURIComponent(JSON.stringify(payload)) + '&callback=' + cbName;
       document.body.appendChild(s);
     }
 
-    /* --- CHUYỂN ĐỔI 2 CHẾ ĐỘ QC --- */
+    /* --- CHUYỂN ĐỔI 3 CHẾ ĐỘ QC --- */
     function setQcMode(mode) {
       qcMode = mode;
       try { localStorage.setItem(QC_MODE_KEY, mode); } catch (e) {}
 
       var btnVerify = document.getElementById('btnModeVerify');
+      var btnTrack = document.getElementById('btnModeTrack');
       var btnFast = document.getElementById('btnModeFast');
       var syncRow = document.getElementById('syncBarRow');
       var liveBadge = document.getElementById('camLiveBadge');
 
       fastToastEl.style.display = 'none';
+      btnVerify.className = 'qc-mode-btn';
+      btnTrack.className = 'qc-mode-btn';
+      btnFast.className = 'qc-mode-btn';
 
       if (mode === 'fast') {
         document.body.classList.add('fast-mode-active');
-        btnVerify.className = 'qc-mode-btn';
         btnFast.className = 'qc-mode-btn active-fast';
+        syncRow.style.display = 'none';
+        trackerBoxEl.style.display = 'none';
+        signoffBoxEl.style.display = 'none';
+        resultEl.style.display = 'none';
+        liveBadge.style.display = 'block';
+
+        inputEl.className = 'input-box fast-input';
+        inputEl.placeholder = '⚡ Bắn mã liên tiếp để chốt xong...';
+        btnEl.className = 'btn btn-fast-submit';
+        btnEl.innerHTML = '✅ Chốt ngay';
+        document.getElementById('scanHintText').innerText = '⚡ Camera mở liên tục — đưa lần lượt từng tem vào khung';
+      } else if (mode === 'track') {
+        document.body.classList.add('fast-mode-active');
+        btnTrack.className = 'qc-mode-btn active-track';
         syncRow.style.display = 'none';
         signoffBoxEl.style.display = 'none';
         resultEl.style.display = 'none';
         liveBadge.style.display = 'block';
 
-        inputEl.classList.add('fast-input');
-        inputEl.placeholder = '⚡ Bắn mã liên tiếp...';
-        btnEl.className = 'btn btn-fast-submit';
-        btnEl.innerHTML = '✅ Chốt ngay';
-        document.getElementById('scanHintText').innerText = '⚡ Camera mở liên tục — đưa lần lượt từng tem vào khung';
+        inputEl.className = 'input-box track-input';
+        inputEl.placeholder = '📍 Bắn mã Order để xem đang ở khâu nào...';
+        btnEl.className = 'btn btn-track-submit';
+        btnEl.innerHTML = '📍 Xem tiến độ';
+        document.getElementById('scanHintText').innerText = '📍 Quét mã để xem lộ trình công đoạn (không ghi đè dữ liệu)';
       } else {
         document.body.classList.remove('fast-mode-active');
         btnVerify.className = 'qc-mode-btn active-verify';
-        btnFast.className = 'qc-mode-btn';
         syncRow.style.display = 'flex';
         liveBadge.style.display = 'none';
 
-        inputEl.classList.remove('fast-input');
-        inputEl.placeholder = 'Bắn mã Order để soi thiết kế...';
+        inputEl.className = 'input-box';
+        inputEl.placeholder = 'Bắn mã Order để soi thiết kế & tiến độ...';
         btnEl.className = 'btn btn-primary';
         btnEl.innerHTML = '🔍 Kiểm tra';
         document.getElementById('scanHintText').innerText = 'Đưa mã vạch / QR vào khung sáng';
-        document.getElementById('emptyStateText').innerHTML = 'Bắn mã vạch hoặc bấm <b>Quét mã</b>.<br>Bản vẽ thiết kế sẽ hiện bên phải để QC đối chiếu, sau đó bấm <b>✅ Chốt hoàn thành</b> bên trái.';
       }
       safeFocusInput();
     }
@@ -880,8 +882,7 @@
       var cbName = 'nthQcStaff_' + Date.now();
       var s = document.createElement('script');
       window[cbName] = function(res) {
-        delete window[cbName];
-        if (s.parentNode) s.parentNode.removeChild(s);
+        delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s);
         if (res && res.success && Array.isArray(res.staff) && res.staff.length) {
           try { localStorage.setItem(STAFF_CACHE_KEY, JSON.stringify(res.staff)); } catch (e) {}
           renderStaffDropdown(res.staff, workerSelectEl.value);
@@ -914,7 +915,7 @@
 
       try {
         var savedMode = localStorage.getItem(QC_MODE_KEY);
-        if (savedMode === 'fast' || savedMode === 'verify') qcMode = savedMode;
+        if (savedMode === 'fast' || savedMode === 'verify' || savedMode === 'track') qcMode = savedMode;
       } catch (e) {}
 
       try {
@@ -970,8 +971,18 @@
         return;
       }
 
+      if (qcMode === 'track') {
+        // Chỉ check ngược tiến độ, giữ camera mở để soi liên tiếp nhiều tem
+        activeOrderCode = cleanCode;
+        checkOrderStageProgress(cleanCode);
+        safeFocusInput();
+        return;
+      }
+
+      // Chế độ 1: Soi thiết kế + Check tiến độ + Nút chốt
       if (isCameraRunning) stopCamera();
       runDesignLookup(cleanCode);
+      checkOrderStageProgress(cleanCode);
     }
 
     function handleMainAction() {
@@ -989,10 +1000,12 @@
       btnCompleteEl.innerText = '✔ ĐÃ CHỐT XONG (' + new Date().toLocaleTimeString('vi-VN') + ')';
       signoffFbEl.style.display = 'block';
       signoffFbEl.innerText = '✅ Đã ghi nhận #' + activeOrderCode + ' xong [' + currentProfile.stage + ']';
+      // Cập nhật lại bảng lộ trình 6 công đoạn ngay trên màn hình
+      checkOrderStageProgress(activeOrderCode);
       safeFocusInput();
     }
 
-    /* --- TRA CỨU THIẾT KẾ (CHẾ ĐỘ 1) --- */
+    /* --- TRA CỨU THIẾT KẾ --- */
     function expandDriveUrl(compact) {
       if (!compact) return "";
       if (compact.indexOf("F:") === 0) return "https://drive.google.com/file/d/" + compact.substring(2) + "/view";
@@ -1030,8 +1043,7 @@
       var cbName = 'nthPreloadQc_' + Date.now();
       var s = document.createElement('script');
       window[cbName] = function(res) {
-        delete window[cbName];
-        if (s.parentNode) s.parentNode.removeChild(s);
+        delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s);
         syncBtnEl.disabled = false;
         if (res && res.success && Array.isArray(res.items)) {
           orderCache = {};
@@ -1078,9 +1090,7 @@
       } catch (e) {}
     }
 
-    inputEl.addEventListener('keypress', function(e) {
-      if (e.key === 'Enter') handleMainAction();
-    });
+    inputEl.addEventListener('keypress', function(e) { if (e.key === 'Enter') handleMainAction(); });
 
     function isDirectImageUrl(url) { return /\.(png|jpe?g|webp|gif|bmp|svg)(\?.*|#.*)?$/i.test(url); }
     function toEmbedUrl(url) {
@@ -1090,24 +1100,18 @@
 
     function renderSingleFileUrl(fileUrl) {
       resetZoom();
-      btnTabEl.href = fileUrl;
-      btnTabEl.style.display = 'inline-block';
-      btnToolbarFullEl.href = fileUrl;
-      btnToolbarFullEl.style.display = 'inline-flex';
+      btnTabEl.href = fileUrl; btnTabEl.style.display = 'inline-block';
+      btnToolbarFullEl.href = fileUrl; btnToolbarFullEl.style.display = 'inline-flex';
       pdfToolbarEl.style.display = 'flex';
       pdfScrollWrapperEl.style.display = 'block';
       pdfEmptyEl.style.display = 'none';
 
       if (isDirectImageUrl(fileUrl)) {
-        pdfFrameEl.style.display = 'none';
-        pdfFrameEl.src = 'about:blank';
-        designImageEl.src = fileUrl;
-        designImageEl.style.display = 'block';
+        pdfFrameEl.style.display = 'none'; pdfFrameEl.src = 'about:blank';
+        designImageEl.src = fileUrl; designImageEl.style.display = 'block';
       } else {
-        designImageEl.style.display = 'none';
-        designImageEl.removeAttribute('src');
-        pdfFrameEl.style.display = 'block';
-        pdfFrameEl.src = toEmbedUrl(fileUrl);
+        designImageEl.style.display = 'none'; designImageEl.removeAttribute('src');
+        pdfFrameEl.style.display = 'block'; pdfFrameEl.src = toEmbedUrl(fileUrl);
       }
     }
 
@@ -1126,9 +1130,7 @@
     }
     function selectFolderFile(idx) {
       if (idx < 0 || idx >= currentFolderFiles.length) return;
-      currentFileIndex = idx;
-      updateMultiFileBar();
-      renderSingleFileUrl(currentFolderFiles[idx].url);
+      currentFileIndex = idx; updateMultiFileBar(); renderSingleFileUrl(currentFolderFiles[idx].url);
     }
 
     function activateSignoffBox(orderCode) {
@@ -1151,28 +1153,17 @@
       currentFileIndex = 0;
 
       if (isFolder && origUrl && origUrl.indexOf('/folders/') !== -1) {
-        btnOpenFolderEl.href = origUrl;
-        btnOpenFolderEl.style.display = 'inline-flex';
-      } else {
-        btnOpenFolderEl.style.display = 'none';
-      }
+        btnOpenFolderEl.href = origUrl; btnOpenFolderEl.style.display = 'inline-flex';
+      } else { btnOpenFolderEl.style.display = 'none'; }
 
       if (hasLink) {
-        if (currentFolderFiles.length > 1) {
-          updateMultiFileBar();
-          renderSingleFileUrl(currentFolderFiles[0].url);
-        } else {
-          multiFileBarEl.style.display = 'none';
-          renderSingleFileUrl(currentFolderFiles.length === 1 ? currentFolderFiles[0].url : pdfUrl);
-        }
+        if (currentFolderFiles.length > 1) { updateMultiFileBar(); renderSingleFileUrl(currentFolderFiles[0].url); }
+        else { multiFileBarEl.style.display = 'none'; renderSingleFileUrl(currentFolderFiles.length === 1 ? currentFolderFiles[0].url : pdfUrl); }
       } else {
-        btnTabEl.style.display = 'none';
-        btnToolbarFullEl.style.display = 'none';
+        btnTabEl.style.display = 'none'; btnToolbarFullEl.style.display = 'none';
         pdfToolbarEl.style.display = isFolder ? 'flex' : 'none';
-        multiFileBarEl.style.display = 'none';
-        pdfScrollWrapperEl.style.display = 'none';
-        pdfFrameEl.src = 'about:blank';
-        designImageEl.removeAttribute('src');
+        multiFileBarEl.style.display = 'none'; pdfScrollWrapperEl.style.display = 'none';
+        pdfFrameEl.src = 'about:blank'; designImageEl.removeAttribute('src');
         pdfEmptyEl.style.display = 'flex';
         pdfEmptyEl.innerHTML = '<div style="font-size:36px;">⚠️</div><div style="color:#b91c1c;font-weight:600;">Đơn #' + escapeHtml(orderCode) + ' chưa có file thiết kế trên Sheet.</div>';
       }
@@ -1188,17 +1179,14 @@
         return;
       }
 
-      btnEl.disabled = true;
-      btnEl.innerHTML = '<span class="spinner"></span>';
+      btnEl.disabled = true; btnEl.innerHTML = '<span class="spinner"></span>';
 
       var cleanApiUrl = GAS_LOOKUP_URL.replace(/\/u\/\d+\//, '/');
       var cbName = 'nthQcLookup_' + Date.now();
       var s = document.createElement('script');
       window[cbName] = function(res) {
-        delete window[cbName];
-        if (s.parentNode) s.parentNode.removeChild(s);
-        btnEl.disabled = false;
-        btnEl.innerHTML = '🔍 Kiểm tra';
+        delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s);
+        btnEl.disabled = false; btnEl.innerHTML = '🔍 Kiểm tra';
 
         if (res && res.success) {
           var validHasLink = Boolean(res.hasLink && res.pdfUrl && res.pdfUrl.indexOf('/folders/') === -1);
@@ -1225,28 +1213,17 @@
       document.body.appendChild(s);
     }
 
-    /* --- CAMERA (GIỮ MỞ XUYÊN SUỐT Ở CHẾ ĐỘ QUÉT NHANH) --- */
+    /* --- CAMERA --- */
     function toggleCamera() { isCameraRunning ? stopCamera() : startCamera(); }
-
     function startCamera() {
       var overlay = document.getElementById('cameraOverlay');
       overlay.style.display = 'block';
-      isFlashOn = false;
-      flashBtnEl.style.display = 'none';
+      isFlashOn = false; flashBtnEl.style.display = 'none';
 
       if (!html5QrCode) {
-        html5QrCode = new Html5Qrcode("cameraView", {
-          formatsToSupport: SUPPORTED_FORMATS,
-          useBarCodeDetectorIfSupported: true,
-          verbose: false
-        });
+        html5QrCode = new Html5Qrcode("cameraView", { formatsToSupport: SUPPORTED_FORMATS, useBarCodeDetectorIfSupported: true, verbose: false });
       }
-
-      var config = {
-        fps: 30,
-        qrbox: function(w, h) { return { width: Math.floor(w * 0.88), height: Math.floor(h * 0.48) }; },
-        videoConstraints: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } }
-      };
+      var config = { fps: 30, qrbox: function(w, h) { return { width: Math.floor(w * 0.88), height: Math.floor(h * 0.48) }; }, videoConstraints: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } } };
 
       html5QrCode.start({ facingMode: "environment" }, config, function(decodedText) {
         processIncomingCode(decodedText);
@@ -1260,12 +1237,8 @@
           if (adv.length) html5QrCode.applyVideoConstraints({ advanced: adv }).catch(function() {});
           if (caps && caps.torch) flashBtnEl.style.display = 'inline-flex';
         } catch (e) {}
-      }).catch(function(err) {
-        stopCamera();
-        alert('Không mở được Camera (' + err + ').');
-      });
+      }).catch(function(err) { stopCamera(); alert('Không mở được Camera (' + err + ').'); });
     }
-
     function toggleFlash() {
       if (!html5QrCode || !isCameraRunning) return;
       isFlashOn = !isFlashOn;
@@ -1274,30 +1247,14 @@
         flashBtnEl.innerText = isFlashOn ? '💡 Tắt đèn' : '🔦 Bật đèn';
       }).catch(function() { isFlashOn = false; });
     }
-
     function stopCamera() {
       var overlay = document.getElementById('cameraOverlay');
-      isFlashOn = false;
-      flashBtnEl.style.display = 'none';
+      isFlashOn = false; flashBtnEl.style.display = 'none';
       if (html5QrCode && isCameraRunning) {
-        html5QrCode.stop().finally(function() {
-          isCameraRunning = false;
-          overlay.style.display = 'none';
-          document.getElementById('cameraToggleBtn').innerText = '📷 Quét mã';
-        });
-      } else {
-        overlay.style.display = 'none';
-        isCameraRunning = false;
-        document.getElementById('cameraToggleBtn').innerText = '📷 Quét mã';
-      }
+        html5QrCode.stop().finally(function() { isCameraRunning = false; overlay.style.display = 'none'; document.getElementById('cameraToggleBtn').innerText = '📷 Quét mã'; });
+      } else { overlay.style.display = 'none'; isCameraRunning = false; document.getElementById('cameraToggleBtn').innerText = '📷 Quét mã'; }
     }
-
-    function triggerNativeCamera() {
-      if (isCameraRunning) stopCamera();
-      var fi = document.getElementById('nativeCameraInput');
-      fi.value = ''; fi.click();
-    }
-
+    function triggerNativeCamera() { if (isCameraRunning) stopCamera(); var fi = document.getElementById('nativeCameraInput'); fi.value = ''; fi.click(); }
     function handleNativePhoto(e) {
       if (!e.target.files || !e.target.files.length) return;
       snapBtnEl.disabled = true;
@@ -1318,9 +1275,7 @@
       historyItems.forEach(function(item, idx) {
         var badge = '';
         if (item.completed) {
-          badge = item.synced
-            ? ' <span class="badge-ok">✔ Đã lưu Sheet</span>'
-            : ' <span class="badge-queue">⏳ Đang đẩy...</span>';
+          badge = item.synced ? ' <span class="badge-ok">✔ Đã lưu Sheet</span>' : ' <span class="badge-queue">⏳ Đang đẩy...</span>';
         }
         html += '<div class="history-item">';
         html += '<span>' + (item.completed ? '✅' : (item.success ? '🟢' : '🔴')) + ' <b>#' + escapeHtml(item.code) + '</b>' + badge + '</span>';
@@ -1335,11 +1290,7 @@
       var wasCompleted = forceCompleted || (prev ? prev.completed : false);
       var wasSynced = isSynced || (prev ? prev.synced : false);
       historyItems = historyItems.filter(function(i) { return i.code !== code; });
-      historyItems.unshift({
-        code: code, specs: specs, url: url, success: success,
-        completed: wasCompleted, synced: wasSynced,
-        files: files || [], isFolder: Boolean(isFolder), origUrl: origUrl || ''
-      });
+      historyItems.unshift({ code: code, specs: specs, url: url, success: success, completed: wasCompleted, synced: wasSynced, files: files || [], isFolder: Boolean(isFolder), origUrl: origUrl || '' });
       if (historyItems.length > 80) historyItems.pop();
       try { localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyItems)); } catch (e) {}
       renderHistory();
@@ -1351,6 +1302,7 @@
       if (!item) return;
       if (qcMode === 'fast') setQcMode('verify');
       runDesignLookup(item.code);
+      checkOrderStageProgress(item.code);
     }
 
     try {
@@ -1359,9 +1311,7 @@
     } catch (e) {}
 
     window.addEventListener('load', function() {
-      if (currentProfile && qcMode === 'verify') {
-        preloadRecentOrders(false);
-      }
+      if (currentProfile && qcMode === 'verify') preloadRecentOrders(false);
       if (syncQueue.length > 0) flushSyncQueue(false);
     });
   </script>
