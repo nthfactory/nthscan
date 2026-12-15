@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>NTH - Ghi Nhận Công Đoạn (v3.0)</title>
+  <title>NTH - Ghi Nhận Công Đoạn (v3.1)</title>
   <link rel="icon" type="image/png" href="nthfactory.png">
   <link rel="apple-touch-icon" href="nthfactory.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
@@ -23,7 +23,7 @@
 
     .card { background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border: 1px solid #cbd5e1; }
 
-    /* Màn hình thiết lập tài khoản 1 lần */
+    /* Màn hình đăng nhập tài khoản */
     .setup-title { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; color: #065f46; margin-bottom: 4px; }
     .setup-desc { font-size: 12.5px; color: #475569; margin-bottom: 14px; line-height: 1.4; }
     .field-group { margin-bottom: 12px; }
@@ -35,7 +35,19 @@
     }
     .select-box:focus, .text-input:focus { border-color: #059669; background: #fff; }
 
-    /* Thẻ tài khoản đã lưu */
+    /* Ô nhập mật khẩu có nút hiện/ẩn */
+    .pass-wrapper { position: relative; display: flex; align-items: center; }
+    .pass-wrapper .text-input { padding-right: 44px; letter-spacing: 1px; }
+    .btn-toggle-pass {
+      position: absolute; right: 8px; background: none; border: none;
+      font-size: 16px; cursor: pointer; padding: 4px 6px; color: #64748b;
+    }
+    .login-error {
+      display: none; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5;
+      border-radius: 7px; padding: 8px 10px; font-size: 12.5px; font-weight: 700; margin-bottom: 10px;
+    }
+
+    /* Thẻ tài khoản đã đăng nhập */
     .user-badge-bar {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       background: #ecfdf5; border: 1.5px solid #6ee7b7; border-radius: 8px;
@@ -127,30 +139,37 @@
       <div class="header-brand">
         <img src="nthfactory.png" alt="NTH Logo" class="header-logo" onerror="this.style.display='none'">
         <div class="header-text">
-          <h1>NTH - Báo Công Đoạn <span style="font-size:10px; background:#059669; padding:2px 5px; border-radius:4px;">v3.0</span></h1>
-          <p>Quét liên tiếp không tắt Cam & Lưu tức thì</p>
+          <h1>NTH - Báo Công Đoạn <span style="font-size:10px; background:#059669; padding:2px 5px; border-radius:4px;">v3.1</span></h1>
+          <p>Đăng nhập tài khoản & Quét liên tiếp</p>
         </div>
       </div>
     </div>
 
-    <!-- MÀN HÌNH 1: CHỌN TÊN 1 LẦN DUY NHẤT -->
+    <!-- MÀN HÌNH 1: ĐĂNG NHẬP TÊN + MẬT KHẨU -->
     <div id="setupCard" class="card" style="display:none;">
-      <div class="setup-title">👋 Thiết lập tài khoản thao tác</div>
-      <div class="setup-desc">Chọn tên của bạn 1 lần duy nhất. Từ lần sau mở web sẽ tự động vào thẳng màn hình quét mã.</div>
+      <div class="setup-title">🔐 Đăng nhập tài khoản nhân sự</div>
+      <div class="setup-desc">Chọn tên và nhập mật khẩu cá nhân (chỉ cần đăng nhập 1 lần trên thiết bị này).</div>
 
       <div class="field-group">
         <label class="field-label" for="workerSelect">
-          <span>1. Chọn tên của bạn:</span>
+          <span>1. Tên nhân sự:</span>
           <button type="button" class="btn-reload-staff" onclick="fetchStaffFromSheet(true)">🔄 Tải lại DS</button>
         </label>
         <select id="workerSelect" class="select-box" onchange="onSelectWorkerChange()">
           <option value="">⏳ Đang tải danh sách nhân sự từ Sheet...</option>
         </select>
-        <input type="text" id="customWorkerInput" class="text-input" style="display:none; margin-top:8px;" placeholder="Gõ họ tên của bạn...">
       </div>
 
       <div class="field-group">
-        <label class="field-label" for="stageSelect">2. Công đoạn thực hiện:</label>
+        <label class="field-label" for="passwordInput">2. Mật khẩu:</label>
+        <div class="pass-wrapper">
+          <input type="password" id="passwordInput" class="text-input" placeholder="Nhập mật khẩu của bạn..." autocomplete="current-password">
+          <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility()" title="Hiện/Ẩn mật khẩu">👁️</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="stageSelect">3. Công đoạn thực hiện:</label>
         <select id="stageSelect" class="select-box">
           <option value="Thiết kế">🎨 Thiết kế</option>
           <option value="In UV">🖨️ In UV</option>
@@ -161,7 +180,9 @@
         </select>
       </div>
 
-      <button class="btn btn-submit btn-full" onclick="saveAccountProfile()">💾 Lưu & Bắt đầu quét mã</button>
+      <div id="loginErrorBox" class="login-error"></div>
+
+      <button id="loginBtn" class="btn btn-submit btn-full" onclick="verifyAndLogin()">🔓 Đăng nhập & Bắt đầu quét</button>
     </div>
 
     <!-- MÀN HÌNH 2: MÀN HÌNH QUÉT MÃ CHÍNH -->
@@ -171,7 +192,7 @@
           <div class="user-name-line" id="displayWorkerName">👤 ...</div>
           <div class="user-stage-line" id="displayStageName">Công đoạn: ...</div>
         </div>
-        <button class="btn-switch-user" onclick="openAccountSetup()">⚙️ Đổi người / Công đoạn</button>
+        <button class="btn-switch-user" onclick="logoutAndSwitchUser()">🚪 Đăng xuất / Đổi</button>
       </div>
 
       <!-- THANH ĐỒNG BỘ NGẦM -->
@@ -220,7 +241,7 @@
     // LINK APPS SCRIPT THEO DÕI TIẾN ĐỘ (NTH_THEO DÕI TIẾN ĐỘ):
     var GAS_STAGE_URL = "https://script.google.com/macros/s/AKfycbysIfHagt9vEbogI_zrovUd5rZ9N_I6lIw9CrzeDQYCI8fW6qxVETAD9WT-EclBE0Ca/exec";
 
-    var PROFILE_KEY = "nth_worker_account_v2";
+    var PROFILE_KEY = "nth_worker_auth_v3";
     var STAFF_CACHE_KEY = "nth_staff_list_cache_v1";
     var HISTORY_KEY = "nth_stage_test_history_v1";
     var SYNC_QUEUE_KEY = "nth_stage_sync_queue_v1";
@@ -255,7 +276,10 @@
     var workCardEl = document.getElementById('workCard');
     var historyCardEl = document.getElementById('historyCard');
     var workerSelectEl = document.getElementById('workerSelect');
+    var passwordInputEl = document.getElementById('passwordInput');
     var stageSelectEl = document.getElementById('stageSelect');
+    var loginBtnEl = document.getElementById('loginBtn');
+    var loginErrorEl = document.getElementById('loginErrorBox');
     var inputEl = document.getElementById('orderInput');
     var snapBtnEl = document.getElementById('snapBtn');
     var flashBtnEl = document.getElementById('flashBtn');
@@ -288,7 +312,7 @@
     }
 
     function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(str || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
     }
 
     function formatNowVi() {
@@ -296,6 +320,109 @@
       var pad = function(n) { return n < 10 ? '0' + n : n; };
       return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' '
         + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    }
+
+    /* --- ĐĂNG NHẬP TÊN + MẬT KHẨU --- */
+    function togglePasswordVisibility() {
+      passwordInputEl.type = (passwordInputEl.type === 'password') ? 'text' : 'password';
+    }
+
+    passwordInputEl.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') verifyAndLogin();
+    });
+
+    function showLoginError(msg) {
+      loginErrorEl.style.display = 'block';
+      loginErrorEl.innerText = '❌ ' + msg;
+    }
+
+    function verifyAndLogin() {
+      loginErrorEl.style.display = 'none';
+      var worker = workerSelectEl.value;
+      var password = passwordInputEl.value.trim();
+      var stage = stageSelectEl.value;
+
+      if (!worker) { showLoginError('Vui lòng chọn tên nhân sự!'); return; }
+      if (!password) { showLoginError('Vui lòng nhập mật khẩu!'); passwordInputEl.focus(); return; }
+
+      loginBtnEl.disabled = true;
+      loginBtnEl.innerHTML = '<span class="spinner"></span> Đang kiểm tra mật khẩu...';
+
+      var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
+      var cbName = 'nthLoginCb_' + Date.now();
+      var s = document.createElement('script');
+      var finished = false;
+
+      var timer = setTimeout(function() {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        loginBtnEl.disabled = false;
+        loginBtnEl.innerHTML = '🔓 Đăng nhập & Bắt đầu quét';
+        showLoginError('Mạng phản hồi chậm. Vui lòng bấm Đăng nhập lại!');
+      }, 15000);
+
+      function cleanup() {
+        clearTimeout(timer);
+        delete window[cbName];
+        if (s.parentNode) s.parentNode.removeChild(s);
+      }
+
+      window[cbName] = function(res) {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        loginBtnEl.disabled = false;
+        loginBtnEl.innerHTML = '🔓 Đăng nhập & Bắt đầu quét';
+
+        if (res && res.success) {
+          currentProfile = { worker: worker, stage: stage, loggedInAt: Date.now() };
+          try { localStorage.setItem(PROFILE_KEY, JSON.stringify(currentProfile)); } catch (e) {}
+          passwordInputEl.value = '';
+          applyProfileToUI();
+        } else {
+          showLoginError(res && res.message ? res.message : 'Đăng nhập thất bại.');
+          passwordInputEl.select();
+        }
+      };
+
+      s.onerror = function() {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        loginBtnEl.disabled = false;
+        loginBtnEl.innerHTML = '🔓 Đăng nhập & Bắt đầu quét';
+        showLoginError('Không kết nối được tới máy chủ Google Sheet!');
+      };
+
+      var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
+      s.src = cleanUrl + sep
+        + 'action=login'
+        + '&worker=' + encodeURIComponent(worker)
+        + '&password=' + encodeURIComponent(password)
+        + '&callback=' + cbName;
+      document.body.appendChild(s);
+    }
+
+    function logoutAndSwitchUser() {
+      if (isCameraRunning) stopCamera();
+      currentProfile = null;
+      try { localStorage.removeItem(PROFILE_KEY); } catch (e) {}
+      workCardEl.style.display = 'none';
+      historyCardEl.style.display = 'none';
+      setupCardEl.style.display = 'block';
+      loginErrorEl.style.display = 'none';
+      passwordInputEl.value = '';
+      renderStaffDropdown(staffDirectory, '');
+    }
+
+    function applyProfileToUI() {
+      setupCardEl.style.display = 'none';
+      workCardEl.style.display = 'block';
+      historyCardEl.style.display = 'block';
+      document.getElementById('displayWorkerName').innerText = '👤 ' + currentProfile.worker;
+      document.getElementById('displayStageName').innerText = 'Công đoạn: ' + currentProfile.stage;
+      safeFocusInput();
     }
 
     /* --- HÀNG ĐỢI ĐỒNG BỘ NGẦM THEO LÔ --- */
@@ -323,7 +450,7 @@
     }
 
     function enqueueStageCompletion(orderCode) {
-      if (!currentProfile) { openAccountSetup(); return; }
+      if (!currentProfile) { logoutAndSwitchUser(); return; }
       var ts = formatNowVi();
       syncQueue.push({
         id: Date.now() + '_' + Math.random().toString(36).substr(2, 5),
@@ -420,13 +547,12 @@
     /* --- ĐỒNG BỘ DANH SÁCH NHÂN SỰ TỪ GOOGLE SHEET --- */
     function renderStaffDropdown(list, selectedName) {
       staffDirectory = (list && list.length) ? list : FALLBACK_STAFF;
-      var html = '<option value="">-- Chọn tên của bạn (' + staffDirectory.length + ' nhân sự) --</option>';
+      var html = '<option value="">-- Chọn tài khoản nhân sự (' + staffDirectory.length + ') --</option>';
       staffDirectory.forEach(function(person) {
         var label = person.dept ? (person.name + ' (' + person.dept + ')') : person.name;
         var sel = (selectedName && selectedName === person.name) ? ' selected' : '';
         html += '<option value="' + escapeHtml(person.name) + '"' + sel + '>' + escapeHtml(label) + '</option>';
       });
-      html += '<option value="OTHER">✏️ Nhập tên khác (Thời vụ / Mới)...</option>';
       workerSelectEl.innerHTML = html;
     }
 
@@ -440,8 +566,8 @@
         if (s.parentNode) s.parentNode.removeChild(s);
         if (res && res.success && Array.isArray(res.staff) && res.staff.length > 0) {
           try { localStorage.setItem(STAFF_CACHE_KEY, JSON.stringify(res.staff)); } catch (e) {}
-          renderStaffDropdown(res.staff, currentProfile ? currentProfile.worker : '');
-          if (showAlert) alert('Đã đồng bộ ' + res.staff.length + ' nhân sự từ Sheet DM_NHAN_SU!');
+          renderStaffDropdown(res.staff, workerSelectEl.value);
+          if (showAlert) alert('Đã đồng bộ ' + res.staff.length + ' tài khoản từ Sheet DM_NHAN_SU!');
         }
       };
 
@@ -456,47 +582,15 @@
     }
 
     function onSelectWorkerChange() {
+      loginErrorEl.style.display = 'none';
       var val = workerSelectEl.value;
-      var customIn = document.getElementById('customWorkerInput');
-      if (val === 'OTHER') { customIn.style.display = 'block'; customIn.focus(); return; }
-      customIn.style.display = 'none';
       for (var i = 0; i < staffDirectory.length; i++) {
         if (staffDirectory[i].name === val && staffDirectory[i].defaultStage) {
           stageSelectEl.value = staffDirectory[i].defaultStage;
           break;
         }
       }
-    }
-
-    function saveAccountProfile() {
-      var sel = workerSelectEl.value;
-      var customName = document.getElementById('customWorkerInput').value.trim();
-      var worker = (sel === 'OTHER') ? customName : sel;
-      var stage = stageSelectEl.value;
-
-      if (!worker) { alert('Vui lòng chọn hoặc nhập tên của bạn!'); return; }
-
-      currentProfile = { worker: worker, stage: stage };
-      try { localStorage.setItem(PROFILE_KEY, JSON.stringify(currentProfile)); } catch (e) {}
-      applyProfileToUI();
-    }
-
-    function openAccountSetup() {
-      if (isCameraRunning) stopCamera();
-      workCardEl.style.display = 'none';
-      historyCardEl.style.display = 'none';
-      setupCardEl.style.display = 'block';
-      renderStaffDropdown(staffDirectory, currentProfile ? currentProfile.worker : '');
-      if (currentProfile) stageSelectEl.value = currentProfile.stage;
-    }
-
-    function applyProfileToUI() {
-      setupCardEl.style.display = 'none';
-      workCardEl.style.display = 'block';
-      historyCardEl.style.display = 'block';
-      document.getElementById('displayWorkerName').innerText = '👤 ' + currentProfile.worker;
-      document.getElementById('displayStageName').innerText = 'Công đoạn: ' + currentProfile.stage;
-      safeFocusInput();
+      if (val) passwordInputEl.focus();
     }
 
     (function initApp() {
@@ -552,6 +646,7 @@
     }
 
     function processIncomingCode(rawCode) {
+      if (!currentProfile) { logoutAndSwitchUser(); return; }
       var cleanCode = normalizeOrderCode(rawCode);
       if (!cleanCode) return;
 
