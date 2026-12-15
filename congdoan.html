@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>NTH - Ghi Nhận Công Đoạn (v3.2)</title>
+  <title>NTH - Ghi Nhận Công Đoạn (v3.3)</title>
   <link rel="icon" type="image/png" href="nthfactory.png">
   <link rel="apple-touch-icon" href="nthfactory.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
@@ -37,13 +37,8 @@
 
     .pass-wrapper { position: relative; display: flex; align-items: center; }
     .pass-wrapper .text-input { padding-right: 44px; letter-spacing: 1px; }
-    .btn-toggle-pass {
-      position: absolute; right: 8px; background: none; border: none;
-      font-size: 16px; cursor: pointer; padding: 4px 6px; color: #64748b;
-    }
-    .msg-box {
-      display: none; border-radius: 7px; padding: 8px 10px; font-size: 12.5px; font-weight: 700; margin-bottom: 10px; line-height: 1.35;
-    }
+    .btn-toggle-pass { position: absolute; right: 8px; background: none; border: none; font-size: 16px; cursor: pointer; padding: 4px 6px; color: #64748b; }
+    .msg-box { display: none; border-radius: 7px; padding: 8px 10px; font-size: 12.5px; font-weight: 700; margin-bottom: 10px; line-height: 1.35; }
     .msg-err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .msg-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
 
@@ -57,19 +52,23 @@
     .user-name-line { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; color: #064e3b; }
     .user-stage-line { font-size: 12px; font-weight: 600; color: #047857; }
     .user-actions { display: flex; gap: 5px; }
-    .btn-mini {
-      background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 6px;
-      padding: 6px 8px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
+    .btn-mini { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 8px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .btn-mini:hover { background: #f1f5f9; }
 
     /* Khung đổi mật khẩu */
-    .change-pass-box {
-      display: none; background: #f8fafc; border: 1.5px solid #93c5fd; border-radius: 8px;
-      padding: 12px; margin-bottom: 10px;
-    }
+    .change-pass-box { display: none; background: #f8fafc; border: 1.5px solid #93c5fd; border-radius: 8px; padding: 12px; margin-bottom: 10px; }
     .change-pass-title { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: #1e3a8a; margin-bottom: 8px; }
     .change-pass-actions { display: flex; gap: 8px; margin-top: 4px; }
+
+    /* Công tắc 2 chế độ: Chốt hoàn thành | Check tiến độ */
+    .mode-bar { display: flex; gap: 5px; background: #f1f5f9; padding: 4px; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 10px; }
+    .mode-btn {
+      flex: 1; padding: 8px 6px; border: none; border-radius: 6px;
+      font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700;
+      cursor: pointer; background: transparent; color: #475569; transition: all 0.15s;
+    }
+    .mode-btn.active-record { background: #059669; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+    .mode-btn.active-track { background: #7c3aed; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
 
     /* Thanh trạng thái đồng bộ ngầm */
     .queue-bar {
@@ -83,15 +82,8 @@
     /* Camera quét liên tiếp */
     #cameraOverlay { display: none; margin-bottom: 12px; border: 3px solid #059669; border-radius: 8px; overflow: hidden; background: #000; position: relative; }
     #cameraView { width: 100%; min-height: 220px; }
-    .cam-live-badge {
-      position: absolute; top: 8px; left: 8px; z-index: 10;
-      background: rgba(5, 150, 105, 0.92); color: #fff; font-size: 11px; font-weight: 700;
-      padding: 4px 8px; border-radius: 5px;
-    }
-    .cam-flash-effect {
-      position: absolute; inset: 0; background: rgba(74, 222, 128, 0.35);
-      pointer-events: none; opacity: 0; transition: opacity 0.2s; z-index: 9;
-    }
+    .cam-live-badge { position: absolute; top: 8px; left: 8px; z-index: 10; background: rgba(5, 150, 105, 0.92); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 5px; }
+    .cam-flash-effect { position: absolute; inset: 0; background: rgba(74, 222, 128, 0.35); pointer-events: none; opacity: 0; transition: opacity 0.2s; z-index: 9; }
     .scan-hint { color: #fef08a; font-size: 11.5px; text-align: center; padding: 6px; background: #1e293b; font-weight: 700; }
     .cam-controls { display: flex; gap: 6px; padding: 6px; background: #0f172a; }
     .cam-controls .btn { flex: 1; padding: 9px; font-size: 12px; }
@@ -102,7 +94,7 @@
       border-radius: 8px; outline: none; font-weight: 700; margin-bottom: 10px;
       background: #fff; color: #064e3b;
     }
-    .order-input:focus { box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2); }
+    .order-input.track-mode { border-color: #7c3aed; background: #f5f3ff; color: #4c1d95; }
 
     .btn-group { display: flex; gap: 8px; }
     .btn {
@@ -111,21 +103,38 @@
     }
     .btn-full { width: 100%; padding: 13px; font-size: 14px; }
     .btn-submit { flex: 1.3; background: #059669; color: #fff; }
-    .btn-submit:hover { background: #047857; }
+    .btn-track { flex: 1.3; background: #7c3aed; color: #fff; }
     .btn-camera { flex: 1.3; background: #2563eb; color: #fff; }
-    .btn-camera:hover { background: #1d4ed8; }
     .btn-snap { flex: 0.8; background: #e2e8f0; color: #1e293b; border: 1px solid #cbd5e1; }
     .btn-danger { background: #dc2626; color: #fff; }
     .btn-flash { background: #f59e0b; color: #0f172a; }
     .btn-flash.active { background: #fef08a; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    /* Thông báo kết quả tức thì */
     .status-banner {
       display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px;
       font-size: 13px; font-weight: 700; line-height: 1.4;
       background: #dcfce7; color: #166534; border: 2px solid #22c55e;
     }
+
+    /* BẢNG LỘ TRÌNH TIẾN ĐỘ 6 CÔNG ĐOẠN */
+    .progress-tracker-box {
+      display: none; margin-top: 10px; padding: 10px; border-radius: 9px;
+      background: #f8fafc; border: 1.5px solid #cbd5e1;
+    }
+    .tracker-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .tracker-title { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: #1e293b; }
+    .tracker-status-pill { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: #e2e8f0; color: #334155; }
+    .tracker-status-pill.has-data { background: #ede9fe; color: #5b21b6; }
+    .stage-steps-list { display: flex; flex-direction: column; gap: 5px; }
+    .stage-step-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 6px 8px; border-radius: 6px; font-size: 12px;
+      background: #fff; border: 1px solid #e2e8f0; color: #64748b;
+    }
+    .stage-step-row.done { background: #f0fdf4; border-color: #86efac; color: #14532d; font-weight: 600; }
+    .stage-step-row.latest { border: 1.5px solid #16a34a; }
+    .stage-step-meta { font-size: 11px; text-align: right; color: #15803d; }
 
     /* Lịch sử */
     .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
@@ -149,8 +158,8 @@
       <div class="header-brand">
         <img src="nthfactory.png" alt="NTH Logo" class="header-logo" onerror="this.style.display='none'">
         <div class="header-text">
-          <h1>NTH - Báo Công Đoạn <span style="font-size:10px; background:#059669; padding:2px 5px; border-radius:4px;">v3.2</span></h1>
-          <p>Đăng nhập tài khoản & Quét liên tiếp</p>
+          <h1>NTH - Báo Công Đoạn <span style="font-size:10px; background:#059669; padding:2px 5px; border-radius:4px;">v3.3</span></h1>
+          <p>Quét liên tiếp, Đổi mật khẩu & Check tiến độ</p>
         </div>
       </div>
     </div>
@@ -174,7 +183,7 @@
         <label class="field-label" for="passwordInput">2. Mật khẩu:</label>
         <div class="pass-wrapper">
           <input type="password" id="passwordInput" class="text-input" placeholder="Nhập mật khẩu của bạn..." autocomplete="current-password">
-          <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('passwordInput')" title="Hiện/Ẩn mật khẩu">👁️</button>
+          <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('passwordInput')">👁️</button>
         </div>
       </div>
 
@@ -191,7 +200,6 @@
       </div>
 
       <div id="loginErrorBox" class="msg-box msg-err"></div>
-
       <button id="loginBtn" class="btn btn-submit btn-full" onclick="verifyAndLogin()">🔓 Đăng nhập & Bắt đầu quét</button>
     </div>
 
@@ -219,7 +227,7 @@
         </div>
         <div class="field-group" style="margin-bottom:8px;">
           <div class="pass-wrapper">
-            <input type="password" id="newPassInput" class="text-input" style="padding:9px 38px 9px 10px; font-size:13px;" placeholder="Nhập mật khẩu mới (tối thiểu 4 ký tự)...">
+            <input type="password" id="newPassInput" class="text-input" style="padding:9px 38px 9px 10px; font-size:13px;" placeholder="Mật khẩu mới (tối thiểu 4 ký tự)...">
             <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('newPassInput')">👁️</button>
           </div>
         </div>
@@ -236,6 +244,12 @@
         </div>
       </div>
 
+      <!-- CÔNG TẮC 2 CHẾ ĐỘ -->
+      <div class="mode-bar">
+        <button id="btnModeRecord" class="mode-btn active-record" onclick="setWorkMode('record')">✅ Chốt hoàn thành</button>
+        <button id="btnModeTrack" class="mode-btn" onclick="setWorkMode('track')">📍 Check tiến độ đơn</button>
+      </div>
+
       <!-- THANH ĐỒNG BỘ NGẦM -->
       <div id="queueStatusBar" class="queue-bar">
         <span id="queueStatusText">☁️ Sẵn sàng ghi nhận tức thì</span>
@@ -246,7 +260,7 @@
         <div class="cam-live-badge">🔁 Đang mở quét liên tiếp</div>
         <div id="camFlashEffect" class="cam-flash-effect"></div>
         <div id="cameraView"></div>
-        <div class="scan-hint">⚡ Đưa lần lượt từng tem vào khung — Camera không tự tắt</div>
+        <div id="scanHintText" class="scan-hint">⚡ Đưa lần lượt từng tem vào khung — Camera không tự tắt</div>
         <div class="cam-controls">
           <button id="flashBtn" class="btn btn-flash" style="display:none;" onclick="toggleFlash()">🔦 Bật đèn</button>
           <button class="btn btn-danger" onclick="stopCamera()">✖ Đóng Cam</button>
@@ -265,6 +279,15 @@
       <div id="fileScanReader" style="display:none;"></div>
 
       <div id="statusBanner" class="status-banner"></div>
+
+      <!-- BẢNG CHECK NGƯỢC LỘ TRÌNH 6 CÔNG ĐOẠN -->
+      <div id="progressTrackerBox" class="progress-tracker-box">
+        <div class="tracker-header">
+          <span class="tracker-title" id="trackerOrderTitle">📍 Tiến độ đơn #...</span>
+          <span class="tracker-status-pill" id="trackerSummaryPill">Đang tải...</span>
+        </div>
+        <div id="stageStepsList" class="stage-steps-list"></div>
+      </div>
     </div>
 
     <div id="historyCard" class="card" style="display:none;">
@@ -287,6 +310,15 @@
     var HISTORY_KEY = "nth_stage_test_history_v1";
     var SYNC_QUEUE_KEY = "nth_stage_sync_queue_v1";
 
+    var PRODUCTION_STAGES = [
+      { key: "Thiết kế", icon: "🎨" },
+      { key: "In UV", icon: "🖨️" },
+      { key: "Cắt Laser / CNC", icon: "✂️" },
+      { key: "Gia công / Lắp ráp", icon: "🛠️" },
+      { key: "QC Kiểm tra", icon: "🔎" },
+      { key: "Đóng gói / Xuất kho", icon: "📦" }
+    ];
+
     var FALLBACK_STAFF = [
       { name: "Đỗ Xuân Chiến", dept: "Ban Điều Hành", defaultStage: "Thiết kế" },
       { name: "Lê Anh Tuấn", dept: "Thiết kế / Kỹ thuật", defaultStage: "Thiết kế" },
@@ -303,6 +335,7 @@
       { name: "Trần Quang Đức", dept: "KHSX / Kho", defaultStage: "Đóng gói / Xuất kho" }
     ];
 
+    var workMode = "record"; // 'record' (chốt xong) | 'track' (check ngược tiến độ)
     var staffDirectory = [];
     var currentProfile = null;
     var historyItems = [];
@@ -322,11 +355,16 @@
     var loginBtnEl = document.getElementById('loginBtn');
     var loginErrorEl = document.getElementById('loginErrorBox');
     var inputEl = document.getElementById('orderInput');
+    var submitBtnEl = document.getElementById('submitBtn');
     var snapBtnEl = document.getElementById('snapBtn');
     var flashBtnEl = document.getElementById('flashBtn');
     var queueStatusBarEl = document.getElementById('queueStatusBar');
     var queueStatusTextEl = document.getElementById('queueStatusText');
     var statusEl = document.getElementById('statusBanner');
+    var trackerBoxEl = document.getElementById('progressTrackerBox');
+    var trackerTitleEl = document.getElementById('trackerOrderTitle');
+    var trackerPillEl = document.getElementById('trackerSummaryPill');
+    var stageStepsListEl = document.getElementById('stageStepsList');
     var historyEl = document.getElementById('historyList');
     var historyCountEl = document.getElementById('historyCount');
 
@@ -346,16 +384,13 @@
     function isMobileDevice() {
       return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 900;
     }
-
     function safeFocusInput() {
-      if (isMobileDevice() || isCameraRunning) return;
+      if (isMobileDevice() || isCameraRunning || !currentProfile) return;
       try { inputEl.focus(); } catch (e) {}
     }
-
     function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(str || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
     }
-
     function formatNowVi() {
       var d = new Date();
       var pad = function(n) { return n < 10 ? '0' + n : n; };
@@ -363,20 +398,108 @@
         + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
     }
 
+    /* --- CHUYỂN CHẾ ĐỘ: CHỐT HOÀN THÀNH | CHECK TIẾN ĐỘ --- */
+    function setWorkMode(mode) {
+      workMode = mode;
+      var btnRec = document.getElementById('btnModeRecord');
+      var btnTrk = document.getElementById('btnModeTrack');
+      statusEl.style.display = 'none';
+
+      if (mode === 'track') {
+        btnRec.className = 'mode-btn';
+        btnTrk.className = 'mode-btn active-track';
+        inputEl.className = 'order-input track-mode';
+        inputEl.placeholder = '📍 Bắn mã Order để xem đang ở khâu nào...';
+        submitBtnEl.className = 'btn btn-track';
+        submitBtnEl.innerHTML = '📍 Check ngay';
+        document.getElementById('scanHintText').innerText = '📍 Quét mã để xem lộ trình công đoạn (không ghi đè dữ liệu)';
+      } else {
+        btnRec.className = 'mode-btn active-record';
+        btnTrk.className = 'mode-btn';
+        trackerBoxEl.style.display = 'none';
+        inputEl.className = 'order-input';
+        inputEl.placeholder = 'Bắn mã vạch hoặc bấm Quét mã...';
+        submitBtnEl.className = 'btn btn-submit';
+        submitBtnEl.innerHTML = '✅ Ghi nhận';
+        document.getElementById('scanHintText').innerText = '⚡ Đưa lần lượt từng tem vào khung — Camera không tự tắt';
+      }
+      safeFocusInput();
+    }
+
+    /* --- CHECK NGƯỢC TIẾN ĐỘ CÔNG ĐOẠN --- */
+    function checkOrderStageProgress(orderCode) {
+      trackerBoxEl.style.display = 'block';
+      trackerTitleEl.innerText = '📍 Tiến độ đơn #' + orderCode;
+      trackerPillEl.className = 'tracker-status-pill';
+      trackerPillEl.innerText = '⏳ Đang tra cứu Sheet...';
+      renderStageProgressSteps([], '');
+
+      var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
+      var cbName = 'nthCheckProgStaff_' + Date.now();
+      var s = document.createElement('script');
+
+      window[cbName] = function(res) {
+        delete window[cbName];
+        if (s.parentNode) s.parentNode.removeChild(s);
+
+        if (res && res.success) {
+          var logs = Array.isArray(res.logs) ? res.logs : [];
+          syncQueue.forEach(function(q) {
+            if (q.code === orderCode) {
+              logs.push({ time: q.ts, stage: q.stage, worker: q.worker + ' (vừa quét)', status: 'Đã hoàn thành' });
+            }
+          });
+
+          var latestStage = logs.length > 0 ? logs[logs.length - 1].stage : '';
+          if (latestStage) {
+            trackerPillEl.className = 'tracker-status-pill has-data';
+            trackerPillEl.innerText = '✅ Mới nhất: ' + latestStage;
+          } else {
+            trackerPillEl.className = 'tracker-status-pill';
+            trackerPillEl.innerText = '⚪ Chưa ghi nhận công đoạn nào';
+          }
+          renderStageProgressSteps(logs, latestStage);
+        } else {
+          trackerPillEl.innerText = '⚠️ Không tải được tiến độ';
+        }
+      };
+
+      var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
+      s.src = cleanUrl + sep + 'action=checkProgress&code=' + encodeURIComponent(orderCode) + '&callback=' + cbName;
+      document.body.appendChild(s);
+    }
+
+    function renderStageProgressSteps(logs, latestStage) {
+      var stageMap = {};
+      logs.forEach(function(item) { stageMap[item.stage] = item; });
+
+      var html = '';
+      PRODUCTION_STAGES.forEach(function(st) {
+        var record = stageMap[st.key];
+        if (record) {
+          var isLatest = (st.key === latestStage) ? ' latest' : '';
+          html += '<div class="stage-step-row done' + isLatest + '">';
+          html += '<span>✅ ' + st.icon + ' <b>' + escapeHtml(st.key) + '</b></span>';
+          html += '<span class="stage-step-meta">' + escapeHtml(record.worker) + '<br>' + escapeHtml(record.time) + '</span>';
+          html += '</div>';
+        } else {
+          html += '<div class="stage-step-row">';
+          html += '<span>⬜ ' + st.icon + ' ' + escapeHtml(st.key) + '</span>';
+          html += '<span style="font-size:11px; color:#94a3b8;">Chưa xong</span>';
+          html += '</div>';
+        }
+      });
+      stageStepsListEl.innerHTML = html;
+    }
+
     /* --- ĐĂNG NHẬP & ĐỔI MẬT KHẨU --- */
     function togglePasswordVisibility(inputId) {
       var el = document.getElementById(inputId);
       if (el) el.type = (el.type === 'password') ? 'text' : 'password';
     }
+    passwordInputEl.addEventListener('keypress', function(e) { if (e.key === 'Enter') verifyAndLogin(); });
 
-    passwordInputEl.addEventListener('keypress', function(e) {
-      if (e.key === 'Enter') verifyAndLogin();
-    });
-
-    function showLoginError(msg) {
-      loginErrorEl.style.display = 'block';
-      loginErrorEl.innerText = '❌ ' + msg;
-    }
+    function showLoginError(msg) { loginErrorEl.style.display = 'block'; loginErrorEl.innerText = '❌ ' + msg; }
 
     function verifyAndLogin() {
       loginErrorEl.style.display = 'none';
@@ -397,25 +520,17 @@
 
       var timer = setTimeout(function() {
         if (finished) return;
-        finished = true;
-        cleanup();
-        loginBtnEl.disabled = false;
-        loginBtnEl.innerHTML = '🔓 Đăng nhập & Bắt đầu quét';
+        finished = true; cleanup();
+        loginBtnEl.disabled = false; loginBtnEl.innerHTML = '🔓 Đăng nhập & Bắt đầu quét';
         showLoginError('Mạng phản hồi chậm. Vui lòng bấm Đăng nhập lại!');
       }, 15000);
 
-      function cleanup() {
-        clearTimeout(timer);
-        delete window[cbName];
-        if (s.parentNode) s.parentNode.removeChild(s);
-      }
+      function cleanup() { clearTimeout(timer); delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s); }
 
       window[cbName] = function(res) {
         if (finished) return;
-        finished = true;
-        cleanup();
-        loginBtnEl.disabled = false;
-        loginBtnEl.innerHTML = '🔓 Đăng nhập & Bắt đầu quét';
+        finished = true; cleanup();
+        loginBtnEl.disabled = false; loginBtnEl.innerHTML = '🔓 Đăng nhập & Bắt đầu quét';
 
         if (res && res.success) {
           currentProfile = { worker: worker, stage: stage, loggedInAt: Date.now() };
@@ -428,21 +543,8 @@
         }
       };
 
-      s.onerror = function() {
-        if (finished) return;
-        finished = true;
-        cleanup();
-        loginBtnEl.disabled = false;
-        loginBtnEl.innerHTML = '🔓 Đăng nhập & Bắt đầu quét';
-        showLoginError('Không kết nối được tới máy chủ Google Sheet!');
-      };
-
       var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
-      s.src = cleanUrl + sep
-        + 'action=login'
-        + '&worker=' + encodeURIComponent(worker)
-        + '&password=' + encodeURIComponent(password)
-        + '&callback=' + cbName;
+      s.src = cleanUrl + sep + 'action=login&worker=' + encodeURIComponent(worker) + '&password=' + encodeURIComponent(password) + '&callback=' + cbName;
       document.body.appendChild(s);
     }
 
@@ -450,16 +552,11 @@
       document.getElementById('oldPassInput').value = '';
       document.getElementById('newPassInput').value = '';
       document.getElementById('confirmPassInput').value = '';
-      var msgEl = document.getElementById('changePassMsg');
-      msgEl.style.display = 'none';
+      document.getElementById('changePassMsg').style.display = 'none';
       document.getElementById('changePassBox').style.display = 'block';
       document.getElementById('oldPassInput').focus();
     }
-
-    function closeChangePassBox() {
-      document.getElementById('changePassBox').style.display = 'none';
-      safeFocusInput();
-    }
+    function closeChangePassBox() { document.getElementById('changePassBox').style.display = 'none'; safeFocusInput(); }
 
     function submitChangePassword() {
       if (!currentProfile) return;
@@ -474,57 +571,23 @@
       if (newP.length < 4) { msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ Mật khẩu mới phải từ 4 ký tự trở lên!'; msgEl.style.display = 'block'; return; }
       if (newP !== confirmP) { msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ Xác nhận mật khẩu mới chưa khớp!'; msgEl.style.display = 'block'; return; }
 
-      saveBtn.disabled = true;
-      saveBtn.innerHTML = '<span class="spinner"></span> Đang lưu...';
+      saveBtn.disabled = true; saveBtn.innerHTML = '<span class="spinner"></span> Đang lưu...';
 
       var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
       var cbName = 'nthChgPass_' + Date.now();
       var s = document.createElement('script');
-      var finished = false;
-
-      var timer = setTimeout(function() {
-        if (finished) return;
-        finished = true;
-        cleanup();
-        saveBtn.disabled = false;
-        saveBtn.innerHTML = '💾 Lưu mật khẩu mới';
-        msgEl.className = 'msg-box msg-err';
-        msgEl.innerText = '❌ Mạng chậm, vui lòng bấm Lưu lại!';
-        msgEl.style.display = 'block';
-      }, 15000);
-
-      function cleanup() {
-        clearTimeout(timer);
-        delete window[cbName];
-        if (s.parentNode) s.parentNode.removeChild(s);
-      }
-
       window[cbName] = function(res) {
-        if (finished) return;
-        finished = true;
-        cleanup();
-        saveBtn.disabled = false;
-        saveBtn.innerHTML = '💾 Lưu mật khẩu mới';
-
+        delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s);
+        saveBtn.disabled = false; saveBtn.innerHTML = '💾 Lưu mật khẩu mới';
         if (res && res.success) {
-          msgEl.className = 'msg-box msg-ok';
-          msgEl.innerText = '✅ ' + res.message;
-          msgEl.style.display = 'block';
+          msgEl.className = 'msg-box msg-ok'; msgEl.innerText = '✅ ' + res.message; msgEl.style.display = 'block';
           setTimeout(closeChangePassBox, 1500);
         } else {
-          msgEl.className = 'msg-box msg-err';
-          msgEl.innerText = '❌ ' + (res && res.message ? res.message : 'Lỗi đổi mật khẩu');
-          msgEl.style.display = 'block';
+          msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ ' + (res && res.message ? res.message : 'Lỗi đổi mật khẩu'); msgEl.style.display = 'block';
         }
       };
-
       var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
-      s.src = cleanUrl + sep
-        + 'action=changePassword'
-        + '&worker=' + encodeURIComponent(currentProfile.worker)
-        + '&oldPass=' + encodeURIComponent(oldP)
-        + '&newPass=' + encodeURIComponent(newP)
-        + '&callback=' + cbName;
+      s.src = cleanUrl + sep + 'action=changePassword&worker=' + encodeURIComponent(currentProfile.worker) + '&oldPass=' + encodeURIComponent(oldP) + '&newPass=' + encodeURIComponent(newP) + '&callback=' + cbName;
       document.body.appendChild(s);
     }
 
@@ -552,18 +615,10 @@
 
     /* --- HÀNG ĐỢI ĐỒNG BỘ NGẦM THEO LÔ --- */
     function loadSyncQueue() {
-      try {
-        var saved = JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY) || '[]');
-        if (Array.isArray(saved)) syncQueue = saved;
-      } catch (e) {}
+      try { var saved = JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY) || '[]'); if (Array.isArray(saved)) syncQueue = saved; } catch (e) {}
       updateQueueUI();
     }
-
-    function saveSyncQueue() {
-      try { localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(syncQueue)); } catch (e) {}
-      updateQueueUI();
-    }
-
+    function saveSyncQueue() { try { localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(syncQueue)); } catch (e) {} updateQueueUI(); }
     function updateQueueUI() {
       if (syncQueue.length === 0) {
         queueStatusBarEl.className = 'queue-bar';
@@ -577,31 +632,17 @@
     function enqueueStageCompletion(orderCode) {
       if (!currentProfile) { logoutAndSwitchUser(); return; }
       var ts = formatNowVi();
-      syncQueue.push({
-        id: Date.now() + '_' + Math.random().toString(36).substr(2, 5),
-        code: orderCode,
-        stage: currentProfile.stage,
-        worker: currentProfile.worker,
-        ts: ts
-      });
+      syncQueue.push({ id: Date.now() + '_' + Math.random().toString(36).substr(2, 5), code: orderCode, stage: currentProfile.stage, worker: currentProfile.worker, ts: ts });
       saveSyncQueue();
       addHistory(orderCode, currentProfile.stage, ts.split(' ')[1], false);
 
       if (batchDebounceTimer) clearTimeout(batchDebounceTimer);
-      batchDebounceTimer = setTimeout(function() {
-        flushSyncQueue(false);
-      }, 1200);
+      batchDebounceTimer = setTimeout(function() { flushSyncQueue(false); }, 1200);
     }
 
     function flushSyncQueue(isManual) {
-      if (isSyncingQueue) return;
-      if (syncQueue.length === 0) {
-        if (isManual) updateQueueUI();
-        return;
-      }
-
-      isSyncingQueue = true;
-      updateQueueUI();
+      if (isSyncingQueue || syncQueue.length === 0) { if (isManual) updateQueueUI(); return; }
+      isSyncingQueue = true; updateQueueUI();
 
       var batch = syncQueue.slice(0, 30);
       var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
@@ -609,67 +650,31 @@
       var s = document.createElement('script');
       var finished = false;
 
-      var timer = setTimeout(function() {
-        if (finished) return;
-        finished = true;
-        cleanup();
-        isSyncingQueue = false;
-        updateQueueUI();
-      }, 15000);
-
-      function cleanup() {
-        clearTimeout(timer);
-        delete window[cbName];
-        if (s.parentNode) s.parentNode.removeChild(s);
-      }
+      var timer = setTimeout(function() { if (finished) return; finished = true; cleanup(); isSyncingQueue = false; updateQueueUI(); }, 15000);
+      function cleanup() { clearTimeout(timer); delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s); }
 
       window[cbName] = function(res) {
         if (finished) return;
-        finished = true;
-        cleanup();
-        isSyncingQueue = false;
-
+        finished = true; cleanup(); isSyncingQueue = false;
         if (res && res.success) {
-          var sentIds = {};
-          var sentCodes = {};
-          batch.forEach(function(item) {
-            sentIds[item.id] = true;
-            sentCodes[item.code] = true;
-          });
+          var sentIds = {}, sentCodes = {};
+          batch.forEach(function(item) { sentIds[item.id] = true; sentCodes[item.code] = true; });
           syncQueue = syncQueue.filter(function(item) { return !sentIds[item.id]; });
           saveSyncQueue();
-
-          historyItems.forEach(function(h) {
-            if (sentCodes[h.code]) h.synced = true;
-          });
+          historyItems.forEach(function(h) { if (sentCodes[h.code]) h.synced = true; });
           try { localStorage.setItem(HISTORY_KEY, JSON.stringify(historyItems)); } catch (e) {}
           renderHistory();
-
-          if (syncQueue.length > 0) {
-            setTimeout(function() { flushSyncQueue(false); }, 300);
-          }
-        } else {
-          updateQueueUI();
-        }
+          if (syncQueue.length > 0) setTimeout(function() { flushSyncQueue(false); }, 300);
+        } else { updateQueueUI(); }
       };
 
-      s.onerror = function() {
-        if (finished) return;
-        finished = true;
-        cleanup();
-        isSyncingQueue = false;
-        updateQueueUI();
-      };
-
-      var payload = batch.map(function(b) {
-        return { code: b.code, stage: b.stage, worker: b.worker, ts: b.ts };
-      });
+      var payload = batch.map(function(b) { return { code: b.code, stage: b.stage, worker: b.worker, ts: b.ts }; });
       var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
       s.src = cleanUrl + sep + 'action=batchComplete&items=' + encodeURIComponent(JSON.stringify(payload)) + '&callback=' + cbName;
       document.body.appendChild(s);
     }
 
-    /* --- ĐỒNG BỘ DANH SÁCH NHÂN SỰ TỪ GOOGLE SHEET --- */
+    /* --- ĐỒNG BỘ DANH SÁCH NHÂN SỰ --- */
     function renderStaffDropdown(list, selectedName) {
       staffDirectory = (list && list.length) ? list : FALLBACK_STAFF;
       var html = '<option value="">-- Chọn tài khoản nhân sự (' + staffDirectory.length + ') --</option>';
@@ -685,22 +690,14 @@
       var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
       var cbName = 'nthStaffCb_' + Date.now();
       var s = document.createElement('script');
-
       window[cbName] = function(res) {
-        delete window[cbName];
-        if (s.parentNode) s.parentNode.removeChild(s);
+        delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s);
         if (res && res.success && Array.isArray(res.staff) && res.staff.length > 0) {
           try { localStorage.setItem(STAFF_CACHE_KEY, JSON.stringify(res.staff)); } catch (e) {}
           renderStaffDropdown(res.staff, workerSelectEl.value);
           if (showAlert) alert('Đã đồng bộ ' + res.staff.length + ' tài khoản từ Sheet DM_NHAN_SU!');
         }
       };
-
-      s.onerror = function() {
-        delete window[cbName];
-        if (s.parentNode) s.parentNode.removeChild(s);
-      };
-
       var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
       s.src = cleanUrl + sep + 'action=getStaff&callback=' + cbName;
       document.body.appendChild(s);
@@ -731,14 +728,14 @@
           currentProfile = savedProfile;
           applyProfileToUI();
         } else {
-          setupCardEl.style.display = 'block';
+          setupBoxEl.style.display = 'block';
         }
-      } catch (e) { setupCardEl.style.display = 'block'; }
+      } catch (e) { setupBoxEl.style.display = 'block'; }
 
       fetchStaffFromSheet(false);
     })();
 
-    /* --- XỬ LÝ MÃ ORDER & GỬI DỮ LIỆU --- */
+    /* --- XỬ LÝ MÃ ORDER --- */
     function normalizeOrderCode(raw) {
       var code = String(raw || '').trim().replace(/^#+/, '').toUpperCase().replace(/[|\\]/g, '/');
       if (!code) return '';
@@ -787,44 +784,33 @@
       if (navigator.vibrate) navigator.vibrate(80);
       flashCameraGreen();
 
+      if (workMode === 'track') {
+        statusEl.style.display = 'none';
+        checkOrderStageProgress(cleanCode);
+        safeFocusInput();
+        return;
+      }
+
       enqueueStageCompletion(cleanCode);
       statusEl.style.display = 'block';
       statusEl.innerText = '✅ ĐÃ CHỐT #' + cleanCode + ' [' + currentProfile.stage + '] (' + new Date().toLocaleTimeString('vi-VN') + ') — Đưa tiếp mã sau!';
       safeFocusInput();
     }
 
-    inputEl.addEventListener('keypress', function(e) {
-      if (e.key === 'Enter') handleManualSubmit();
-    });
+    inputEl.addEventListener('keypress', function(e) { if (e.key === 'Enter') handleManualSubmit(); });
+    function handleManualSubmit() { var val = inputEl.value.trim(); if (!val) { safeFocusInput(); return; } processIncomingCode(val); }
 
-    function handleManualSubmit() {
-      var val = inputEl.value.trim();
-      if (!val) { safeFocusInput(); return; }
-      processIncomingCode(val);
-    }
-
-    /* --- CAMERA MỞ XUYÊN SUỐT --- */
+    /* --- CAMERA --- */
     function toggleCamera() { isCameraRunning ? stopCamera() : startCamera(); }
-
     function startCamera() {
       var overlay = document.getElementById('cameraOverlay');
       overlay.style.display = 'block';
-      isFlashOn = false;
-      flashBtnEl.style.display = 'none';
+      isFlashOn = false; flashBtnEl.style.display = 'none';
 
       if (!html5QrCode) {
-        html5QrCode = new Html5Qrcode("cameraView", {
-          formatsToSupport: SUPPORTED_FORMATS,
-          useBarCodeDetectorIfSupported: true,
-          verbose: false
-        });
+        html5QrCode = new Html5Qrcode("cameraView", { formatsToSupport: SUPPORTED_FORMATS, useBarCodeDetectorIfSupported: true, verbose: false });
       }
-
-      var config = {
-        fps: 30,
-        qrbox: function(w, h) { return { width: Math.floor(w * 0.88), height: Math.floor(h * 0.48) }; },
-        videoConstraints: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } }
-      };
+      var config = { fps: 30, qrbox: function(w, h) { return { width: Math.floor(w * 0.88), height: Math.floor(h * 0.48) }; }, videoConstraints: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } } };
 
       html5QrCode.start({ facingMode: "environment" }, config, function(decodedText) {
         processIncomingCode(decodedText);
@@ -838,12 +824,8 @@
           if (adv.length) html5QrCode.applyVideoConstraints({ advanced: adv }).catch(function() {});
           if (caps && caps.torch) flashBtnEl.style.display = 'inline-flex';
         } catch (e) {}
-      }).catch(function(err) {
-        stopCamera();
-        alert('Không mở được Camera (' + err + '). Hãy cấp quyền hoặc dùng nút 🖼️ Ảnh.');
-      });
+      }).catch(function(err) { stopCamera(); alert('Không mở được Camera (' + err + ').'); });
     }
-
     function toggleFlash() {
       if (!html5QrCode || !isCameraRunning) return;
       isFlashOn = !isFlashOn;
@@ -852,30 +834,14 @@
         flashBtnEl.innerText = isFlashOn ? '💡 Tắt đèn' : '🔦 Bật đèn';
       }).catch(function() { isFlashOn = false; });
     }
-
     function stopCamera() {
       var overlay = document.getElementById('cameraOverlay');
-      isFlashOn = false;
-      flashBtnEl.style.display = 'none';
+      isFlashOn = false; flashBtnEl.style.display = 'none';
       if (html5QrCode && isCameraRunning) {
-        html5QrCode.stop().finally(function() {
-          isCameraRunning = false;
-          overlay.style.display = 'none';
-          document.getElementById('cameraToggleBtn').innerText = '📷 Quét mã';
-        });
-      } else {
-        overlay.style.display = 'none';
-        isCameraRunning = false;
-        document.getElementById('cameraToggleBtn').innerText = '📷 Quét mã';
-      }
+        html5QrCode.stop().finally(function() { isCameraRunning = false; overlay.style.display = 'none'; document.getElementById('cameraToggleBtn').innerText = '📷 Quét mã'; });
+      } else { overlay.style.display = 'none'; isCameraRunning = false; document.getElementById('cameraToggleBtn').innerText = '📷 Quét mã'; }
     }
-
-    function triggerNativeCamera() {
-      if (isCameraRunning) stopCamera();
-      var fi = document.getElementById('nativeCameraInput');
-      fi.value = ''; fi.click();
-    }
-
+    function triggerNativeCamera() { if (isCameraRunning) stopCamera(); var fi = document.getElementById('nativeCameraInput'); fi.value = ''; fi.click(); }
     function handleNativePhoto(e) {
       if (!e.target.files || !e.target.files.length) return;
       snapBtnEl.disabled = true;
@@ -894,9 +860,7 @@
       }
       var html = '';
       historyItems.forEach(function(item) {
-        var syncBadge = item.synced
-          ? '<span class="badge-ok">✔ Đã lưu</span>'
-          : '<span class="badge-queue">⏳ Đang đẩy</span>';
+        var syncBadge = item.synced ? '<span class="badge-ok">✔ Đã lưu</span>' : '<span class="badge-queue">⏳ Đang đẩy</span>';
         html += '<div class="history-item">';
         html += '<span>✅ <b>#' + escapeHtml(item.code) + '</b> <span class="badge-stage">' + escapeHtml(item.stage) + '</span> ' + syncBadge + '</span>';
         html += '<span style="color:#64748b; font-size:11px;">' + escapeHtml(item.time) + '</span>';
@@ -912,11 +876,7 @@
       renderHistory();
     }
 
-    function clearHistory() {
-      historyItems = [];
-      try { localStorage.removeItem(HISTORY_KEY); } catch (e) {}
-      renderHistory();
-    }
+    function clearHistory() { historyItems = []; try { localStorage.removeItem(HISTORY_KEY); } catch (e) {} renderHistory(); }
 
     try {
       var savedH = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
