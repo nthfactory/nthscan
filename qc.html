@@ -15,7 +15,7 @@
     body { padding: 10px; }
 
     .main-layout { display: flex; gap: 12px; align-items: stretch; width: 100%; min-height: calc(100vh - 20px); }
-    .left-panel { width: 360px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; }
+    .left-panel { width: 365px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; }
     .right-panel { flex: 1; min-width: 0; width: 100%; display: flex; }
 
     /* Header */
@@ -48,6 +48,24 @@
       border-radius: 7px; background: #fff; color: #0f172a; font-weight: 600; margin-bottom: 8px; outline: none;
     }
 
+    /* Công tắc 2 chế độ QC */
+    .qc-mode-bar {
+      display: flex; gap: 5px; background: #f1f5f9; padding: 4px; border-radius: 8px;
+      border: 1px solid #cbd5e1; margin-bottom: 8px;
+    }
+    .qc-mode-btn {
+      flex: 1; padding: 8px 6px; border: none; border-radius: 6px;
+      font-family: 'Montserrat', sans-serif; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; background: transparent; color: #475569; transition: all 0.15s; line-height: 1.25;
+    }
+    .qc-mode-btn.active-verify { background: #2563eb; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+    .qc-mode-btn.active-fast { background: #059669; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+
+    .fast-mode-hint {
+      display: none; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46;
+      font-size: 11.5px; font-weight: 600; padding: 7px 9px; border-radius: 6px; margin-bottom: 8px; line-height: 1.35;
+    }
+
     /* Thanh đồng bộ */
     .sync-bar { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #475569; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 4px 8px; margin-bottom: 8px; }
     .btn-sync { background: none; border: none; color: #2563eb; font-weight: 600; cursor: pointer; font-size: 11px; }
@@ -62,9 +80,13 @@
     /* Input & Nút quét */
     .input-box { width: 100%; padding: 11px 12px; font-size: 15px; border: 2px solid #2563eb; border-radius: 8px; outline: none; font-weight: 700; margin-bottom: 8px; }
     .input-box:focus { box-shadow: 0 0 0 3px rgba(37,99,235,0.2); }
+    .input-box.fast-input { border-color: #059669; background: #f0fdf4; color: #064e3b; }
+    .input-box.fast-input:focus { box-shadow: 0 0 0 3px rgba(5,150,105,0.25); background: #fff; }
+
     .btn-group { display: flex; gap: 6px; width: 100%; }
     .btn { padding: 10px; font-family: 'Montserrat', sans-serif; font-size: 12.5px; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
     .btn-primary { flex: 1; background: #2563eb; color: #fff; }
+    .btn-fast-submit { flex: 1; background: #059669; color: #fff; }
     .btn-camera { flex: 1.3; background: #0f766e; color: #fff; }
     .btn-snap { flex: 0.8; background: #e2e8f0; color: #1e293b; border: 1px solid #cbd5e1; }
     .btn-danger { background: #dc2626; color: #fff; }
@@ -72,7 +94,16 @@
     .btn-flash.active { background: #fef08a; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    /* KHỐI CHỐT HOÀN THÀNH CÔNG ĐOẠN (NỔI BẬT NGAY DƯỚI Ô QUÉT) */
+    /* Banner thông báo chế độ quét nhanh */
+    .fast-toast {
+      display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 700; line-height: 1.4;
+    }
+    .fast-loading { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+    .fast-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .fast-err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* KHỐI CHỐT HOÀN THÀNH SAU KHI SOI FILE */
     .signoff-box {
       display: none; margin-top: 10px; padding: 10px; border-radius: 9px;
       background: #f0fdf4; border: 2px solid #16a34a;
@@ -80,7 +111,7 @@
     .signoff-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .signoff-code { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; color: #14532d; }
     .btn-complete-big {
-      width: 100%; padding: 13px 12px; font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700;
+      width: 100%; padding: 13px 12px; font-family: 'Montserrat', sans-serif; font-size: 13.5px; font-weight: 700;
       background: #16a34a; color: #fff; border: none; border-radius: 8px; cursor: pointer;
       box-shadow: 0 3px 8px rgba(22, 163, 74, 0.3); transition: transform 0.1s;
     }
@@ -137,6 +168,7 @@
       .right-panel { order: 3; width: 100%; display: block; }
       .history-card { order: 4; }
       .pdf-container { height: 75vh; position: static; padding: 6px; }
+      body.fast-mode-active .right-panel { display: none; }
     }
   </style>
 </head>
@@ -149,7 +181,7 @@
           <img src="nthfactory.png" alt="NTH Logo" class="header-logo" onerror="this.style.display='none'">
           <div class="header-text">
             <h1>NTH - QC & Công Đoạn</h1>
-            <p>Quét 1 lần: Soi thiết kế + Chốt hoàn thành</p>
+            <p>Soi thiết kế & Chốt hoàn thành công đoạn</p>
           </div>
         </div>
       </div>
@@ -185,6 +217,16 @@
           <button class="btn-switch-user" onclick="openAccountSetup()">⚙️ Đổi</button>
         </div>
 
+        <!-- CÔNG TẮC 2 CHẾ ĐỘ CHO QC -->
+        <div class="qc-mode-bar">
+          <button id="btnModeVerify" class="qc-mode-btn active-verify" onclick="setQcMode('verify')">🔍 Soi thiết kế rồi chốt</button>
+          <button id="btnModeFast" class="qc-mode-btn" onclick="setQcMode('fast')">⚡ Quét nhanh liên tiếp</button>
+        </div>
+
+        <div id="fastModeHint" class="fast-mode-hint">
+          ⚡ <b>Chế độ quét nhanh:</b> Bỏ qua mở file thiết kế — bắn mã vạch hoặc quét QR sẽ <b>chốt hoàn thành ngay lập tức</b>.
+        </div>
+
         <!-- CAMERA -->
         <div id="cameraOverlay">
           <div id="cameraView"></div>
@@ -195,7 +237,7 @@
           </div>
         </div>
 
-        <div class="sync-bar">
+        <div id="syncBarRow" class="sync-bar">
           <span id="cacheStatusText">⏳ Đang nạp dữ liệu thiết kế...</span>
           <button id="syncBtn" class="btn-sync" onclick="preloadRecentOrders(true)">🔄 Làm mới</button>
         </div>
@@ -203,7 +245,7 @@
         <input type="text" id="orderInput" class="input-box" placeholder="Bắn mã Order để soi thiết kế..." autofocus autocomplete="off">
 
         <div class="btn-group">
-          <button id="searchBtn" class="btn btn-primary" onclick="handleSearch()">🔍 Kiểm tra</button>
+          <button id="searchBtn" class="btn btn-primary" onclick="handleMainAction()">🔍 Kiểm tra</button>
           <button id="cameraToggleBtn" class="btn btn-camera" onclick="toggleCamera()">📷 Quét mã</button>
           <button id="snapBtn" class="btn btn-snap" onclick="triggerNativeCamera()">🖼️ Ảnh</button>
         </div>
@@ -211,7 +253,10 @@
         <input type="file" id="nativeCameraInput" accept="image/*" style="display:none;" onchange="handleNativePhoto(event)">
         <div id="fileScanReader" style="display:none;"></div>
 
-        <!-- KHỐI CHỐT HOÀN THÀNH NGAY SAU KHI SOI FILE -->
+        <!-- THÔNG BÁO CHO CHẾ ĐỘ QUÉT NHANH LIÊN TIẾP -->
+        <div id="fastToast" class="fast-toast"></div>
+
+        <!-- KHỐI CHỐT HOÀN THÀNH SAU KHI SOI FILE (CHẾ ĐỘ 1) -->
         <div id="signoffBox" class="signoff-box">
           <div class="signoff-header">
             <span class="signoff-code" id="signoffOrderLabel">Đơn: #...</span>
@@ -230,7 +275,7 @@
 
       <div class="card history-card" style="flex:1;">
         <div class="history-header">
-          <div class="history-title">🕒 Lịch sử kiểm tra</div>
+          <div class="history-title">🕒 Lịch sử thao tác</div>
           <button class="btn-sync" style="color:#94a3b8;" onclick="clearHistory()">Xóa</button>
         </div>
         <div id="historyList">
@@ -264,7 +309,7 @@
 
         <div id="pdfEmptyState" class="pdf-empty">
           <div style="font-size: 40px;">🔎</div>
-          <div>Bắn mã vạch hoặc bấm <b>Quét mã</b>.<br>Bản vẽ thiết kế sẽ hiện bên phải để QC đối chiếu, sau đó bấm <b>✅ Chốt hoàn thành</b> bên trái.</div>
+          <div id="emptyStateText">Bắn mã vạch hoặc bấm <b>Quét mã</b>.<br>Bản vẽ thiết kế sẽ hiện bên phải để QC đối chiếu, sau đó bấm <b>✅ Chốt hoàn thành</b> bên trái.</div>
         </div>
 
         <div id="pdfScrollWrapper" class="pdf-scroll-wrapper" style="display:none;">
@@ -279,13 +324,14 @@
   </div>
 
   <script>
-    // 1. LINK APPS SCRIPT TRA CỨU THIẾT KẾ (GIỮ NGUYÊN LINK CŨ CỦA BẠN):
+    // 1. LINK APPS SCRIPT TRA CỨU THIẾT KẾ:
     var GAS_LOOKUP_URL = "https://script.google.com/macros/s/AKfycbwAJ1tBcHpvCoLpX1xcrKlJa1TnQ1IJ5dORwLjPL0e2TVDjuwfAow5ysPaNErYWray0/exec";
 
-    // 2. DÁN LINK APPS SCRIPT GHI NHẬN CÔNG ĐOẠN (FILE NTH_THEO DÕI TIẾN ĐỘ) VÀO ĐÂY:
-    var GAS_STAGE_URL = "https://script.google.com/macros/s/AKfycbysIfHagt9vEbogI_zrovUd5rZ9N_I6lIw9CrzeDQYCI8fW6qxVETAD9WT-EclBE0Ca/exec";
+    // 2. DÁN LINK APPS SCRIPT GHI NHẬN CÔNG ĐOẠN (NTH_THEO DÕI TIẾN ĐỘ) VÀO ĐÂY:
+    var GAS_STAGE_URL = "DAN_LINK_APPS_SCRIPT_TIEN_DO_VAO_DAY";
 
     var PROFILE_KEY = "nth_qc_account_v1";
+    var QC_MODE_KEY = "nth_qc_scan_mode_v1";
     var STAFF_CACHE_KEY = "nth_staff_list_cache_v1";
     var HISTORY_STORAGE_KEY = "nth_qc_history_v1";
     var PRELOAD_STORAGE_KEY = "nth_scan_preload_tracuu_v1";
@@ -304,12 +350,12 @@
       { name: "Trần Quang Đức", dept: "KHSX / Kho", defaultStage: "Đóng gói / Xuất kho" }
     ];
 
+    var qcMode = "verify"; // 'verify' (soi thiết kế rồi chốt) | 'fast' (quét nhanh liên tiếp)
     var staffDirectory = [];
     var currentProfile = null;
-    var activeOrderCode = ""; // Mã đơn đang hiển thị trên màn hình để QC bấm chốt
+    var activeOrderCode = "";
 
     var orderCache = {};
-    var externalDocCache = {};
     var historyItems = [];
     var currentZoom = 100;
     var lastScanTimestamp = 0;
@@ -322,6 +368,7 @@
     var flashBtnEl = document.getElementById('flashBtn');
     var syncBtnEl = document.getElementById('syncBtn');
     var cacheStatusEl = document.getElementById('cacheStatusText');
+    var fastToastEl = document.getElementById('fastToast');
     var signoffBoxEl = document.getElementById('signoffBox');
     var signoffLabelEl = document.getElementById('signoffOrderLabel');
     var btnCompleteEl = document.getElementById('btnCompleteStage');
@@ -359,7 +406,51 @@
     ];
 
     function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    /* --- CHUYỂN ĐỔI 2 CHẾ ĐỘ QC --- */
+    function setQcMode(mode) {
+      qcMode = mode;
+      try { localStorage.setItem(QC_MODE_KEY, mode); } catch (e) {}
+
+      var btnVerify = document.getElementById('btnModeVerify');
+      var btnFast = document.getElementById('btnModeFast');
+      var fastHint = document.getElementById('fastModeHint');
+      var syncRow = document.getElementById('syncBarRow');
+
+      fastToastEl.style.display = 'none';
+
+      if (mode === 'fast') {
+        document.body.classList.add('fast-mode-active');
+        btnVerify.className = 'qc-mode-btn';
+        btnFast.className = 'qc-mode-btn active-fast';
+        fastHint.style.display = 'block';
+        syncRow.style.display = 'none';
+        signoffBoxEl.style.display = 'none';
+        resultEl.style.display = 'none';
+
+        inputEl.classList.add('fast-input');
+        inputEl.placeholder = '⚡ Bắn mã liên tiếp để chốt xong...';
+        btnEl.className = 'btn btn-fast-submit';
+        btnEl.innerHTML = '✅ Chốt ngay';
+
+        document.getElementById('emptyStateText').innerHTML = '⚡ Đang bật <b>Chế độ quét nhanh liên tiếp</b>.<br>Mỗi lần quét mã sẽ chốt hoàn thành ngay mà không mở file thiết kế.';
+      } else {
+        document.body.classList.remove('fast-mode-active');
+        btnVerify.className = 'qc-mode-btn active-verify';
+        btnFast.className = 'qc-mode-btn';
+        fastHint.style.display = 'none';
+        syncRow.style.display = 'flex';
+
+        inputEl.classList.remove('fast-input');
+        inputEl.placeholder = 'Bắn mã Order để soi thiết kế...';
+        btnEl.className = 'btn btn-primary';
+        btnEl.innerHTML = '🔍 Kiểm tra';
+
+        document.getElementById('emptyStateText').innerHTML = 'Bắn mã vạch hoặc bấm <b>Quét mã</b>.<br>Bản vẽ thiết kế sẽ hiện bên phải để QC đối chiếu, sau đó bấm <b>✅ Chốt hoàn thành</b> bên trái.';
+      }
+      inputEl.focus();
     }
 
     /* --- 1. TÀI KHOẢN NHÂN SỰ --- */
@@ -452,21 +543,36 @@
           document.getElementById('setupBox').style.display = 'block';
         }
       } catch (e) { document.getElementById('setupBox').style.display = 'block'; }
+
+      try {
+        var savedMode = localStorage.getItem(QC_MODE_KEY);
+        if (savedMode === 'fast' || savedMode === 'verify') {
+          setQcMode(savedMode);
+        }
+      } catch (e) {}
+
       fetchStaffFromSheet(false);
     })();
 
     /* --- 2. GỬI XÁC NHẬN HOÀN THÀNH CÔNG ĐOẠN VỀ SHEET --- */
-    function confirmStageComplete() {
-      if (!activeOrderCode) return;
+    function sendStageRecordRequest(orderCode, isFastMode) {
       if (!currentProfile) { openAccountSetup(); return; }
       if (!GAS_STAGE_URL || GAS_STAGE_URL.indexOf('http') !== 0) {
         alert('Bạn chưa dán link Apps Script tiến độ vào biến GAS_STAGE_URL!');
         return;
       }
 
-      btnCompleteEl.disabled = true;
-      btnCompleteEl.innerHTML = '<span class="spinner"></span> Đang ghi nhận...';
-      signoffFbEl.style.display = 'none';
+      if (isFastMode) {
+        btnEl.disabled = true;
+        btnEl.innerHTML = '<span class="spinner"></span>';
+        fastToastEl.style.display = 'block';
+        fastToastEl.className = 'fast-toast fast-loading';
+        fastToastEl.innerText = '⏳ Đang chốt nhanh #' + orderCode + ' (' + currentProfile.stage + ')...';
+      } else {
+        btnCompleteEl.disabled = true;
+        btnCompleteEl.innerHTML = '<span class="spinner"></span> Đang ghi nhận...';
+        signoffFbEl.style.display = 'none';
+      }
 
       var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
       var cbName = 'nthQcDone_' + Date.now();
@@ -477,11 +583,19 @@
         if (finished) return;
         finished = true;
         cleanup();
-        btnCompleteEl.disabled = false;
-        btnCompleteEl.innerText = '✅ CHỐT HOÀN THÀNH [' + currentProfile.stage.toUpperCase() + ']';
-        signoffFbEl.style.display = 'block';
-        signoffFbEl.className = 'signoff-feedback fb-err';
-        signoffFbEl.innerText = '❌ Mạng chậm, vui lòng bấm chốt lại!';
+        if (isFastMode) {
+          btnEl.disabled = false;
+          btnEl.innerHTML = '✅ Chốt ngay';
+          fastToastEl.className = 'fast-toast fast-err';
+          fastToastEl.innerText = '❌ Mạng chậm, chưa ghi nhận được #' + orderCode + '. Vui lòng bắn lại!';
+        } else {
+          btnCompleteEl.disabled = false;
+          btnCompleteEl.innerText = '✅ CHỐT HOÀN THÀNH [' + currentProfile.stage.toUpperCase() + ']';
+          signoffFbEl.style.display = 'block';
+          signoffFbEl.className = 'signoff-feedback fb-err';
+          signoffFbEl.innerText = '❌ Mạng chậm, vui lòng bấm chốt lại!';
+        }
+        inputEl.focus();
       }, 15000);
 
       function cleanup() {
@@ -495,15 +609,37 @@
         finished = true;
         cleanup();
 
+        if (isFastMode) {
+          btnEl.disabled = false;
+          btnEl.innerHTML = '✅ Chốt ngay';
+          if (res && res.success) {
+            playBeep(true);
+            fastToastEl.style.display = 'block';
+            fastToastEl.className = 'fast-toast fast-ok';
+            fastToastEl.innerText = '✅ ' + res.message + ' (' + res.timestamp + ')';
+            addHistory(orderCode, '', null, true, [], false, '', true);
+          } else {
+            playBeep(false);
+            fastToastEl.style.display = 'block';
+            fastToastEl.className = 'fast-toast fast-err';
+            fastToastEl.innerText = '❌ ' + (res && res.message ? res.message : 'Lỗi ghi dữ liệu');
+          }
+          inputEl.value = '';
+          inputEl.focus();
+          return;
+        }
+
+        // Chế độ Soi thiết kế rồi chốt
         if (res && res.success) {
-          playBeep();
+          playBeep(true);
           btnCompleteEl.classList.add('done');
           btnCompleteEl.innerText = '✔ ĐÃ CHỐT XONG (' + res.timestamp + ')';
           signoffFbEl.style.display = 'block';
           signoffFbEl.className = 'signoff-feedback fb-ok';
           signoffFbEl.innerText = '✅ ' + res.message;
-          markHistoryCompleted(activeOrderCode);
+          markHistoryCompleted(orderCode);
         } else {
+          playBeep(false);
           btnCompleteEl.disabled = false;
           btnCompleteEl.innerText = '✅ CHỐT HOÀN THÀNH [' + currentProfile.stage.toUpperCase() + ']';
           signoffFbEl.style.display = 'block';
@@ -515,19 +651,43 @@
 
       var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
       s.src = cleanUrl + sep
-        + 'code=' + encodeURIComponent(activeOrderCode)
+        + 'code=' + encodeURIComponent(orderCode)
         + '&stage=' + encodeURIComponent(currentProfile.stage)
         + '&worker=' + encodeURIComponent(currentProfile.worker)
         + '&callback=' + cbName;
       document.body.appendChild(s);
     }
 
-    /* --- 3. TRA CỨU & HIỂN THỊ FILE THIẾT KẾ --- */
+    function confirmStageComplete() {
+      if (!activeOrderCode) return;
+      sendStageRecordRequest(activeOrderCode, false);
+    }
+
+    /* --- 3. ĐIỀU PHỐI HÀNH ĐỘNG QUÉT / NHẬP MÃ --- */
     function normalizeOrderCode(raw) {
       var code = String(raw || '').trim().replace(/^#+/, '').toUpperCase().replace(/[|\\]/g, '/');
       if (!code) return '';
       var m = code.match(/([A-Z0-9]+-[A-Z0-9\/-]+|[A-Z]*\d{5,}[A-Z0-9\/-]*)$/);
       return m ? m[1] : code;
+    }
+
+    function handleMainAction() {
+      var now = Date.now();
+      if (now - lastScanTimestamp < 600) { inputEl.value = ''; return; }
+      var cleanCode = normalizeOrderCode(inputEl.value);
+      if (!cleanCode) { inputEl.value = ''; inputEl.focus(); return; }
+
+      lastScanTimestamp = now;
+      inputEl.value = '';
+
+      // Nếu đang bật Chế độ Quét nhanh liên tiếp -> Chốt thẳng về Sheet, bỏ qua mở bản vẽ
+      if (qcMode === 'fast') {
+        sendStageRecordRequest(cleanCode, true);
+        return;
+      }
+
+      // Chế độ Soi thiết kế rồi chốt
+      runDesignLookup(cleanCode);
     }
 
     function expandDriveUrl(compact) {
@@ -594,13 +754,11 @@
       designImageEl.style.width = (100 / scale) + '%';
       designImageEl.style.height = (100 / scale) + '%';
       designImageEl.style.transform = 'scale(' + scale + ')';
-      aiCanvasContainerEl.style.width = (100 / scale) + '%';
-      aiCanvasContainerEl.style.transform = 'scale(' + scale + ')';
     }
     function changeZoom(delta) { currentZoom = Math.min(250, Math.max(100, currentZoom + delta)); applyZoom(); }
     function resetZoom() { currentZoom = 100; applyZoom(); pdfScrollWrapperEl.scrollTop = 0; pdfScrollWrapperEl.scrollLeft = 0; }
 
-    function playBeep() {
+    function playBeep(isOk) {
       try {
         var AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
@@ -608,21 +766,20 @@
         var osc = ctx.createOscillator();
         var gain = ctx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(1800, ctx.currentTime);
+        osc.frequency.setValueAtTime(isOk === false ? 450 : 1800, ctx.currentTime);
         gain.gain.setValueAtTime(0.25, ctx.currentTime);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start();
-        osc.stop(ctx.currentTime + 0.12);
+        osc.stop(ctx.currentTime + (isOk === false ? 0.3 : 0.12));
       } catch (e) {}
     }
 
     inputEl.addEventListener('keypress', function(e) {
-      if (e.key === 'Enter') handleSearch();
+      if (e.key === 'Enter') handleMainAction();
     });
 
     function isDirectImageUrl(url) { return /\.(png|jpe?g|webp|gif|bmp|svg)(\?.*|#.*)?$/i.test(url); }
-    function isExternalVectorAiUrl(url) { return /\.(ai|eps)(\?.*|#.*)?$/i.test(url) && url.indexOf('drive.google.com') === -1; }
     function toEmbedUrl(url) {
       var m = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
       return (m && url.indexOf('/folders/') === -1) ? ('https://drive.google.com/file/d/' + m[1] + '/preview') : url;
@@ -639,13 +796,11 @@
       pdfEmptyEl.style.display = 'none';
 
       if (isDirectImageUrl(fileUrl)) {
-        aiCanvasContainerEl.style.display = 'none';
         pdfFrameEl.style.display = 'none';
         pdfFrameEl.src = 'about:blank';
         designImageEl.src = fileUrl;
         designImageEl.style.display = 'block';
       } else {
-        aiCanvasContainerEl.style.display = 'none';
         designImageEl.style.display = 'none';
         designImageEl.removeAttribute('src');
         pdfFrameEl.style.display = 'block';
@@ -720,20 +875,12 @@
       }
     }
 
-    function handleSearch() {
-      var now = Date.now();
-      if (now - lastScanTimestamp < 600) { inputEl.value = ''; return; }
-      var cleanCode = normalizeOrderCode(inputEl.value);
-      if (!cleanCode) { inputEl.value = ''; inputEl.focus(); return; }
-
-      lastScanTimestamp = now;
-      inputEl.value = '';
-
+    function runDesignLookup(cleanCode) {
       var cached = orderCache[cleanCode];
       if (cached && cached.resolved) {
         var hasUrl = Boolean(cached.pdfUrl && cached.pdfUrl.indexOf("http") === 0 && cached.pdfUrl.indexOf("/folders/") === -1);
         displayOrder(cached.orderCode, cached.specs, cached.pdfUrl, hasUrl, cached.files, cached.isFolder, cached.origUrl);
-        addHistory(cached.orderCode, cached.specs, hasUrl ? cached.pdfUrl : null, true, cached.files, cached.isFolder, cached.origUrl);
+        addHistory(cached.orderCode, cached.specs, hasUrl ? cached.pdfUrl : null, true, cached.files, cached.isFolder, cached.origUrl, false);
         inputEl.focus();
         return;
       }
@@ -758,16 +905,15 @@
             files: Array.isArray(res.files) ? res.files : [], resolved: true
           };
           displayOrder(res.orderCode, res.specs, res.pdfUrl, validHasLink, res.files, res.isFolder, res.origUrl);
-          addHistory(res.orderCode, res.specs, validHasLink ? res.pdfUrl : null, true, res.files, res.isFolder, res.origUrl);
+          addHistory(res.orderCode, res.specs, validHasLink ? res.pdfUrl : null, true, res.files, res.isFolder, res.origUrl, false);
         } else {
-          // Dù chưa thấy file thiết kế vẫn cho phép QC chốt công đoạn nếu cần
           activateSignoffBox(cleanCode);
           resultEl.style.display = 'block';
           specsEl.innerText = (res && res.message) ? res.message : 'Không tìm thấy thông tin trên Sheet tra cứu.';
           pdfScrollWrapperEl.style.display = 'none';
           pdfEmptyEl.style.display = 'flex';
           pdfEmptyEl.innerHTML = '<div style="font-size:36px;">🔴</div><div style="color:#b91c1c;font-weight:600;">Không có bản vẽ cho #' + escapeHtml(cleanCode) + '</div>';
-          addHistory(cleanCode, '', null, false, [], false, '');
+          addHistory(cleanCode, '', null, false, [], false, '', false);
         }
         inputEl.focus();
       };
@@ -791,11 +937,11 @@
       html5QrCode.start({ facingMode: "environment" }, config, function(decodedText) {
         if (isScanLocked) return;
         isScanLocked = true;
-        playBeep();
+        if (qcMode === 'verify') playBeep(true);
         if (navigator.vibrate) navigator.vibrate(100);
         inputEl.value = decodedText;
         stopCamera();
-        handleSearch();
+        handleMainAction();
       }, function() {}).then(function() {
         isCameraRunning = true;
         document.getElementById('cameraToggleBtn').innerText = '✖ Tắt Cam';
@@ -831,7 +977,7 @@
       snapBtnEl.disabled = true;
       var scanner = new Html5Qrcode("fileScanReader", { formatsToSupport: SUPPORTED_FORMATS });
       scanner.scanFile(e.target.files[0], false).then(function(decoded) {
-        snapBtnEl.disabled = false; scanner.clear(); playBeep(); inputEl.value = decoded; handleSearch();
+        snapBtnEl.disabled = false; scanner.clear(); inputEl.value = decoded; handleMainAction();
       }).catch(function() { snapBtnEl.disabled = false; scanner.clear(); alert('Không đọc được mã trong ảnh.'); });
     }
 
@@ -845,16 +991,16 @@
       historyItems.forEach(function(item, idx) {
         var doneBadge = item.completed ? ' <span class="badge-ok">✔ Đã chốt</span>' : '';
         html += '<div class="history-item">';
-        html += '<span>' + (item.success ? '🟢' : '🔴') + ' <b>#' + escapeHtml(item.code) + '</b>' + doneBadge + '</span>';
-        html += '<button class="btn-sync" onclick="previewFromHistory(' + idx + ')">👁️ Xem</button>';
+        html += '<span>' + (item.completed ? '✅' : (item.success ? '🟢' : '🔴')) + ' <b>#' + escapeHtml(item.code) + '</b>' + doneBadge + '</span>';
+        html += '<button class="btn-sync" onclick="previewFromHistory(' + idx + ')">👁️ Soi file</button>';
         html += '</div>';
       });
       historyEl.innerHTML = html;
     }
 
-    function addHistory(code, specs, url, success, files, isFolder, origUrl) {
+    function addHistory(code, specs, url, success, files, isFolder, origUrl, forceCompleted) {
       var prev = historyItems.find(function(i) { return i.code === code; });
-      var wasCompleted = prev ? prev.completed : false;
+      var wasCompleted = forceCompleted || (prev ? prev.completed : false);
       historyItems = historyItems.filter(function(i) { return i.code !== code; });
       historyItems.unshift({ code: code, specs: specs, url: url, success: success, completed: wasCompleted, files: files || [], isFolder: Boolean(isFolder), origUrl: origUrl || '' });
       if (historyItems.length > 80) historyItems.pop();
@@ -871,7 +1017,9 @@
     function clearHistory() { historyItems = []; try { localStorage.removeItem(HISTORY_STORAGE_KEY); } catch (e) {} renderHistory(); }
     function previewFromHistory(idx) {
       var item = historyItems[idx];
-      if (item) displayOrder(item.code, item.specs, item.url, Boolean(item.url), item.files, item.isFolder, item.origUrl);
+      if (!item) return;
+      if (qcMode === 'fast') setQcMode('verify');
+      runDesignLookup(item.code);
     }
 
     try {
