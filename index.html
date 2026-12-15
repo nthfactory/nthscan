@@ -90,6 +90,7 @@
     /* Thông báo hỗ trợ riêng cho file .AI ngoài Drive */
     .ai-notice-bar { display: none; align-items: center; justify-content: space-between; gap: 8px; background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; font-size: 12px; padding: 6px 10px; border-radius: 6px; margin-bottom: 6px; flex-shrink: 0; }
     
+    /* Vùng hiển thị file thiết kế tự co giãn đầy khung */
     .pdf-scroll-wrapper { flex: 1; min-height: 0; width: 100%; height: 100%; overflow: auto; -webkit-overflow-scrolling: touch; border-radius: 6px; background: #ffffff; position: relative; }
     .pdf-zoom-stage { width: 100%; height: 100%; position: relative; display: flex; align-items: center; justify-content: center; }
     .pdf-frame { width: 100%; height: 100%; border: none; display: block; transform-origin: 0 0; background: #ffffff; }
@@ -520,6 +521,7 @@
       return url;
     }
 
+    // Tự động tính tỷ lệ co giãn vừa khít chiều ngang khung nhìn khi dựng PDF / .AI bằng Canvas
     function drawBufferToCanvas(buffer, fallbackMsgHtml) {
       pdfjsLib.getDocument({ data: buffer }).promise
         .then(function(pdfDoc) {
@@ -564,6 +566,101 @@
         bytes[i] = binaryStr.charCodeAt(i);
       }
       return bytes;
+    }
+
+    // Tải trực tiếp file PDF/AI/Ảnh từ Google Drive qua Apps Script và dựng tràn full chiều ngang khung
+    function renderDrivePdfDirect(fileId, originalUrl) {
+      pdfFrameEl.style.display = 'none';
+      pdfFrameEl.src = 'about:blank';
+      designImageEl.style.display = 'none';
+      designImageEl.removeAttribute('src');
+
+      aiCanvasContainerEl.style.display = 'flex';
+      aiCanvasContainerEl.innerHTML = '<div class="ai-loading-msg">⏳ Đang dựng bản vẽ tràn khung...</div>';
+
+      var failHtml = '<div class="ai-loading-msg" style="color:#9a3412;">Đang chuyển sang trình xem dự phòng...</div>';
+
+      function fallbackToIframe() {
+        aiCanvasContainerEl.style.display = 'none';
+        aiCanvasContainerEl.innerHTML = '';
+        pdfFrameEl.style.display = 'block';
+        pdfFrameEl.src = toEmbedUrl(originalUrl);
+      }
+
+      if (typeof pdfjsLib === "undefined") {
+        fallbackToIframe();
+        return;
+      }
+
+      if (externalDocCache['DRV_' + fileId]) {
+        var cachedItem = externalDocCache['DRV_' + fileId];
+        if (cachedItem.isImage) {
+          aiCanvasContainerEl.style.display = 'none';
+          aiCanvasContainerEl.innerHTML = '';
+          designImageEl.src = cachedItem.dataUrl;
+          designImageEl.style.display = 'block';
+        } else {
+          drawBufferToCanvas(cachedItem.bytes.slice(0), failHtml);
+        }
+        return;
+      }
+
+      function onDriveDataReady(res) {
+        if (res && res.success && res.base64) {
+          // Nếu file Drive là ảnh (PNG/JPG), hiển thị thẳng vào thẻ img full khung
+          if (res.mimeType && res.mimeType.indexOf('image/') === 0) {
+            var dataUrl = 'data:' + res.mimeType + ';base64,' + res.base64;
+            externalDocCache['DRV_' + fileId] = { isImage: true, dataUrl: dataUrl };
+            aiCanvasContainerEl.style.display = 'none';
+            aiCanvasContainerEl.innerHTML = '';
+            designImageEl.src = dataUrl;
+            designImageEl.style.display = 'block';
+            return;
+          }
+          var bytes = base64ToUint8Array(res.base64);
+          externalDocCache['DRV_' + fileId] = { isImage: false, bytes: bytes };
+          drawBufferToCanvas(bytes.slice(0), failHtml);
+        } else {
+          // File vượt quá 15MB hoặc lỗi mạng -> tự động mở bằng trình xem Drive dự phòng
+          fallbackToIframe();
+        }
+      }
+
+      if (IS_GAS_HOSTED) {
+        google.script.run
+          .withSuccessHandler(onDriveDataReady)
+          .withFailureHandler(fallbackToIframe)
+          .getDriveFileBase64(fileId);
+        return;
+      }
+
+      var cleanApiUrl = GAS_API_URL.replace(/\/u\/\d+\//, '/');
+      var cbName = 'nthDrv_' + Date.now();
+      var s = document.createElement('script');
+
+      var timer = setTimeout(function() {
+        delete window[cbName];
+        if (s.parentNode) s.parentNode.removeChild(s);
+        fallbackToIframe();
+      }, 15000);
+
+      window[cbName] = function(res) {
+        clearTimeout(timer);
+        delete window[cbName];
+        if (s.parentNode) s.parentNode.removeChild(s);
+        onDriveDataReady(res);
+      };
+
+      s.onerror = function() {
+        clearTimeout(timer);
+        delete window[cbName];
+        if (s.parentNode) s.parentNode.removeChild(s);
+        fallbackToIframe();
+      };
+
+      var sep = cleanApiUrl.indexOf('?') === -1 ? '?' : '&';
+      s.src = cleanApiUrl + sep + 'action=getPdfData&fileId=' + encodeURIComponent(fileId) + '&callback=' + cbName;
+      document.body.appendChild(s);
     }
 
     function renderExternalDocDirect(url, isAi) {
@@ -656,7 +753,7 @@
       }
     }
 
-    // Hiển thị một URL thiết kế cụ thể vào khung xem bên phải
+    // Hiển thị một URL thiết kế cụ thể vào khung xem bên phải (tự co giãn full khung mọi định dạng)
     function renderSingleFileUrl(fileUrl) {
       resetZoom();
       btnTabEl.href = fileUrl;
@@ -666,11 +763,19 @@
       pdfScrollWrapperEl.style.display = 'block';
       pdfEmptyEl.style.display = 'none';
 
-      if (isExternalVectorAiUrl(fileUrl)) {
+      var driveMatch = (fileUrl.indexOf('/folders/') === -1)
+        ? (fileUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || fileUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/))
+        : null;
+
+      if (driveMatch) {
+        // Mọi file Google Drive (PDF, Ảnh, AI) dựng trực tiếp tràn 100% chiều ngang khung, không viền đen
+        aiNoticeBarEl.style.display = 'none';
+        renderDrivePdfDirect(driveMatch[1], fileUrl);
+      } else if (isExternalVectorAiUrl(fileUrl)) {
         aiNoticeBarEl.style.display = 'flex';
         btnAiDownloadEl.href = fileUrl;
         renderExternalDocDirect(fileUrl, true);
-      } else if (isExternalPdfUrl(fileUrl) && isMobileDevice()) {
+      } else if (isExternalPdfUrl(fileUrl)) {
         aiNoticeBarEl.style.display = 'none';
         renderExternalDocDirect(fileUrl, false);
       } else if (isDirectImageUrl(fileUrl)) {
