@@ -2,235 +2,406 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>NTH - Ghi Nhận Công Đoạn</title>
+  <title>NTH - QC Kiểm Tra Thiết Kế & Chốt Công Đoạn</title>
   <link rel="icon" type="image/png" href="nthfactory.png">
   <link rel="apple-touch-icon" href="nthfactory.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Roboto', sans-serif; }
-    body { background-color: #f1f5f9; color: #0f172a; padding: 12px; display: flex; justify-content: center; }
-    .container { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 12px; }
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; background-color: #f1f5f9; color: #0f172a; }
+    body { padding: 10px; }
 
-    .header { background: #064e3b; color: #fff; padding: 12px 14px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .main-layout { display: flex; gap: 12px; align-items: stretch; width: 100%; min-height: calc(100vh - 20px); }
+    .left-panel { width: 365px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; }
+    .right-panel { flex: 1; min-width: 0; width: 100%; display: flex; }
+
+    /* Header */
+    .header { background: #1e293b; color: #fff; padding: 10px 14px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
     .header-brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
-    .header-logo { height: 40px; width: auto; max-width: 110px; object-fit: contain; border-radius: 6px; background: #fff; padding: 4px 8px; }
-    .header-text h1 { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
-    .header-text p { font-size: 11.5px; opacity: 0.9; margin-top: 2px; }
+    .header-logo { height: 38px; width: auto; max-width: 110px; object-fit: contain; border-radius: 6px; background: #fff; padding: 4px 8px; }
+    .header-text h1 { font-family: 'Montserrat', sans-serif; font-size: 14.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    .header-text p { font-size: 11px; opacity: 0.85; margin-top: 2px; }
 
-    .card { background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border: 1px solid #cbd5e1; }
+    .card { background: #fff; border-radius: 10px; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); border: 1px solid #cbd5e1; width: 100%; }
 
-    /* Màn hình thiết lập tài khoản 1 lần */
-    .setup-title { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; color: #065f46; margin-bottom: 4px; }
-    .setup-desc { font-size: 12.5px; color: #475569; margin-bottom: 14px; line-height: 1.4; }
-    .field-group { margin-bottom: 12px; }
-    .field-label { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
-    .btn-reload-staff { background: none; border: none; color: #2563eb; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .select-box, .text-input {
-      width: 100%; padding: 11px 12px; font-size: 14px; border: 1.5px solid #cbd5e1;
-      border-radius: 8px; background: #f8fafc; color: #0f172a; font-weight: 600; outline: none;
-    }
-    .select-box:focus, .text-input:focus { border-color: #059669; background: #fff; }
-
-    /* Thẻ tài khoản đã lưu */
+    /* Thẻ tài khoản nhân sự */
     .user-badge-bar {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       background: #ecfdf5; border: 1.5px solid #6ee7b7; border-radius: 8px;
-      padding: 9px 12px; margin-bottom: 12px;
+      padding: 8px 10px; margin-bottom: 8px;
     }
-    .user-info { display: flex; flex-direction: column; gap: 2px; }
-    .user-name-line { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; color: #064e3b; }
-    .user-stage-line { font-size: 12px; font-weight: 600; color: #047857; }
+    .user-name-line { font-family: 'Montserrat', sans-serif; font-size: 13.5px; font-weight: 700; color: #064e3b; }
+    .user-stage-line { font-size: 11.5px; font-weight: 600; color: #047857; }
     .btn-switch-user {
       background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 6px;
-      padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
 
+    /* Setup tài khoản 1 lần */
+    .setup-box { background: #f8fafc; border: 1.5px dashed #059669; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+    .field-label { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    .select-box, .text-input {
+      width: 100%; padding: 9px 10px; font-size: 13px; border: 1.5px solid #cbd5e1;
+      border-radius: 7px; background: #fff; color: #0f172a; font-weight: 600; margin-bottom: 8px; outline: none;
+    }
+
+    /* Công tắc 2 chế độ QC */
+    .qc-mode-bar {
+      display: flex; gap: 5px; background: #f1f5f9; padding: 4px; border-radius: 8px;
+      border: 1px solid #cbd5e1; margin-bottom: 8px;
+    }
+    .qc-mode-btn {
+      flex: 1; padding: 8px 6px; border: none; border-radius: 6px;
+      font-family: 'Montserrat', sans-serif; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; background: transparent; color: #475569; transition: all 0.15s; line-height: 1.25;
+    }
+    .qc-mode-btn.active-verify { background: #2563eb; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+    .qc-mode-btn.active-fast { background: #059669; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+
+    /* Thanh trạng thái hàng đợi đồng bộ ngầm */
+    .queue-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;
+      padding: 5px 8px; margin-bottom: 8px; font-size: 11.5px; font-weight: 600; color: #334155;
+    }
+    .queue-bar.has-pending { background: #fefce8; border-color: #fde047; color: #854d0e; }
+    .queue-bar.all-synced { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+
     /* Camera */
-    #cameraOverlay { display: none; margin-bottom: 12px; border: 2px solid #059669; border-radius: 8px; overflow: hidden; background: #000; }
-    #cameraView { width: 100%; min-height: 220px; }
-    .scan-hint { color: #fef08a; font-size: 11px; text-align: center; padding: 5px; background: #1e293b; }
+    #cameraOverlay { display: none; margin-bottom: 8px; border: 2.5px solid #059669; border-radius: 8px; overflow: hidden; background: #000; position: relative; }
+    #cameraView { width: 100%; min-height: 210px; }
+    .cam-live-badge {
+      position: absolute; top: 8px; left: 8px; z-index: 10;
+      background: rgba(5, 150, 105, 0.92); color: #fff; font-size: 11px; font-weight: 700;
+      padding: 4px 8px; border-radius: 5px; display: none;
+    }
+    .scan-hint { color: #fef08a; font-size: 11.5px; text-align: center; padding: 5px; background: #1e293b; font-weight: 600; }
     .cam-controls { display: flex; gap: 6px; padding: 6px; background: #0f172a; }
     .cam-controls .btn { flex: 1; padding: 9px; font-size: 12px; }
 
-    /* Ô bắn mã Order */
-    .order-input {
-      width: 100%; padding: 13px 12px; font-size: 17px; border: 2px solid #059669;
-      border-radius: 8px; outline: none; font-weight: 700; margin-bottom: 10px;
-      background: #fff; color: #064e3b;
-    }
-    .order-input:focus { box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2); }
+    /* Thanh đồng bộ */
+    .sync-bar { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #475569; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 4px 8px; margin-bottom: 8px; }
+    .btn-sync { background: none; border: none; color: #2563eb; font-weight: 600; cursor: pointer; font-size: 11px; }
 
-    .btn-group { display: flex; gap: 8px; }
-    .btn {
-      padding: 12px 10px; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
-      border: none; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-    }
-    .btn-full { width: 100%; padding: 13px; font-size: 14px; }
-    .btn-submit { flex: 1.3; background: #059669; color: #fff; }
-    .btn-submit:hover { background: #047857; }
-    .btn-camera { flex: 1.3; background: #2563eb; color: #fff; }
-    .btn-camera:hover { background: #1d4ed8; }
+    /* Input & Nút quét */
+    .input-box { width: 100%; padding: 11px 12px; font-size: 15px; border: 2px solid #2563eb; border-radius: 8px; outline: none; font-weight: 700; margin-bottom: 8px; }
+    .input-box:focus { box-shadow: 0 0 0 3px rgba(37,99,235,0.2); }
+    .input-box.fast-input { border-color: #059669; background: #f0fdf4; color: #064e3b; }
+    .input-box.fast-input:focus { box-shadow: 0 0 0 3px rgba(5,150,105,0.25); background: #fff; }
+
+    .btn-group { display: flex; gap: 6px; width: 100%; }
+    .btn { padding: 10px; font-family: 'Montserrat', sans-serif; font-size: 12.5px; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .btn-primary { flex: 1; background: #2563eb; color: #fff; }
+    .btn-fast-submit { flex: 1; background: #059669; color: #fff; }
+    .btn-camera { flex: 1.3; background: #0f766e; color: #fff; }
     .btn-snap { flex: 0.8; background: #e2e8f0; color: #1e293b; border: 1px solid #cbd5e1; }
     .btn-danger { background: #dc2626; color: #fff; }
     .btn-flash { background: #f59e0b; color: #0f172a; }
     .btn-flash.active { background: #fef08a; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .status-banner {
-      display: none; margin-top: 12px; padding: 11px 12px; border-radius: 8px;
-      font-size: 13px; font-weight: 700; line-height: 1.45;
+    /* Banner thông báo chế độ quét nhanh tức thì */
+    .fast-toast {
+      display: none; margin-top: 8px; padding: 9px 11px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 700; line-height: 1.35;
+      transition: transform 0.1s;
     }
-    .status-loading { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
-    .status-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-    .status-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .fast-ok { background: #dcfce7; color: #166534; border: 1.5px solid #4ade80; }
+    .fast-warn { background: #fef9c3; color: #854d0e; border: 1.5px solid #facc15; }
 
-    .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .history-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 13px; color: #334155; text-transform: uppercase; }
-    .btn-clear { background: none; border: none; color: #94a3b8; font-size: 11px; cursor: pointer; text-decoration: underline; }
-    #historyList { max-height: 300px; overflow-y: auto; }
-    .history-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #f1f5f9; font-size: 12.5px; gap: 8px; }
-    .history-item:last-child { border-bottom: none; }
-    .badge-stage { background: #e0f2fe; color: #0369a1; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 700; }
+    /* KHỐI CHỐT HOÀN THÀNH SAU KHI SOI FILE (CHẾ ĐỘ 1) */
+    .signoff-box {
+      display: none; margin-top: 10px; padding: 10px; border-radius: 9px;
+      background: #f0fdf4; border: 2px solid #16a34a;
+    }
+    .signoff-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .signoff-code { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; color: #14532d; }
+    .btn-complete-big {
+      width: 100%; padding: 13px 12px; font-family: 'Montserrat', sans-serif; font-size: 13.5px; font-weight: 700;
+      background: #16a34a; color: #fff; border: none; border-radius: 8px; cursor: pointer;
+      box-shadow: 0 3px 8px rgba(22, 163, 74, 0.3);
+    }
+    .btn-complete-big.done { background: #065f46; cursor: default; box-shadow: none; }
+
+    .signoff-feedback { display: none; margin-top: 8px; padding: 8px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; line-height: 1.4; }
+    .fb-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+
+    /* Quy cách sản phẩm */
+    .result-box { display: none; margin-top: 10px; }
+    .specs-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; font-size: 12.5px; line-height: 1.55; color: #334155; white-space: pre-wrap; font-weight: 500; max-height: 230px; overflow-y: auto; }
+
+    /* Khung hiển thị thiết kế bên phải */
+    .pdf-container { background: #fff; border-radius: 10px; border: 1px solid #cbd5e1; padding: 8px; width: 100%; height: calc(100vh - 20px); position: sticky; top: 10px; display: flex; flex-direction: column; }
+    .pdf-toolbar { display: none; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 6px; flex-wrap: wrap; flex-shrink: 0; }
+    .zoom-controls, .toolbar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .btn-zoom { background: #e2e8f0; color: #0f172a; border: none; border-radius: 6px; padding: 6px 11px; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .zoom-label { font-size: 12px; font-weight: 700; color: #334155; min-width: 44px; text-align: center; }
+    .btn-tab { background: #16a34a; color: #fff; text-decoration: none; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+    .btn-folder-link { background: #0284c7; color: #fff; text-decoration: none; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+
+    .multi-file-bar { display: none; flex-direction: column; gap: 6px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 7px 10px; margin-bottom: 6px; flex-shrink: 0; }
+    .multi-file-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: #1e3a8a; font-weight: 700; }
+    .multi-file-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .file-pill { background: #fff; color: #334155; border: 1px solid #cbd5e1; border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .file-pill.active { background: #2563eb; color: #fff; border-color: #1d4ed8; }
+
+    .pdf-scroll-wrapper { flex: 1; min-height: 0; width: 100%; height: 100%; overflow: auto; border-radius: 6px; background: #fff; position: relative; }
+    .pdf-zoom-stage { width: 100%; height: 100%; position: relative; display: flex; align-items: center; justify-content: center; }
+    .pdf-frame { width: 100%; height: 100%; border: none; display: block; transform-origin: 0 0; }
+    .design-img-view { width: 100%; height: 100%; object-fit: contain; display: none; transform-origin: 0 0; }
+    .pdf-empty { flex: 1; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 14px; font-style: italic; flex-direction: column; gap: 10px; text-align: center; padding: 16px; }
+
+    .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .history-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12.5px; color: #334155; text-transform: uppercase; }
+    #historyList { max-height: 240px; overflow-y: auto; }
+    .history-item { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid #f1f5f9; font-size: 12px; }
+    .badge-ok { background: #dcfce7; color: #166534; padding: 2px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 700; }
+    .badge-queue { background: #fef9c3; color: #854d0e; padding: 2px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 700; }
 
     .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 900px) {
+      body { padding: 8px; }
+      .main-layout { flex-direction: column; gap: 10px; min-height: auto; }
+      .left-panel { display: contents; }
+      .header { order: 1; }
+      .scan-card { order: 2; }
+      .right-panel { order: 3; width: 100%; display: block; }
+      .history-card { order: 4; }
+      .pdf-container { height: 75vh; position: static; padding: 6px; }
+      body.fast-mode-active .right-panel { display: none; }
+    }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <div class="header">
-      <div class="header-brand">
-        <img src="nthfactory.png" alt="NTH Logo" class="header-logo" onerror="this.style.display='none'">
-        <div class="header-text">
-          <h1>NTH - Báo Công Đoạn</h1>
-          <p>Quét mã Order ghi nhận hoàn thành</p>
+  <div class="main-layout">
+    <div class="left-panel">
+      <div class="header">
+        <div class="header-brand">
+          <img src="nthfactory.png" alt="NTH Logo" class="header-logo" onerror="this.style.display='none'">
+          <div class="header-text">
+            <h1>NTH - QC & Công Đoạn</h1>
+            <p>Soi thiết kế & Quét nhanh liên tiếp</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card scan-card">
+        <!-- CÀI ĐẶT NHÂN SỰ 1 LẦN -->
+        <div id="setupBox" class="setup-box" style="display:none;">
+          <div class="field-label">
+            <span>👤 Chọn tên nhân sự (lưu 1 lần):</span>
+            <button type="button" class="btn-sync" onclick="fetchStaffFromSheet(true)">🔄 Tải DS</button>
+          </div>
+          <select id="workerSelect" class="select-box" onchange="onSelectWorkerChange()"></select>
+          <input type="text" id="customWorkerInput" class="text-input" style="display:none;" placeholder="Gõ họ tên...">
+
+          <div class="field-label"><span>⚙️ Công đoạn chốt mặc định:</span></div>
+          <select id="stageSelect" class="select-box">
+            <option value="QC Kiểm tra">🔎 QC Kiểm tra</option>
+            <option value="Thiết kế">🎨 Thiết kế</option>
+            <option value="In UV">🖨️ In UV</option>
+            <option value="Cắt Laser / CNC">✂️ Cắt Laser / CNC</option>
+            <option value="Gia công / Lắp ráp">🛠️ Gia công / Lắp ráp</option>
+            <option value="Đóng gói / Xuất kho">📦 Đóng gói / Xuất kho</option>
+          </select>
+          <button class="btn btn-primary" style="width:100%; background:#059669;" onclick="saveAccountProfile()">💾 Lưu tài khoản</button>
+        </div>
+
+        <!-- THẺ TÀI KHOẢN ĐÃ LƯU -->
+        <div id="userBadgeBar" class="user-badge-bar" style="display:none;">
+          <div>
+            <div class="user-name-line" id="displayWorkerName">👤 ...</div>
+            <div class="user-stage-line" id="displayStageName">Công đoạn: ...</div>
+          </div>
+          <button class="btn-switch-user" onclick="openAccountSetup()">⚙️ Đổi</button>
+        </div>
+
+        <!-- CÔNG TẮC 2 CHẾ ĐỘ -->
+        <div class="qc-mode-bar">
+          <button id="btnModeVerify" class="qc-mode-btn active-verify" onclick="setQcMode('verify')">🔍 Soi thiết kế rồi chốt</button>
+          <button id="btnModeFast" class="qc-mode-btn" onclick="setQcMode('fast')">⚡ Quét nhanh liên tiếp</button>
+        </div>
+
+        <!-- THANH ĐỒNG BỘ NGẦM LÊN SHEET -->
+        <div id="queueStatusBar" class="queue-bar all-synced">
+          <span id="queueStatusText">☁️ Sheet đã đồng bộ 100%</span>
+          <button type="button" class="btn-sync" onclick="flushSyncQueue(true)">Đẩy ngay</button>
+        </div>
+
+        <!-- CAMERA QUÉT LIÊN TỤC -->
+        <div id="cameraOverlay">
+          <div id="camLiveBadge" class="cam-live-badge">🔁 Đang mở quét liên tiếp</div>
+          <div id="cameraView"></div>
+          <div id="scanHintText" class="scan-hint">Đưa mã vạch / QR vào khung sáng</div>
+          <div class="cam-controls">
+            <button id="flashBtn" class="btn btn-flash" style="display:none;" onclick="toggleFlash()">🔦 Bật đèn</button>
+            <button class="btn btn-danger" onclick="stopCamera()">✖ Đóng Cam</button>
+          </div>
+        </div>
+
+        <div id="syncBarRow" class="sync-bar">
+          <span id="cacheStatusText">⏳ Đang nạp dữ liệu thiết kế...</span>
+          <button id="syncBtn" class="btn-sync" onclick="preloadRecentOrders(true)">🔄 Làm mới</button>
+        </div>
+
+        <input type="text" id="orderInput" class="input-box" placeholder="Bắn mã Order để soi thiết kế..." autofocus autocomplete="off">
+
+        <div class="btn-group">
+          <button id="searchBtn" class="btn btn-primary" onclick="handleMainAction()">🔍 Kiểm tra</button>
+          <button id="cameraToggleBtn" class="btn btn-camera" onclick="toggleCamera()">📷 Quét mã</button>
+          <button id="snapBtn" class="btn btn-snap" onclick="triggerNativeCamera()">🖼️ Ảnh</button>
+        </div>
+
+        <input type="file" id="nativeCameraInput" accept="image/*" style="display:none;" onchange="handleNativePhoto(event)">
+        <div id="fileScanReader" style="display:none;"></div>
+
+        <!-- THÔNG BÁO TỨC THÌ KHI QUÉT NHANH -->
+        <div id="fastToast" class="fast-toast"></div>
+
+        <!-- KHỐI CHỐT HOÀN THÀNH SAU KHI SOI FILE (CHẾ ĐỘ 1) -->
+        <div id="signoffBox" class="signoff-box">
+          <div class="signoff-header">
+            <span class="signoff-code" id="signoffOrderLabel">Đơn: #...</span>
+            <a id="btnNewTab" href="#" target="_blank" class="btn-tab" style="display:none;">↗ Tab riêng</a>
+          </div>
+          <button id="btnCompleteStage" class="btn-complete-big" onclick="confirmStageComplete()">
+            ✅ ĐẠT QC — CHỐT HOÀN THÀNH
+          </button>
+          <div id="signoffFeedback" class="signoff-feedback"></div>
+        </div>
+
+        <div id="resultBox" class="result-box">
+          <div id="specsText" class="specs-card"></div>
+        </div>
+      </div>
+
+      <div class="card history-card" style="flex:1;">
+        <div class="history-header">
+          <div class="history-title">🕒 Lịch sử thao tác</div>
+          <button class="btn-sync" style="color:#94a3b8;" onclick="clearHistory()">Xóa</button>
+        </div>
+        <div id="historyList">
+          <div style="color:#94a3b8; font-size:12px; font-style:italic; text-align:center; padding:6px;">Chưa có đơn hàng nào.</div>
         </div>
       </div>
     </div>
 
-    <!-- MÀN HÌNH 1: CHỌN TÊN 1 LẦN DUY NHẤT -->
-    <div id="setupCard" class="card" style="display:none;">
-      <div class="setup-title">👋 Thiết lập tài khoản thao tác</div>
-      <div class="setup-desc">Chọn tên của bạn 1 lần duy nhất. Từ lần sau mở web sẽ tự động vào thẳng màn hình quét mã.</div>
-
-      <div class="field-group">
-        <label class="field-label" for="workerSelect">
-          <span>1. Chọn tên của bạn:</span>
-          <button type="button" class="btn-reload-staff" onclick="fetchStaffFromSheet(true)">🔄 Tải lại DS</button>
-        </label>
-        <select id="workerSelect" class="select-box" onchange="onSelectWorkerChange()">
-          <option value="">⏳ Đang tải danh sách nhân sự từ Sheet...</option>
-        </select>
-        <input type="text" id="customWorkerInput" class="text-input" style="display:none; margin-top:8px;" placeholder="Gõ họ tên của bạn...">
-      </div>
-
-      <div class="field-group">
-        <label class="field-label" for="stageSelect">2. Công đoạn thực hiện:</label>
-        <select id="stageSelect" class="select-box">
-          <option value="Thiết kế">🎨 Thiết kế</option>
-          <option value="In UV">🖨️ In UV</option>
-          <option value="Cắt Laser / CNC">✂️ Cắt Laser / CNC</option>
-          <option value="Gia công / Lắp ráp">🛠️ Gia công / Lắp ráp</option>
-          <option value="QC Kiểm tra">🔎 QC Kiểm tra</option>
-          <option value="Đóng gói / Xuất kho">📦 Đóng gói / Xuất kho</option>
-        </select>
-      </div>
-
-      <button class="btn btn-submit btn-full" onclick="saveAccountProfile()">💾 Lưu & Bắt đầu quét mã</button>
-    </div>
-
-    <!-- MÀN HÌNH 2: MÀN HÌNH QUÉT MÃ CHÍNH -->
-    <div id="workCard" class="card" style="display:none;">
-      <div class="user-badge-bar">
-        <div class="user-info">
-          <div class="user-name-line" id="displayWorkerName">👤 ...</div>
-          <div class="user-stage-line" id="displayStageName">Công đoạn: ...</div>
+    <!-- KHUNG XEM THIẾT KẾ BÊN PHẢI -->
+    <div class="right-panel">
+      <div class="pdf-container">
+        <div id="pdfToolbar" class="pdf-toolbar">
+          <div class="zoom-controls">
+            <button class="btn-zoom" onclick="changeZoom(-25)">➖</button>
+            <span id="zoomLevelText" class="zoom-label">100%</span>
+            <button class="btn-zoom" onclick="changeZoom(25)">➕</button>
+            <button class="btn-zoom" onclick="resetZoom()" style="font-size:11px; padding:6px 8px;">Vừa khung</button>
+          </div>
+          <div class="toolbar-actions">
+            <a id="btnOpenFolder" href="#" target="_blank" class="btn-folder-link" style="display:none;">📂 Mở Folder</a>
+            <a id="btnToolbarFull" href="#" target="_blank" class="btn-tab">↗ Mở gốc</a>
+          </div>
         </div>
-        <button class="btn-switch-user" onclick="openAccountSetup()">⚙️ Đổi người / Công đoạn</button>
-      </div>
 
-      <div id="cameraOverlay">
-        <div id="cameraView"></div>
-        <div class="scan-hint">Đưa mã vạch / QR vào khung sáng</div>
-        <div class="cam-controls">
-          <button id="flashBtn" class="btn btn-flash" style="display:none;" onclick="toggleFlash()">🔦 Bật đèn</button>
-          <button class="btn btn-danger" onclick="stopCamera()">✖ Đóng Cam</button>
+        <div id="multiFileBar" class="multi-file-bar">
+          <div class="multi-file-header">
+            <span id="multiFileCountText">📁 Thư mục có 0 file</span>
+          </div>
+          <div id="multiFilePills" class="multi-file-pills"></div>
         </div>
-      </div>
 
-      <input type="text" id="orderInput" class="order-input" placeholder="Bắn mã vạch hoặc bấm Quét mã..." autofocus autocomplete="off">
+        <div id="pdfEmptyState" class="pdf-empty">
+          <div style="font-size: 40px;">🔎</div>
+          <div id="emptyStateText">Bắn mã vạch hoặc bấm <b>Quét mã</b>.<br>Bản vẽ thiết kế sẽ hiện bên phải để QC đối chiếu, sau đó bấm <b>✅ Chốt hoàn thành</b> bên trái.</div>
+        </div>
 
-      <div class="btn-group">
-        <button id="submitBtn" class="btn btn-submit" onclick="handleRecord()">✅ Ghi nhận</button>
-        <button id="cameraToggleBtn" class="btn btn-camera" onclick="toggleCamera()">📷 Quét mã</button>
-        <button id="snapBtn" class="btn btn-snap" onclick="triggerNativeCamera()">🖼️ Ảnh</button>
-      </div>
-
-      <input type="file" id="nativeCameraInput" accept="image/*" style="display:none;" onchange="handleNativePhoto(event)">
-      <div id="fileScanReader" style="display:none;"></div>
-
-      <div id="statusBanner" class="status-banner"></div>
-    </div>
-
-    <div id="historyCard" class="card" style="display:none;">
-      <div class="history-header">
-        <div class="history-title">📋 Nhật ký đã ghi nhận</div>
-        <button class="btn-clear" onclick="clearHistory()">Xóa</button>
-      </div>
-      <div id="historyList">
-        <div style="color:#94a3b8; font-size:12px; font-style:italic; text-align:center; padding:6px;">Chưa có dữ liệu ghi nhận.</div>
+        <div id="pdfScrollWrapper" class="pdf-scroll-wrapper" style="display:none;">
+          <div id="pdfZoomStage" class="pdf-zoom-stage">
+            <iframe id="pdfFrame" class="pdf-frame" allow="autoplay"></iframe>
+            <img id="designImage" class="design-img-view" alt="File thiết kế">
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    // DÁN LINK APPS SCRIPT CỦA BẠN VÀO ĐÂY:
+    // 1. LINK APPS SCRIPT TRA CỨU THIẾT KẾ:
+    var GAS_LOOKUP_URL = "https://script.google.com/macros/s/AKfycbwAJ1tBcHpvCoLpX1xcrKlJa1TnQ1IJ5dORwLjPL0e2TVDjuwfAow5ysPaNErYWray0/exec";
+
+    // 2. LINK APPS SCRIPT THEO DÕI TIẾN ĐỘ (NTH_THEO DÕI TIẾN ĐỘ):
     var GAS_STAGE_URL = "https://script.google.com/macros/s/AKfycbysIfHagt9vEbogI_zrovUd5rZ9N_I6lIw9CrzeDQYCI8fW6qxVETAD9WT-EclBE0Ca/exec";
 
-    var PROFILE_KEY = "nth_worker_account_v2";
+    var PROFILE_KEY = "nth_qc_account_v1";
+    var QC_MODE_KEY = "nth_qc_scan_mode_v1";
     var STAFF_CACHE_KEY = "nth_staff_list_cache_v1";
-    var HISTORY_KEY = "nth_stage_test_history_v1";
+    var HISTORY_STORAGE_KEY = "nth_qc_history_v1";
+    var SYNC_QUEUE_KEY = "nth_qc_sync_queue_v1";
+    var PRELOAD_STORAGE_KEY = "nth_scan_preload_tracuu_v1";
 
-    // Danh sách dự phòng nếu mất mạng lúc mở lần đầu
     var FALLBACK_STAFF = [
-      { name: "Đỗ Xuân Chiến", dept: "Ban Điều Hành", defaultStage: "Thiết kế" },
-      { name: "Lê Anh Tuấn", dept: "Thiết kế / Kỹ thuật", defaultStage: "Thiết kế" },
-      { name: "Nguyễn Duy Mạnh", dept: "Thiết kế", defaultStage: "Thiết kế" },
-      { name: "Nguyễn Văn Quyết", dept: "Thiết kế", defaultStage: "Thiết kế" },
-      { name: "Nguyễn Xuân Bách", dept: "Tổ Máy - In", defaultStage: "In UV" },
-      { name: "Nguyễn Đình Vương", dept: "Tổ Máy - In", defaultStage: "In UV" },
-      { name: "Đỗ Huy Tập", dept: "Tổ Máy - In/Cắt", defaultStage: "In UV" },
-      { name: "Bùi Xuân Đạt", dept: "Tổ Máy - Cắt", defaultStage: "Cắt Laser / CNC" },
-      { name: "Nguyễn Thanh Bình", dept: "Tổ Máy - Cắt", defaultStage: "Cắt Laser / CNC" },
-      { name: "Nguyễn Văn Việt", dept: "Tổ Máy - Cắt", defaultStage: "Cắt Laser / CNC" },
-      { name: "Vũ Thị Thu", dept: "Tổ Gia công", defaultStage: "Gia công / Lắp ráp" },
       { name: "Vũ Thị Thu Hoài", dept: "QC Chất lượng", defaultStage: "QC Kiểm tra" },
+      { name: "Đỗ Xuân Chiến", dept: "Ban Điều Hành", defaultStage: "QC Kiểm tra" },
+      { name: "Vũ Thị Thu", dept: "Tổ Gia công", defaultStage: "Gia công / Lắp ráp" },
+      { name: "Lê Anh Tuấn", dept: "Thiết kế / Kỹ thuật", defaultStage: "Thiết kế" },
+      { name: "Nguyễn Xuân Bách", dept: "Tổ Máy - In", defaultStage: "In UV" },
+      { name: "Bùi Xuân Đạt", dept: "Tổ Máy - Cắt", defaultStage: "Cắt Laser / CNC" },
       { name: "Trần Quang Đức", dept: "KHSX / Kho", defaultStage: "Đóng gói / Xuất kho" }
     ];
 
+    var qcMode = "verify";
     var staffDirectory = [];
     var currentProfile = null;
-    var historyItems = [];
-    var lastScanTime = 0;
+    var activeOrderCode = "";
 
-    var setupCardEl = document.getElementById('setupCard');
-    var workCardEl = document.getElementById('workCard');
-    var historyCardEl = document.getElementById('historyCard');
-    var workerSelectEl = document.getElementById('workerSelect');
-    var stageSelectEl = document.getElementById('stageSelect');
+    var orderCache = {};
+    var historyItems = [];
+    var syncQueue = []; // Hàng đợi gửi ngầm về Google Sheet
+    var isSyncingQueue = false;
+
+    var currentZoom = 100;
+    var lastScanCode = "";
+    var lastScanTime = 0;
+    var currentFolderFiles = [];
+    var currentFileIndex = 0;
+
     var inputEl = document.getElementById('orderInput');
-    var submitBtnEl = document.getElementById('submitBtn');
+    var btnEl = document.getElementById('searchBtn');
     var snapBtnEl = document.getElementById('snapBtn');
     var flashBtnEl = document.getElementById('flashBtn');
-    var statusEl = document.getElementById('statusBanner');
+    var syncBtnEl = document.getElementById('syncBtn');
+    var cacheStatusEl = document.getElementById('cacheStatusText');
+    var queueStatusBarEl = document.getElementById('queueStatusBar');
+    var queueStatusTextEl = document.getElementById('queueStatusText');
+    var fastToastEl = document.getElementById('fastToast');
+    var signoffBoxEl = document.getElementById('signoffBox');
+    var signoffLabelEl = document.getElementById('signoffOrderLabel');
+    var btnCompleteEl = document.getElementById('btnCompleteStage');
+    var signoffFbEl = document.getElementById('signoffFeedback');
+    var resultEl = document.getElementById('resultBox');
+    var specsEl = document.getElementById('specsText');
+    var btnTabEl = document.getElementById('btnNewTab');
+    var pdfToolbarEl = document.getElementById('pdfToolbar');
+    var btnOpenFolderEl = document.getElementById('btnOpenFolder');
+    var btnToolbarFullEl = document.getElementById('btnToolbarFull');
+    var multiFileBarEl = document.getElementById('multiFileBar');
+    var multiFileCountEl = document.getElementById('multiFileCountText');
+    var multiFilePillsEl = document.getElementById('multiFilePills');
+    var zoomTextEl = document.getElementById('zoomLevelText');
+    var pdfScrollWrapperEl = document.getElementById('pdfScrollWrapper');
+    var pdfZoomStageEl = document.getElementById('pdfZoomStage');
+    var pdfFrameEl = document.getElementById('pdfFrame');
+    var designImageEl = document.getElementById('designImage');
+    var pdfEmptyEl = document.getElementById('pdfEmptyState');
     var historyEl = document.getElementById('historyList');
 
     var html5QrCode = null;
     var isCameraRunning = false;
-    var isScanLocked = false;
     var isFlashOn = false;
 
     var SUPPORTED_FORMATS = [
@@ -242,192 +413,70 @@
       Html5QrcodeSupportedFormats.DATA_MATRIX
     ];
 
-    /* --- ĐỒNG BỘ DANH SÁCH NHÂN SỰ TỪ GOOGLE SHEET --- */
-    function renderStaffDropdown(list, selectedName) {
-      staffDirectory = (list && list.length) ? list : FALLBACK_STAFF;
-      var html = '<option value="">-- Chọn tên của bạn (' + staffDirectory.length + ' nhân sự) --</option>';
-      staffDirectory.forEach(function(person) {
-        var label = person.dept ? (person.name + ' (' + person.dept + ')') : person.name;
-        var sel = (selectedName && selectedName === person.name) ? ' selected' : '';
-        html += '<option value="' + person.name.replace(/"/g, '"') + '"' + sel + '>' + label + '</option>';
-      });
-      html += '<option value="OTHER">✏️ Nhập tên khác (Thời vụ / Mới)...</option>';
-      workerSelectEl.innerHTML = html;
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function fetchStaffFromSheet(showAlert) {
-      if (!GAS_STAGE_URL || GAS_STAGE_URL.indexOf('http') !== 0) {
-        renderStaffDropdown(FALLBACK_STAFF, currentProfile ? currentProfile.worker : '');
-        return;
-      }
-
-      var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
-      var cbName = 'nthStaffCb_' + Date.now();
-      var s = document.createElement('script');
-
-      window[cbName] = function(res) {
-        delete window[cbName];
-        if (s.parentNode) s.parentNode.removeChild(s);
-        if (res && res.success && Array.isArray(res.staff) && res.staff.length > 0) {
-          try { localStorage.setItem(STAFF_CACHE_KEY, JSON.stringify(res.staff)); } catch (e) {}
-          renderStaffDropdown(res.staff, currentProfile ? currentProfile.worker : '');
-          if (showAlert) alert('Đã đồng bộ ' + res.staff.length + ' nhân sự từ Sheet DM_NHAN_SU!');
-        } else if (showAlert) {
-          alert('Chưa lấy được danh sách mới từ Sheet, đang dùng danh sách lưu tạm.');
-        }
-      };
-
-      s.onerror = function() {
-        delete window[cbName];
-        if (s.parentNode) s.parentNode.removeChild(s);
-      };
-
-      var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
-      s.src = cleanUrl + sep + 'action=getStaff&callback=' + cbName;
-      document.body.appendChild(s);
+    function formatNowVi() {
+      var d = new Date();
+      var pad = function(n) { return n < 10 ? '0' + n : n; };
+      return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' '
+        + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
     }
 
-    function onSelectWorkerChange() {
-      var val = workerSelectEl.value;
-      var customIn = document.getElementById('customWorkerInput');
-      if (val === 'OTHER') {
-        customIn.style.display = 'block';
-        customIn.focus();
-        return;
-      }
-      customIn.style.display = 'none';
-
-      // Tự động chọn công đoạn mặc định theo nhân sự
-      for (var i = 0; i < staffDirectory.length; i++) {
-        if (staffDirectory[i].name === val && staffDirectory[i].defaultStage) {
-          stageSelectEl.value = staffDirectory[i].defaultStage;
-          break;
-        }
-      }
-    }
-
-    function saveAccountProfile() {
-      var sel = workerSelectEl.value;
-      var customName = document.getElementById('customWorkerInput').value.trim();
-      var worker = (sel === 'OTHER') ? customName : sel;
-      var stage = stageSelectEl.value;
-
-      if (!worker) {
-        alert('Vui lòng chọn hoặc nhập tên của bạn!');
-        return;
-      }
-
-      currentProfile = { worker: worker, stage: stage };
-      try { localStorage.setItem(PROFILE_KEY, JSON.stringify(currentProfile)); } catch (e) {}
-      applyProfileToUI();
-    }
-
-    function openAccountSetup() {
-      if (isCameraRunning) stopCamera();
-      workCardEl.style.display = 'none';
-      historyCardEl.style.display = 'none';
-      setupCardEl.style.display = 'block';
-      renderStaffDropdown(staffDirectory, currentProfile ? currentProfile.worker : '');
-      if (currentProfile) {
-        stageSelectEl.value = currentProfile.stage;
-      }
-    }
-
-    function applyProfileToUI() {
-      setupCardEl.style.display = 'none';
-      workCardEl.style.display = 'block';
-      historyCardEl.style.display = 'block';
-
-      document.getElementById('displayWorkerName').innerText = '👤 ' + currentProfile.worker;
-      document.getElementById('displayStageName').innerText = 'Công đoạn: ' + currentProfile.stage;
-      inputEl.focus();
-    }
-
-    // Khởi tạo dữ liệu ngay khi mở trang
-    (function initApp() {
+    /* --- HÀNG ĐỢI ĐỒNG BỘ NGẦM (KHÔNG CHỜ 3-5 GIÂY) --- */
+    function loadSyncQueue() {
       try {
-        var cachedStaff = JSON.parse(localStorage.getItem(STAFF_CACHE_KEY) || 'null');
-        renderStaffDropdown(cachedStaff || FALLBACK_STAFF, '');
-      } catch (e) {
-        renderStaffDropdown(FALLBACK_STAFF, '');
-      }
-
-      try {
-        var savedProfile = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
-        if (savedProfile && savedProfile.worker && savedProfile.stage) {
-          currentProfile = savedProfile;
-          applyProfileToUI();
-        } else {
-          setupCardEl.style.display = 'block';
-        }
-      } catch (e) {
-        setupCardEl.style.display = 'block';
-      }
-
-      // Tải ngầm danh sách nhân sự mới nhất từ Sheet
-      fetchStaffFromSheet(false);
-    })();
-
-    /* --- XỬ LÝ MÃ ORDER & GỬI DỮ LIỆU --- */
-    function normalizeOrderCode(raw) {
-      var code = String(raw || '').trim().replace(/^#+/, '').toUpperCase();
-      if (!code) return '';
-      code = code.replace(/[|\\]/g, '/');
-      var m = code.match(/([A-Z0-9]+-[A-Z0-9\/-]+|[A-Z]*\d{5,}[A-Z0-9\/-]*)$/);
-      return m ? m[1] : code;
-    }
-
-    function playBeep(isOk) {
-      try {
-        var AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        var ctx = new AudioCtx();
-        var osc = ctx.createOscillator();
-        var gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(isOk ? 1800 : 450, ctx.currentTime);
-        gain.gain.setValueAtTime(0.25, ctx.currentTime);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + (isOk ? 0.12 : 0.3));
+        var saved = JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY) || '[]');
+        if (Array.isArray(saved)) syncQueue = saved;
       } catch (e) {}
+      updateQueueUI();
     }
 
-    inputEl.addEventListener('keypress', function(e) {
-      if (e.key === 'Enter') handleRecord();
-    });
-
-    function showStatus(type, msg) {
-      statusEl.style.display = 'block';
-      statusEl.className = 'status-banner status-' + type;
-      statusEl.innerText = msg;
+    function saveSyncQueue() {
+      try { localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(syncQueue)); } catch (e) {}
+      updateQueueUI();
     }
 
-    function handleRecord() {
+    function updateQueueUI() {
+      if (syncQueue.length === 0) {
+        queueStatusBarEl.className = 'queue-bar all-synced';
+        queueStatusTextEl.innerText = isSyncingQueue ? '⏳ Đang đẩy dữ liệu lên Sheet...' : '☁️ Sheet đã đồng bộ 100%';
+      } else {
+        queueStatusBarEl.className = 'queue-bar has-pending';
+        queueStatusTextEl.innerText = '📤 Đang đồng bộ ngầm ' + syncQueue.length + ' đơn...';
+      }
+    }
+
+    function enqueueStageCompletion(orderCode) {
       if (!currentProfile) { openAccountSetup(); return; }
+      var ts = formatNowVi();
+      syncQueue.push({
+        id: Date.now() + '_' + Math.random().toString(36).substr(2, 5),
+        code: orderCode,
+        stage: currentProfile.stage,
+        worker: currentProfile.worker,
+        ts: ts
+      });
+      saveSyncQueue();
+      addHistory(orderCode, '', null, true, [], false, '', true, false);
+      flushSyncQueue(false);
+    }
 
-      var now = Date.now();
-      if (now - lastScanTime < 600) { inputEl.value = ''; return; }
-
-      var cleanCode = normalizeOrderCode(inputEl.value);
-      if (!cleanCode) { inputEl.value = ''; inputEl.focus(); return; }
-
-      if (!GAS_STAGE_URL || GAS_STAGE_URL.indexOf('http') !== 0) {
-        alert('Bạn chưa dán link Google Apps Script vào biến GAS_STAGE_URL!');
+    function flushSyncQueue(isManual) {
+      if (isSyncingQueue) return;
+      if (syncQueue.length === 0) {
+        if (isManual) updateQueueUI();
         return;
       }
 
-      lastScanTime = now;
-      var stage = currentProfile.stage;
-      var worker = currentProfile.worker;
+      isSyncingQueue = true;
+      updateQueueUI();
 
-      submitBtnEl.disabled = true;
-      submitBtnEl.innerHTML = '<span class="spinner"></span>';
-      showStatus('loading', '⏳ Đang gửi #' + cleanCode + ' (' + stage + ')...');
-
+      // Lấy tối đa 25 đơn trong hàng đợi gửi 1 lần duy nhất
+      var batch = syncQueue.slice(0, 25);
       var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
-      var cbName = 'nthStageTest_' + Date.now();
+      var cbName = 'nthBatchSync_' + Date.now();
       var s = document.createElement('script');
       var finished = false;
 
@@ -435,10 +484,8 @@
         if (finished) return;
         finished = true;
         cleanup();
-        submitBtnEl.disabled = false;
-        submitBtnEl.innerHTML = '✅ Ghi nhận';
-        showStatus('error', '❌ Mạng phản hồi chậm. Vui lòng bắn lại!');
-        inputEl.focus();
+        isSyncingQueue = false;
+        updateQueueUI();
       }, 15000);
 
       function cleanup() {
@@ -451,49 +498,489 @@
         if (finished) return;
         finished = true;
         cleanup();
-
-        submitBtnEl.disabled = false;
-        submitBtnEl.innerHTML = '✅ Ghi nhận';
+        isSyncingQueue = false;
 
         if (res && res.success) {
-          playBeep(true);
-          showStatus('success', '✅ ' + res.message + ' (' + res.timestamp + ')');
-          addHistory(cleanCode, stage, res.timestamp, true);
+          var sentIds = {};
+          var sentCodes = {};
+          batch.forEach(function(item) {
+            sentIds[item.id] = true;
+            sentCodes[item.code] = true;
+          });
+          syncQueue = syncQueue.filter(function(item) { return !sentIds[item.id]; });
+          saveSyncQueue();
+
+          // Đánh dấu đã lên Sheet trong lịch sử
+          historyItems.forEach(function(h) {
+            if (sentCodes[h.code]) h.synced = true;
+          });
+          try { localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyItems)); } catch (e) {}
+          renderHistory();
+
+          // Nếu vẫn còn đơn phát sinh lúc đang gửi thì đẩy tiếp ngay
+          if (syncQueue.length > 0) {
+            setTimeout(function() { flushSyncQueue(false); }, 200);
+          }
         } else {
-          playBeep(false);
-          showStatus('error', '❌ ' + (res && res.message ? res.message : 'Lỗi không xác định'));
-          addHistory(cleanCode, stage, new Date().toLocaleTimeString('vi-VN'), false);
+          updateQueueUI();
         }
-        inputEl.value = '';
-        inputEl.focus();
       };
 
       s.onerror = function() {
         if (finished) return;
         finished = true;
         cleanup();
-        submitBtnEl.disabled = false;
-        submitBtnEl.innerHTML = '✅ Ghi nhận';
-        showStatus('error', '❌ Lỗi kết nối tới Google Sheet!');
-        inputEl.focus();
+        isSyncingQueue = false;
+        updateQueueUI();
       };
 
+      var payload = batch.map(function(b) {
+        return { code: b.code, stage: b.stage, worker: b.worker, ts: b.ts };
+      });
       var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
-      s.src = cleanUrl + sep
-        + 'code=' + encodeURIComponent(cleanCode)
-        + '&stage=' + encodeURIComponent(stage)
-        + '&worker=' + encodeURIComponent(worker)
-        + '&callback=' + cbName;
+      s.src = cleanUrl + sep + 'action=batchComplete&items=' + encodeURIComponent(JSON.stringify(payload)) + '&callback=' + cbName;
       document.body.appendChild(s);
     }
 
-    /* --- CAMERA --- */
+    /* --- CHUYỂN ĐỔI 2 CHẾ ĐỘ QC --- */
+    function setQcMode(mode) {
+      qcMode = mode;
+      try { localStorage.setItem(QC_MODE_KEY, mode); } catch (e) {}
+
+      var btnVerify = document.getElementById('btnModeVerify');
+      var btnFast = document.getElementById('btnModeFast');
+      var syncRow = document.getElementById('syncBarRow');
+      var liveBadge = document.getElementById('camLiveBadge');
+
+      fastToastEl.style.display = 'none';
+
+      if (mode === 'fast') {
+        document.body.classList.add('fast-mode-active');
+        btnVerify.className = 'qc-mode-btn';
+        btnFast.className = 'qc-mode-btn active-fast';
+        syncRow.style.display = 'none';
+        signoffBoxEl.style.display = 'none';
+        resultEl.style.display = 'none';
+        liveBadge.style.display = 'block';
+
+        inputEl.classList.add('fast-input');
+        inputEl.placeholder = '⚡ Bắn mã liên tiếp (không tắt Cam)...';
+        btnEl.className = 'btn btn-fast-submit';
+        btnEl.innerHTML = '✅ Chốt ngay';
+        document.getElementById('scanHintText').innerText = '⚡ Camera mở liên tục — đưa lần lượt từng tem vào khung';
+      } else {
+        document.body.classList.remove('fast-mode-active');
+        btnVerify.className = 'qc-mode-btn active-verify';
+        btnFast.className = 'qc-mode-btn';
+        syncRow.style.display = 'flex';
+        liveBadge.style.display = 'none';
+
+        inputEl.classList.remove('fast-input');
+        inputEl.placeholder = 'Bắn mã Order để soi thiết kế...';
+        btnEl.className = 'btn btn-primary';
+        btnEl.innerHTML = '🔍 Kiểm tra';
+        document.getElementById('scanHintText').innerText = 'Đưa mã vạch / QR vào khung sáng';
+      }
+      inputEl.focus();
+    }
+
+    /* --- TÀI KHOẢN NHÂN SỰ --- */
+    function renderStaffDropdown(list, selectedName) {
+      staffDirectory = (list && list.length) ? list : FALLBACK_STAFF;
+      var html = '<option value="">-- Chọn tên của bạn --</option>';
+      staffDirectory.forEach(function(p) {
+        var label = p.dept ? (p.name + ' (' + p.dept + ')') : p.name;
+        var sel = (selectedName && selectedName === p.name) ? ' selected' : '';
+        html += '<option value="' + escapeHtml(p.name) + '"' + sel + '>' + escapeHtml(label) + '</option>';
+      });
+      html += '<option value="OTHER">✏️ Nhập tên khác...</option>';
+      document.getElementById('workerSelect').innerHTML = html;
+    }
+
+    function fetchStaffFromSheet(showAlert) {
+      var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
+      var cbName = 'nthQcStaff_' + Date.now();
+      var s = document.createElement('script');
+      window[cbName] = function(res) {
+        delete window[cbName];
+        if (s.parentNode) s.parentNode.removeChild(s);
+        if (res && res.success && Array.isArray(res.staff) && res.staff.length) {
+          try { localStorage.setItem(STAFF_CACHE_KEY, JSON.stringify(res.staff)); } catch (e) {}
+          renderStaffDropdown(res.staff, currentProfile ? currentProfile.worker : '');
+          if (showAlert) alert('Đã tải ' + res.staff.length + ' nhân sự từ Sheet!');
+        }
+      };
+      var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
+      s.src = cleanUrl + sep + 'action=getStaff&callback=' + cbName;
+      document.body.appendChild(s);
+    }
+
+    function onSelectWorkerChange() {
+      var val = document.getElementById('workerSelect').value;
+      var customIn = document.getElementById('customWorkerInput');
+      if (val === 'OTHER') { customIn.style.display = 'block'; customIn.focus(); return; }
+      customIn.style.display = 'none';
+      for (var i = 0; i < staffDirectory.length; i++) {
+        if (staffDirectory[i].name === val && staffDirectory[i].defaultStage) {
+          document.getElementById('stageSelect').value = staffDirectory[i].defaultStage;
+          break;
+        }
+      }
+    }
+
+    function saveAccountProfile() {
+      var sel = document.getElementById('workerSelect').value;
+      var customName = document.getElementById('customWorkerInput').value.trim();
+      var worker = (sel === 'OTHER') ? customName : sel;
+      var stage = document.getElementById('stageSelect').value;
+      if (!worker) { alert('Vui lòng chọn tên nhân sự!'); return; }
+      currentProfile = { worker: worker, stage: stage };
+      try { localStorage.setItem(PROFILE_KEY, JSON.stringify(currentProfile)); } catch (e) {}
+      applyProfileToUI();
+    }
+
+    function openAccountSetup() {
+      document.getElementById('userBadgeBar').style.display = 'none';
+      document.getElementById('setupBox').style.display = 'block';
+      renderStaffDropdown(staffDirectory, currentProfile ? currentProfile.worker : '');
+      if (currentProfile) document.getElementById('stageSelect').value = currentProfile.stage;
+    }
+
+    function applyProfileToUI() {
+      document.getElementById('setupBox').style.display = 'none';
+      document.getElementById('userBadgeBar').style.display = 'flex';
+      document.getElementById('displayWorkerName').innerText = '👤 ' + currentProfile.worker;
+      document.getElementById('displayStageName').innerText = 'Công đoạn: ' + currentProfile.stage;
+      btnCompleteEl.innerText = '✅ CHỐT HOÀN THÀNH [' + currentProfile.stage.toUpperCase() + ']';
+      inputEl.focus();
+    }
+
+    (function initProfile() {
+      loadSyncQueue();
+      try {
+        var cached = JSON.parse(localStorage.getItem(STAFF_CACHE_KEY) || 'null');
+        renderStaffDropdown(cached || FALLBACK_STAFF, '');
+      } catch (e) { renderStaffDropdown(FALLBACK_STAFF, ''); }
+
+      try {
+        var saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
+        if (saved && saved.worker && saved.stage) {
+          currentProfile = saved;
+          applyProfileToUI();
+        } else {
+          document.getElementById('setupBox').style.display = 'block';
+        }
+      } catch (e) { document.getElementById('setupBox').style.display = 'block'; }
+
+      try {
+        var savedMode = localStorage.getItem(QC_MODE_KEY);
+        if (savedMode === 'fast' || savedMode === 'verify') setQcMode(savedMode);
+      } catch (e) {}
+
+      fetchStaffFromSheet(false);
+    })();
+
+    /* --- XỬ LÝ MÃ QUÉT / NHẬP --- */
+    function normalizeOrderCode(raw) {
+      var code = String(raw || '').trim().replace(/^#+/, '').toUpperCase().replace(/[|\\]/g, '/');
+      if (!code) return '';
+      var m = code.match(/([A-Z0-9]+-[A-Z0-9\/-]+|[A-Z]*\d{5,}[A-Z0-9\/-]*)$/);
+      return m ? m[1] : code;
+    }
+
+    function processIncomingCode(rawCode) {
+      var cleanCode = normalizeOrderCode(rawCode);
+      if (!cleanCode) return;
+
+      var now = Date.now();
+      // Chống camera quét trùng cùng 1 tem trong vòng 1.8 giây
+      if (cleanCode === lastScanCode && (now - lastScanTime) < 1800) {
+        return;
+      }
+      // Chống nhảy mã quá nhanh dưới 450ms
+      if ((now - lastScanTime) < 450) {
+        return;
+      }
+
+      lastScanCode = cleanCode;
+      lastScanTime = now;
+      inputEl.value = '';
+
+      playBeep(true);
+      if (navigator.vibrate) navigator.vibrate(90);
+
+      if (qcMode === 'fast') {
+        // Ghi nhận tức thì 0.05s + đẩy ngầm lên Sheet
+        enqueueStageCompletion(cleanCode);
+        fastToastEl.style.display = 'block';
+        fastToastEl.className = 'fast-toast fast-ok';
+        fastToastEl.innerText = '✅ Đã nhận #' + cleanCode + ' [' + currentProfile.stage + '] — Quét tiếp đơn sau!';
+        inputEl.focus();
+        return;
+      }
+
+      // Chế độ 1: Soi thiết kế rồi chốt
+      if (isCameraRunning) stopCamera();
+      runDesignLookup(cleanCode);
+    }
+
+    function handleMainAction() {
+      var val = inputEl.value.trim();
+      if (!val) { inputEl.focus(); return; }
+      processIncomingCode(val);
+    }
+
+    function confirmStageComplete() {
+      if (!activeOrderCode) return;
+      enqueueStageCompletion(activeOrderCode);
+      btnCompleteEl.classList.add('done');
+      btnCompleteEl.disabled = true;
+      btnCompleteEl.innerText = '✔ ĐÃ CHỐT XONG (' + new Date().toLocaleTimeString('vi-VN') + ')';
+      signoffFbEl.style.display = 'block';
+      signoffFbEl.className = 'signoff-feedback fb-ok';
+      signoffFbEl.innerText = '✅ Đã ghi nhận #' + activeOrderCode + ' xong [' + currentProfile.stage + ']';
+      inputEl.focus();
+    }
+
+    /* --- TRA CỨU THIẾT KẾ (CHẾ ĐỘ 1) --- */
+    function expandDriveUrl(compact) {
+      if (!compact) return "";
+      if (compact.indexOf("F:") === 0) return "https://drive.google.com/file/d/" + compact.substring(2) + "/view";
+      return compact;
+    }
+
+    function indexPreloadedItems(items) {
+      var count = 0;
+      for (var i = 0; i < items.length; i++) {
+        var row = items[i];
+        if (!row || !row[0]) continue;
+        var code = String(row[0]).trim().replace(/^#+/, '').toUpperCase();
+        var fullUrl = expandDriveUrl(row[1] || "");
+        var isFolder = fullUrl.indexOf("/folders/") !== -1;
+        orderCache[code] = { orderCode: code, pdfUrl: fullUrl, origUrl: fullUrl, specs: row[2] || "", isFolder: isFolder, files: [], resolved: !isFolder };
+        count++;
+      }
+      return count;
+    }
+
+    (function restoreLocalCache() {
+      try {
+        var parsed = JSON.parse(localStorage.getItem(PRELOAD_STORAGE_KEY) || 'null');
+        if (parsed && Array.isArray(parsed.items)) {
+          var total = indexPreloadedItems(parsed.items);
+          cacheStatusEl.innerText = "⚡ Sẵn sàng: " + total.toLocaleString('vi-VN') + " đơn";
+        }
+      } catch (e) {}
+    })();
+
+    function preloadRecentOrders(isManual) {
+      syncBtnEl.disabled = true;
+      if (isManual) cacheStatusEl.innerText = "⏳ Đang đồng bộ...";
+      var cleanApiUrl = GAS_LOOKUP_URL.replace(/\/u\/\d+\//, '/');
+      var cbName = 'nthPreloadQc_' + Date.now();
+      var s = document.createElement('script');
+      window[cbName] = function(res) {
+        delete window[cbName];
+        if (s.parentNode) s.parentNode.removeChild(s);
+        syncBtnEl.disabled = false;
+        if (res && res.success && Array.isArray(res.items)) {
+          orderCache = {};
+          var total = indexPreloadedItems(res.items);
+          cacheStatusEl.innerText = "⚡ Đã nạp: " + total.toLocaleString('vi-VN') + " đơn";
+          try { localStorage.setItem(PRELOAD_STORAGE_KEY, JSON.stringify({ items: res.items, ts: Date.now() })); } catch (e) {}
+        }
+      };
+      s.onerror = function() { syncBtnEl.disabled = false; };
+      var sep = cleanApiUrl.indexOf('?') === -1 ? '?' : '&';
+      s.src = cleanApiUrl + sep + 'action=preload&callback=' + cbName;
+      document.body.appendChild(s);
+    }
+
+    function applyZoom() {
+      var scale = currentZoom / 100;
+      zoomTextEl.innerText = currentZoom + '%';
+      pdfZoomStageEl.style.width = currentZoom + '%';
+      pdfZoomStageEl.style.height = currentZoom + '%';
+      pdfFrameEl.style.width = (100 / scale) + '%';
+      pdfFrameEl.style.height = (100 / scale) + '%';
+      pdfFrameEl.style.transform = 'scale(' + scale + ')';
+      designImageEl.style.width = (100 / scale) + '%';
+      designImageEl.style.height = (100 / scale) + '%';
+      designImageEl.style.transform = 'scale(' + scale + ')';
+    }
+    function changeZoom(delta) { currentZoom = Math.min(250, Math.max(100, currentZoom + delta)); applyZoom(); }
+    function resetZoom() { currentZoom = 100; applyZoom(); pdfScrollWrapperEl.scrollTop = 0; pdfScrollWrapperEl.scrollLeft = 0; }
+
+    function playBeep(isOk) {
+      try {
+        var AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        var ctx = new AudioCtx();
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(isOk === false ? 450 : 1850, ctx.currentTime);
+        gain.gain.setValueAtTime(0.28, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + (isOk === false ? 0.3 : 0.1));
+      } catch (e) {}
+    }
+
+    inputEl.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') handleMainAction();
+    });
+
+    function isDirectImageUrl(url) { return /\.(png|jpe?g|webp|gif|bmp|svg)(\?.*|#.*)?$/i.test(url); }
+    function toEmbedUrl(url) {
+      var m = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      return (m && url.indexOf('/folders/') === -1) ? ('https://drive.google.com/file/d/' + m[1] + '/preview') : url;
+    }
+
+    function renderSingleFileUrl(fileUrl) {
+      resetZoom();
+      btnTabEl.href = fileUrl;
+      btnTabEl.style.display = 'inline-block';
+      btnToolbarFullEl.href = fileUrl;
+      btnToolbarFullEl.style.display = 'inline-flex';
+      pdfToolbarEl.style.display = 'flex';
+      pdfScrollWrapperEl.style.display = 'block';
+      pdfEmptyEl.style.display = 'none';
+
+      if (isDirectImageUrl(fileUrl)) {
+        pdfFrameEl.style.display = 'none';
+        pdfFrameEl.src = 'about:blank';
+        designImageEl.src = fileUrl;
+        designImageEl.style.display = 'block';
+      } else {
+        designImageEl.style.display = 'none';
+        designImageEl.removeAttribute('src');
+        pdfFrameEl.style.display = 'block';
+        pdfFrameEl.src = toEmbedUrl(fileUrl);
+      }
+    }
+
+    function updateMultiFileBar() {
+      var total = currentFolderFiles.length;
+      if (total <= 1) { multiFileBarEl.style.display = 'none'; return; }
+      multiFileBarEl.style.display = 'flex';
+      multiFileCountEl.innerText = '📁 Folder có ' + total + ' file (Đang xem ' + (currentFileIndex + 1) + '/' + total + ')';
+      var html = '';
+      for (var i = 0; i < total; i++) {
+        var f = currentFolderFiles[i];
+        var cls = (i === currentFileIndex) ? ' active' : '';
+        html += '<button class="file-pill' + cls + '" onclick="selectFolderFile(' + i + ')">' + (i + 1) + '. ' + escapeHtml(f.name) + '</button>';
+      }
+      multiFilePillsEl.innerHTML = html;
+    }
+    function selectFolderFile(idx) {
+      if (idx < 0 || idx >= currentFolderFiles.length) return;
+      currentFileIndex = idx;
+      updateMultiFileBar();
+      renderSingleFileUrl(currentFolderFiles[idx].url);
+    }
+
+    function activateSignoffBox(orderCode) {
+      activeOrderCode = orderCode;
+      signoffBoxEl.style.display = 'block';
+      signoffLabelEl.innerText = 'Đơn: #' + orderCode;
+      signoffFbEl.style.display = 'none';
+      btnCompleteEl.disabled = false;
+      btnCompleteEl.classList.remove('done');
+      var stg = currentProfile ? currentProfile.stage.toUpperCase() : 'CÔNG ĐOẠN';
+      btnCompleteEl.innerText = '✅ CHỐT HOÀN THÀNH [' + stg + ']';
+    }
+
+    function displayOrder(orderCode, specs, pdfUrl, hasLink, folderFiles, isFolder, origUrl) {
+      activateSignoffBox(orderCode);
+      resultEl.style.display = 'block';
+      specsEl.innerText = specs || 'Không có ghi chú quy cách.';
+
+      currentFolderFiles = Array.isArray(folderFiles) ? folderFiles : [];
+      currentFileIndex = 0;
+
+      if (isFolder && origUrl && origUrl.indexOf('/folders/') !== -1) {
+        btnOpenFolderEl.href = origUrl;
+        btnOpenFolderEl.style.display = 'inline-flex';
+      } else {
+        btnOpenFolderEl.style.display = 'none';
+      }
+
+      if (hasLink) {
+        if (currentFolderFiles.length > 1) {
+          updateMultiFileBar();
+          renderSingleFileUrl(currentFolderFiles[0].url);
+        } else {
+          multiFileBarEl.style.display = 'none';
+          renderSingleFileUrl(currentFolderFiles.length === 1 ? currentFolderFiles[0].url : pdfUrl);
+        }
+      } else {
+        btnTabEl.style.display = 'none';
+        btnToolbarFullEl.style.display = 'none';
+        pdfToolbarEl.style.display = isFolder ? 'flex' : 'none';
+        multiFileBarEl.style.display = 'none';
+        pdfScrollWrapperEl.style.display = 'none';
+        pdfFrameEl.src = 'about:blank';
+        designImageEl.removeAttribute('src');
+        pdfEmptyEl.style.display = 'flex';
+        pdfEmptyEl.innerHTML = '<div style="font-size:36px;">⚠️</div><div style="color:#b91c1c;font-weight:600;">Đơn #' + escapeHtml(orderCode) + ' chưa có file thiết kế trên Sheet.</div>';
+      }
+    }
+
+    function runDesignLookup(cleanCode) {
+      var cached = orderCache[cleanCode];
+      if (cached && cached.resolved) {
+        var hasUrl = Boolean(cached.pdfUrl && cached.pdfUrl.indexOf("http") === 0 && cached.pdfUrl.indexOf("/folders/") === -1);
+        displayOrder(cached.orderCode, cached.specs, cached.pdfUrl, hasUrl, cached.files, cached.isFolder, cached.origUrl);
+        addHistory(cached.orderCode, cached.specs, hasUrl ? cached.pdfUrl : null, true, cached.files, cached.isFolder, cached.origUrl, false, false);
+        inputEl.focus();
+        return;
+      }
+
+      btnEl.disabled = true;
+      btnEl.innerHTML = '<span class="spinner"></span>';
+
+      var cleanApiUrl = GAS_LOOKUP_URL.replace(/\/u\/\d+\//, '/');
+      var cbName = 'nthQcLookup_' + Date.now();
+      var s = document.createElement('script');
+      window[cbName] = function(res) {
+        delete window[cbName];
+        if (s.parentNode) s.parentNode.removeChild(s);
+        btnEl.disabled = false;
+        btnEl.innerHTML = '🔍 Kiểm tra';
+
+        if (res && res.success) {
+          var validHasLink = Boolean(res.hasLink && res.pdfUrl && res.pdfUrl.indexOf('/folders/') === -1);
+          orderCache[cleanCode] = {
+            orderCode: res.orderCode, specs: res.specs, pdfUrl: validHasLink ? res.pdfUrl : '',
+            origUrl: res.origUrl || res.pdfUrl || '', isFolder: Boolean(res.isFolder),
+            files: Array.isArray(res.files) ? res.files : [], resolved: true
+          };
+          displayOrder(res.orderCode, res.specs, res.pdfUrl, validHasLink, res.files, res.isFolder, res.origUrl);
+          addHistory(res.orderCode, res.specs, validHasLink ? res.pdfUrl : null, true, res.files, res.isFolder, res.origUrl, false, false);
+        } else {
+          activateSignoffBox(cleanCode);
+          resultEl.style.display = 'block';
+          specsEl.innerText = (res && res.message) ? res.message : 'Không tìm thấy thông tin trên Sheet tra cứu.';
+          pdfScrollWrapperEl.style.display = 'none';
+          pdfEmptyEl.style.display = 'flex';
+          pdfEmptyEl.innerHTML = '<div style="font-size:36px;">🔴</div><div style="color:#b91c1c;font-weight:600;">Không có bản vẽ cho #' + escapeHtml(cleanCode) + '</div>';
+          addHistory(cleanCode, '', null, false, [], false, '', false, false);
+        }
+        inputEl.focus();
+      };
+      var sep = cleanApiUrl.indexOf('?') === -1 ? '?' : '&';
+      s.src = cleanApiUrl + sep + 'code=' + encodeURIComponent(cleanCode) + '&callback=' + cbName;
+      document.body.appendChild(s);
+    }
+
+    /* --- CAMERA (GIỮ MỞ XUYÊN SUỐT Ở CHẾ ĐỘ QUÉT NHANH) --- */
     function toggleCamera() { isCameraRunning ? stopCamera() : startCamera(); }
 
     function startCamera() {
       var overlay = document.getElementById('cameraOverlay');
       overlay.style.display = 'block';
-      isScanLocked = false;
       isFlashOn = false;
       flashBtnEl.style.display = 'none';
 
@@ -506,28 +993,27 @@
       }
 
       var config = {
-        fps: 25,
+        fps: 30,
         qrbox: function(w, h) { return { width: Math.floor(w * 0.88), height: Math.floor(h * 0.48) }; },
         videoConstraints: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } }
       };
 
       html5QrCode.start({ facingMode: "environment" }, config, function(decodedText) {
-        if (isScanLocked) return;
-        isScanLocked = true;
-        if (navigator.vibrate) navigator.vibrate(100);
-        inputEl.value = decodedText;
-        stopCamera();
-        handleRecord();
+        // Không tắt camera ở chế độ 'fast', xử lý liên tiếp ngay
+        processIncomingCode(decodedText);
       }, function() {}).then(function() {
         isCameraRunning = true;
         document.getElementById('cameraToggleBtn').innerText = '✖ Tắt Cam';
         try {
           var caps = html5QrCode.getRunningTrackCapabilities();
+          var adv = [];
+          if (caps && caps.focusMode && caps.focusMode.indexOf('continuous') !== -1) adv.push({ focusMode: 'continuous' });
+          if (adv.length) html5QrCode.applyVideoConstraints({ advanced: adv }).catch(function() {});
           if (caps && caps.torch) flashBtnEl.style.display = 'inline-flex';
         } catch (e) {}
       }).catch(function(err) {
         stopCamera();
-        alert('Không mở được Camera (' + err + '). Hãy cấp quyền hoặc dùng nút 🖼️ Ảnh.');
+        alert('Không mở được Camera (' + err + ').');
       });
     }
 
@@ -560,64 +1046,72 @@
     function triggerNativeCamera() {
       if (isCameraRunning) stopCamera();
       var fi = document.getElementById('nativeCameraInput');
-      fi.value = '';
-      fi.click();
+      fi.value = ''; fi.click();
     }
 
     function handleNativePhoto(e) {
       if (!e.target.files || !e.target.files.length) return;
-      var file = e.target.files[0];
       snapBtnEl.disabled = true;
-      snapBtnEl.innerHTML = '<span class="spinner" style="border-color:#334155;border-top-color:transparent;"></span>';
-
       var scanner = new Html5Qrcode("fileScanReader", { formatsToSupport: SUPPORTED_FORMATS });
-      scanner.scanFile(file, false).then(function(decoded) {
-        snapBtnEl.disabled = false;
-        snapBtnEl.innerHTML = '🖼️ Ảnh';
-        scanner.clear();
-        inputEl.value = decoded;
-        handleRecord();
-      }).catch(function() {
-        snapBtnEl.disabled = false;
-        snapBtnEl.innerHTML = '🖼️ Ảnh';
-        scanner.clear();
-        alert('Không đọc được mã trong ảnh.');
-      });
+      scanner.scanFile(e.target.files[0], false).then(function(decoded) {
+        snapBtnEl.disabled = false; scanner.clear(); processIncomingCode(decoded);
+      }).catch(function() { snapBtnEl.disabled = false; scanner.clear(); alert('Không đọc được mã trong ảnh.'); });
     }
 
     /* --- LỊCH SỬ --- */
     function renderHistory() {
       if (!historyItems.length) {
-        historyEl.innerHTML = '<div style="color:#94a3b8; font-size:12px; font-style:italic; text-align:center; padding:6px;">Chưa có dữ liệu ghi nhận.</div>';
+        historyEl.innerHTML = '<div style="color:#94a3b8; font-size:12px; font-style:italic; text-align:center; padding:6px;">Chưa có đơn hàng nào.</div>';
         return;
       }
       var html = '';
-      historyItems.forEach(function(item) {
+      historyItems.forEach(function(item, idx) {
+        var badge = '';
+        if (item.completed) {
+          badge = item.synced
+            ? ' <span class="badge-ok">✔ Đã lưu Sheet</span>'
+            : ' <span class="badge-queue">⏳ Đang đẩy...</span>';
+        }
         html += '<div class="history-item">';
-        html += '<span>' + (item.ok ? '🟢' : '🔴') + ' <b>#' + item.code + '</b> <span class="badge-stage">' + item.stage + '</span></span>';
-        html += '<span style="color:#64748b; font-size:11px;">' + item.time + '</span>';
+        html += '<span>' + (item.completed ? '✅' : (item.success ? '🟢' : '🔴')) + ' <b>#' + escapeHtml(item.code) + '</b>' + badge + '</span>';
+        html += '<button class="btn-sync" onclick="previewFromHistory(' + idx + ')">👁️ Soi file</button>';
         html += '</div>';
       });
       historyEl.innerHTML = html;
     }
 
-    function addHistory(code, stage, time, ok) {
-      historyItems.unshift({ code: code, stage: stage, time: time, ok: ok });
-      if (historyItems.length > 50) historyItems.pop();
-      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(historyItems)); } catch (e) {}
+    function addHistory(code, specs, url, success, files, isFolder, origUrl, forceCompleted, isSynced) {
+      var prev = historyItems.find(function(i) { return i.code === code; });
+      var wasCompleted = forceCompleted || (prev ? prev.completed : false);
+      historyItems = historyItems.filter(function(i) { return i.code !== code; });
+      historyItems.unshift({
+        code: code, specs: specs, url: url, success: success,
+        completed: wasCompleted, synced: Boolean(isSynced),
+        files: files || [], isFolder: Boolean(isFolder), origUrl: origUrl || ''
+      });
+      if (historyItems.length > 80) historyItems.pop();
+      try { localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyItems)); } catch (e) {}
       renderHistory();
     }
 
-    function clearHistory() {
-      historyItems = [];
-      try { localStorage.removeItem(HISTORY_KEY); } catch (e) {}
-      renderHistory();
+    function clearHistory() { historyItems = []; try { localStorage.removeItem(HISTORY_STORAGE_KEY); } catch (e) {} renderHistory(); }
+    function previewFromHistory(idx) {
+      var item = historyItems[idx];
+      if (!item) return;
+      if (qcMode === 'fast') setQcMode('verify');
+      runDesignLookup(item.code);
     }
 
     try {
-      var savedH = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      var savedH = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || '[]');
       if (Array.isArray(savedH)) { historyItems = savedH; renderHistory(); }
     } catch (e) {}
+
+    window.addEventListener('load', function() {
+      preloadRecentOrders(false);
+      // Tự động đẩy nốt các đơn còn kẹt trong hàng đợi nếu lần trước tắt trình duyệt sớm
+      if (syncQueue.length > 0) flushSyncQueue(false);
+    });
   </script>
 </body>
 </html>
