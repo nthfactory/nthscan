@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>NTH - Báo Hoàn Thành Công Đoạn</title>
+  <link rel="icon" type="image/png" href="nthfactory.png">
+  <link rel="apple-touch-icon" href="nthfactory.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Roboto', sans-serif; }
+    body { background-color: #f1f5f9; color: #0f172a; padding: 12px; display: flex; justify-content: center; }
+    .container { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 12px; }
+
+    /* Header */
+    .header { background: #064e3b; color: #fff; padding: 12px 14px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .header-brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .header-logo { height: 40px; width: auto; max-width: 110px; object-fit: contain; border-radius: 6px; background: #fff; padding: 4px 8px; }
+    .header-text h1 { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    .header-text p { font-size: 11.5px; opacity: 0.9; margin-top: 2px; }
+
+    .card { background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border: 1px solid #cbd5e1; }
+
+    /* Camera */
+    #cameraOverlay { display: none; margin-bottom: 12px; border: 2px solid #059669; border-radius: 8px; overflow: hidden; background: #000; }
+    #cameraView { width: 100%; min-height: 220px; }
+    .scan-hint { color: #fef08a; font-size: 11px; text-align: center; padding: 5px; background: #1e293b; }
+    .cam-controls { display: flex; gap: 6px; padding: 6px; background: #0f172a; }
+    .cam-controls .btn { flex: 1; padding: 9px; font-size: 12px; }
+
+    /* Form cấu hình công đoạn */
+    .field-group { margin-bottom: 10px; }
+    .field-label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    .select-box, .text-input {
+      width: 100%; padding: 10px 12px; font-size: 14px; border: 1.5px solid #cbd5e1;
+      border-radius: 8px; background: #f8fafc; color: #0f172a; font-weight: 600; outline: none;
+    }
+    .select-box:focus, .text-input:focus { border-color: #059669; background: #fff; }
+
+    /* Ô bắn mã Order */
+    .order-input {
+      width: 100%; padding: 12px; font-size: 16px; border: 2px solid #059669;
+      border-radius: 8px; outline: none; font-weight: 700; margin-bottom: 10px;
+      background: #ecfdf5; color: #064e3b;
+    }
+    .order-input:focus { box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2); background: #fff; }
+
+    .btn-group { display: flex; gap: 8px; }
+    .btn {
+      padding: 12px 10px; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
+      border: none; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .btn-submit { flex: 1.3; background: #059669; color: #fff; }
+    .btn-submit:hover { background: #047857; }
+    .btn-camera { flex: 1.3; background: #2563eb; color: #fff; }
+    .btn-camera:hover { background: #1d4ed8; }
+    .btn-snap { flex: 0.8; background: #e2e8f0; color: #1e293b; border: 1px solid #cbd5e1; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-flash { background: #f59e0b; color: #0f172a; }
+    .btn-flash.active { background: #fef08a; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Thông báo kết quả */
+    .status-banner {
+      display: none; margin-top: 12px; padding: 11px 12px; border-radius: 8px;
+      font-size: 13px; font-weight: 700; line-height: 1.45;
+    }
+    .status-loading { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+    .status-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .status-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* Lịch sử ghi nhận */
+    .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .history-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 13px; color: #334155; text-transform: uppercase; }
+    .btn-clear { background: none; border: none; color: #94a3b8; font-size: 11px; cursor: pointer; text-decoration: underline; }
+    #historyList { max-height: 320px; overflow-y: auto; }
+    .history-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #f1f5f9; font-size: 12.5px; gap: 8px; }
+    .history-item:last-child { border-bottom: none; }
+    .badge-stage { background: #e0f2fe; color: #0369a1; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 700; }
+
+    .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <div class="header-brand">
+        <img src="nthfactory.png" alt="NTH Logo" class="header-logo" onerror="this.style.display='none'">
+        <div class="header-text">
+          <h1>Ghi Nhận Công Đoạn</h1>
+          <p>Quét mã Order để báo hoàn thành về Sheet</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="cameraOverlay">
+        <div id="cameraView"></div>
+        <div class="scan-hint">Đưa mã vạch / QR vào khung sáng</div>
+        <div class="cam-controls">
+          <button id="flashBtn" class="btn btn-flash" style="display:none;" onclick="toggleFlash()">🔦 Bật đèn</button>
+          <button class="btn btn-danger" onclick="stopCamera()">✖ Đóng Cam</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="stageSelect">1. Công đoạn hoàn thành:</label>
+        <select id="stageSelect" class="select-box" onchange="savePrefs()">
+          <option value="Thiết kế">🎨 Thiết kế</option>
+          <option value="In UV">🖨️ In UV</option>
+          <option value="Cắt Laser / CNC">✂️ Cắt Laser / CNC</option>
+          <option value="Gia công / Lắp ráp">🛠️ Gia công / Lắp ráp</option>
+          <option value="QC Kiểm tra">🔎 QC Kiểm tra</option>
+          <option value="Đóng gói / Xuất kho">📦 Đóng gói / Xuất kho</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="workerInput">2. Người thao tác / Tổ:</label>
+        <input type="text" id="workerInput" class="text-input" placeholder="Nhập tên nhân sự hoặc tổ..." oninput="savePrefs()">
+      </div>
+
+      <div class="field-group" style="margin-bottom:0;">
+        <label class="field-label" for="orderInput">3. Quét hoặc nhập mã Order:</label>
+        <input type="text" id="orderInput" class="order-input" placeholder="Bắn mã vạch hoặc bấm Quét mã..." autofocus autocomplete="off">
+      </div>
+
+      <div class="btn-group">
+        <button id="submitBtn" class="btn btn-submit" onclick="handleRecord()">✅ Ghi nhận</button>
+        <button id="cameraToggleBtn" class="btn btn-camera" onclick="toggleCamera()">📷 Quét mã</button>
+        <button id="snapBtn" class="btn btn-snap" onclick="triggerNativeCamera()">🖼️ Ảnh</button>
+      </div>
+
+      <input type="file" id="nativeCameraInput" accept="image/*" style="display:none;" onchange="handleNativePhoto(event)">
+      <div id="fileScanReader" style="display:none;"></div>
+
+      <div id="statusBanner" class="status-banner"></div>
+    </div>
+
+    <div class="card">
+      <div class="history-header">
+        <div class="history-title">📋 Nhật ký đã ghi nhận trên máy này</div>
+        <button class="btn-clear" onclick="clearHistory()">Xóa</button>
+      </div>
+      <div id="historyList">
+        <div style="color:#94a3b8; font-size:12px; font-style:italic; text-align:center; padding:6px;">Chưa có dữ liệu ghi nhận.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // DÁN LINK APPS SCRIPT MỚI TẠO Ở BƯỚC 1 VÀO ĐÂY:
+    var GAS_STAGE_URL = "https://script.google.com/macros/s/AKfycbysIfHagt9vEbogI_zrovUd5rZ9N_I6lIw9CrzeDQYCI8fW6qxVETAD9WT-EclBE0Ca/exec";
+
+    var PREF_KEY = "nth_stage_test_prefs_v1";
+    var HISTORY_KEY = "nth_stage_test_history_v1";
+
+    var inputEl = document.getElementById('orderInput');
+    var submitBtnEl = document.getElementById('submitBtn');
+    var snapBtnEl = document.getElementById('snapBtn');
+    var flashBtnEl = document.getElementById('flashBtn');
+    var statusEl = document.getElementById('statusBanner');
+    var historyEl = document.getElementById('historyList');
+    var stageEl = document.getElementById('stageSelect');
+    var workerEl = document.getElementById('workerInput');
+
+    var historyItems = [];
+    var lastScanTime = 0;
+    var html5QrCode = null;
+    var isCameraRunning = false;
+    var isScanLocked = false;
+    var isFlashOn = false;
+
+    var SUPPORTED_FORMATS = [
+      Html5QrcodeSupportedFormats.CODE_128,
+      Html5QrcodeSupportedFormats.QR_CODE,
+      Html5QrcodeSupportedFormats.CODE_39,
+      Html5QrcodeSupportedFormats.CODE_93,
+      Html5QrcodeSupportedFormats.EAN_13,
+      Html5QrcodeSupportedFormats.DATA_MATRIX
+    ];
+
+    // Khôi phục cấu hình công đoạn & tên người dùng
+    (function initPrefs() {
+      try {
+        var p = JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
+        if (p.stage) stageEl.value = p.stage;
+        if (p.worker) workerEl.value = p.worker;
+      } catch (e) {}
+    })();
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(PREF_KEY, JSON.stringify({
+          stage: stageEl.value,
+          worker: workerEl.value
+        }));
+      } catch (e) {}
+    }
+
+    function normalizeOrderCode(raw) {
+      var code = String(raw || '').trim().replace(/^#+/, '').toUpperCase();
+      if (!code) return '';
+      code = code.replace(/[|\\]/g, '/');
+      var m = code.match(/([A-Z0-9]+-[A-Z0-9\/-]+|[A-Z]*\d{5,}[A-Z0-9\/-]*)$/);
+      return m ? m[1] : code;
+    }
+
+    function playBeep(isOk) {
+      try {
+        var AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        var ctx = new AudioCtx();
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(isOk ? 1800 : 450, ctx.currentTime);
+        gain.gain.setValueAtTime(0.25, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + (isOk ? 0.12 : 0.3));
+      } catch (e) {}
+    }
+
+    inputEl.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') handleRecord();
+    });
+
+    function showStatus(type, msg) {
+      statusEl.style.display = 'block';
+      statusEl.className = 'status-banner status-' + type;
+      statusEl.innerText = msg;
+    }
+
+    function handleRecord() {
+      var now = Date.now();
+      if (now - lastScanTime < 600) {
+        inputEl.value = '';
+        return;
+      }
+
+      var cleanCode = normalizeOrderCode(inputEl.value);
+      if (!cleanCode) {
+        inputEl.value = '';
+        inputEl.focus();
+        return;
+      }
+
+      if (!GAS_STAGE_URL || GAS_STAGE_URL.indexOf('http') !== 0) {
+        alert('Bạn chưa dán link Google Apps Script vào biến GAS_STAGE_URL!');
+        return;
+      }
+
+      lastScanTime = now;
+      var stage = stageEl.value;
+      var worker = workerEl.value.trim();
+
+      submitBtnEl.disabled = true;
+      submitBtnEl.innerHTML = '<span class="spinner"></span>';
+      showStatus('loading', '⏳ Đang gửi #' + cleanCode + ' (' + stage + ') về Sheet...');
+
+      var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
+      var cbName = 'nthStageTest_' + Date.now();
+      var s = document.createElement('script');
+      var finished = false;
+
+      var timer = setTimeout(function() {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        submitBtnEl.disabled = false;
+        submitBtnEl.innerHTML = '✅ Ghi nhận';
+        showStatus('error', '❌ Quá thời gian chờ mạng. Vui lòng thử lại!');
+        inputEl.focus();
+      }, 15000);
+
+      function cleanup() {
+        clearTimeout(timer);
+        delete window[cbName];
+        if (s.parentNode) s.parentNode.removeChild(s);
+      }
+
+      window[cbName] = function(res) {
+        if (finished) return;
+        finished = true;
+        cleanup();
+
+        submitBtnEl.disabled = false;
+        submitBtnEl.innerHTML = '✅ Ghi nhận';
+
+        if (res && res.success) {
+          playBeep(true);
+          showStatus('success', '✅ ' + res.message + ' (' + res.timestamp + ')');
+          addHistory(cleanCode, stage, res.timestamp, true);
+        } else {
+          playBeep(false);
+          showStatus('error', '❌ ' + (res && res.message ? res.message : 'Lỗi không xác định'));
+          addHistory(cleanCode, stage, new Date().toLocaleTimeString('vi-VN'), false);
+        }
+        inputEl.value = '';
+        inputEl.focus();
+      };
+
+      s.onerror = function() {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        submitBtnEl.disabled = false;
+        submitBtnEl.innerHTML = '✅ Ghi nhận';
+        showStatus('error', '❌ Không kết nối được Apps Script. Kiểm tra mạng hoặc quyền Deploy!');
+        inputEl.focus();
+      };
+
+      var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
+      s.src = cleanUrl + sep
+        + 'code=' + encodeURIComponent(cleanCode)
+        + '&stage=' + encodeURIComponent(stage)
+        + '&worker=' + encodeURIComponent(worker)
+        + '&callback=' + cbName;
+      document.body.appendChild(s);
+    }
+
+    /* --- CAMERA --- */
+    function toggleCamera() {
+      isCameraRunning ? stopCamera() : startCamera();
+    }
+
+    function startCamera() {
+      var overlay = document.getElementById('cameraOverlay');
+      overlay.style.display = 'block';
+      isScanLocked = false;
+      isFlashOn = false;
+      flashBtnEl.style.display = 'none';
+
+      if (!html5QrCode) {
+        html5QrCode = new Html5Qrcode("cameraView", {
+          formatsToSupport: SUPPORTED_FORMATS,
+          useBarCodeDetectorIfSupported: true,
+          verbose: false
+        });
+      }
+
+      var config = {
+        fps: 25,
+        qrbox: function(w, h) { return { width: Math.floor(w * 0.88), height: Math.floor(h * 0.48) }; },
+        videoConstraints: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } }
+      };
+
+      html5QrCode.start({ facingMode: "environment" }, config, function(decodedText) {
+        if (isScanLocked) return;
+        isScanLocked = true;
+        if (navigator.vibrate) navigator.vibrate(100);
+        inputEl.value = decodedText;
+        stopCamera();
+        handleRecord();
+      }, function() {}).then(function() {
+        isCameraRunning = true;
+        document.getElementById('cameraToggleBtn').innerText = '✖ Tắt Cam';
+        try {
+          var caps = html5QrCode.getRunningTrackCapabilities();
+          if (caps && caps.torch) flashBtnEl.style.display = 'inline-flex';
+        } catch (e) {}
+      }).catch(function(err) {
+        stopCamera();
+        alert('Không mở được Camera (' + err + '). Hãy cấp quyền hoặc dùng nút 🖼️ Ảnh.');
+      });
+    }
+
+    function toggleFlash() {
+      if (!html5QrCode || !isCameraRunning) return;
+      isFlashOn = !isFlashOn;
+      html5QrCode.applyVideoConstraints({ advanced: [{ torch: isFlashOn }] }).then(function() {
+        flashBtnEl.classList.toggle('active', isFlashOn);
+        flashBtnEl.innerText = isFlashOn ? '💡 Tắt đèn' : '🔦 Bật đèn';
+      }).catch(function() { isFlashOn = false; });
+    }
+
+    function stopCamera() {
+      var overlay = document.getElementById('cameraOverlay');
+      isFlashOn = false;
+      flashBtnEl.style.display = 'none';
+      if (html5QrCode && isCameraRunning) {
+        html5QrCode.stop().finally(function() {
+          isCameraRunning = false;
+          overlay.style.display = 'none';
+          document.getElementById('cameraToggleBtn').innerText = '📷 Quét mã';
+        });
+      } else {
+        overlay.style.display = 'none';
+        isCameraRunning = false;
+        document.getElementById('cameraToggleBtn').innerText = '📷 Quét mã';
+      }
+    }
+
+    function triggerNativeCamera() {
+      if (isCameraRunning) stopCamera();
+      var fi = document.getElementById('nativeCameraInput');
+      fi.value = '';
+      fi.click();
+    }
+
+    function handleNativePhoto(e) {
+      if (!e.target.files || !e.target.files.length) return;
+      var file = e.target.files[0];
+      snapBtnEl.disabled = true;
+      snapBtnEl.innerHTML = '<span class="spinner" style="border-color:#334155;border-top-color:transparent;"></span>';
+
+      var scanner = new Html5Qrcode("fileScanReader", { formatsToSupport: SUPPORTED_FORMATS });
+      scanner.scanFile(file, false).then(function(decoded) {
+        snapBtnEl.disabled = false;
+        snapBtnEl.innerHTML = '🖼️ Ảnh';
+        scanner.clear();
+        inputEl.value = decoded;
+        handleRecord();
+      }).catch(function() {
+        snapBtnEl.disabled = false;
+        snapBtnEl.innerHTML = '🖼️ Ảnh';
+        scanner.clear();
+        alert('Không đọc được mã trong ảnh.');
+      });
+    }
+
+    /* --- LỊCH SỬ --- */
+    function renderHistory() {
+      if (!historyItems.length) {
+        historyEl.innerHTML = '<div style="color:#94a3b8; font-size:12px; font-style:italic; text-align:center; padding:6px;">Chưa có dữ liệu ghi nhận.</div>';
+        return;
+      }
+      var html = '';
+      historyItems.forEach(function(item) {
+        html += '<div class="history-item">';
+        html += '<span>' + (item.ok ? '🟢' : '🔴') + ' <b>#' + item.code + '</b> <span class="badge-stage">' + item.stage + '</span></span>';
+        html += '<span style="color:#64748b; font-size:11px;">' + item.time + '</span>';
+        html += '</div>';
+      });
+      historyEl.innerHTML = html;
+    }
+
+    function addHistory(code, stage, time, ok) {
+      historyItems.unshift({ code: code, stage: stage, time: time, ok: ok });
+      if (historyItems.length > 50) historyItems.pop();
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(historyItems)); } catch (e) {}
+      renderHistory();
+    }
+
+    function clearHistory() {
+      historyItems = [];
+      try { localStorage.removeItem(HISTORY_KEY); } catch (e) {}
+      renderHistory();
+    }
+
+    try {
+      var savedH = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      if (Array.isArray(savedH)) { historyItems = savedH; renderHistory(); }
+    } catch (e) {}
+  </script>
+</body>
+</html>
