@@ -568,7 +568,7 @@
       return bytes;
     }
 
-    // Tải trực tiếp file PDF/AI/Ảnh từ Google Drive qua Apps Script và dựng tràn full chiều ngang khung
+    // Tải trực tiếp file PDF/AI/Ảnh từ Google Drive qua fetch() (không bị giới hạn dung lượng JSONP) và vẽ tràn khung
     function renderDrivePdfDirect(fileId, originalUrl) {
       pdfFrameEl.style.display = 'none';
       pdfFrameEl.src = 'about:blank';
@@ -587,7 +587,7 @@
         pdfFrameEl.src = toEmbedUrl(originalUrl);
       }
 
-      if (typeof pdfjsLib === "undefined") {
+      if (typeof pdfjsLib === "undefined" || typeof fetch === "undefined") {
         fallbackToIframe();
         return;
       }
@@ -605,26 +605,37 @@
         return;
       }
 
-      function onDriveDataReady(res) {
-        if (res && res.success && res.base64) {
-          // Nếu file Drive là ảnh (PNG/JPG), hiển thị thẳng vào thẻ img full khung
-          if (res.mimeType && res.mimeType.indexOf('image/') === 0) {
-            var dataUrl = 'data:' + res.mimeType + ';base64,' + res.base64;
-            externalDocCache['DRV_' + fileId] = { isImage: true, dataUrl: dataUrl };
-            aiCanvasContainerEl.style.display = 'none';
-            aiCanvasContainerEl.innerHTML = '';
-            designImageEl.src = dataUrl;
-            designImageEl.style.display = 'block';
-            return;
+      var cleanApiUrl = GAS_API_URL.replace(/\/u\/\d+\//, '/');
+      var sep = cleanApiUrl.indexOf('?') === -1 ? '?' : '&';
+      var fetchUrl = cleanApiUrl + sep + 'action=getPdfData&fileId=' + encodeURIComponent(fileId);
+
+      fetch(fetchUrl)
+        .then(function(response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json();
+        })
+        .then(function(res) {
+          if (res && res.success && res.base64) {
+            if (res.mimeType && res.mimeType.indexOf('image/') === 0) {
+              var dataUrl = 'data:' + res.mimeType + ';base64,' + res.base64;
+              externalDocCache['DRV_' + fileId] = { isImage: true, dataUrl: dataUrl };
+              aiCanvasContainerEl.style.display = 'none';
+              aiCanvasContainerEl.innerHTML = '';
+              designImageEl.src = dataUrl;
+              designImageEl.style.display = 'block';
+              return;
+            }
+            var bytes = base64ToUint8Array(res.base64);
+            externalDocCache['DRV_' + fileId] = { isImage: false, bytes: bytes };
+            drawBufferToCanvas(bytes.slice(0), failHtml);
+          } else {
+            fallbackToIframe();
           }
-          var bytes = base64ToUint8Array(res.base64);
-          externalDocCache['DRV_' + fileId] = { isImage: false, bytes: bytes };
-          drawBufferToCanvas(bytes.slice(0), failHtml);
-        } else {
-          // File vượt quá 15MB hoặc lỗi mạng -> tự động mở bằng trình xem Drive dự phòng
+        })
+        .catch(function() {
           fallbackToIframe();
-        }
-      }
+        });
+    }
 
       if (IS_GAS_HOSTED) {
         google.script.run
