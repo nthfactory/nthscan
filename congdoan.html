@@ -361,7 +361,7 @@
 
     var orderCache = {};
     var historyItems = [];
-    var syncQueue = []; // Hàng đợi gửi ngầm về Google Sheet
+    var syncQueue = [];
     var isSyncingQueue = false;
 
     var currentZoom = 100;
@@ -414,7 +414,7 @@
     ];
 
     function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(str || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
     }
 
     function formatNowVi() {
@@ -448,7 +448,7 @@
       }
     }
 
-    function enqueueStageCompletion(orderCode) {
+    function enqueueStageCompletion(orderCode, preserveExistingHistory) {
       if (!currentProfile) { openAccountSetup(); return; }
       var ts = formatNowVi();
       syncQueue.push({
@@ -459,7 +459,17 @@
         ts: ts
       });
       saveSyncQueue();
-      addHistory(orderCode, '', null, true, [], false, '', true, false);
+
+      if (preserveExistingHistory) {
+        historyItems.forEach(function(h) {
+          if (h.code === orderCode) { h.completed = true; h.synced = false; }
+        });
+        try { localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyItems)); } catch (e) {}
+        renderHistory();
+      } else {
+        addHistory(orderCode, '', null, true, [], false, '', true, false);
+      }
+
       flushSyncQueue(false);
     }
 
@@ -473,7 +483,6 @@
       isSyncingQueue = true;
       updateQueueUI();
 
-      // Lấy tối đa 25 đơn trong hàng đợi gửi 1 lần duy nhất
       var batch = syncQueue.slice(0, 25);
       var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
       var cbName = 'nthBatchSync_' + Date.now();
@@ -510,14 +519,12 @@
           syncQueue = syncQueue.filter(function(item) { return !sentIds[item.id]; });
           saveSyncQueue();
 
-          // Đánh dấu đã lên Sheet trong lịch sử
           historyItems.forEach(function(h) {
             if (sentCodes[h.code]) h.synced = true;
           });
           try { localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyItems)); } catch (e) {}
           renderHistory();
 
-          // Nếu vẫn còn đơn phát sinh lúc đang gửi thì đẩy tiếp ngay
           if (syncQueue.length > 0) {
             setTimeout(function() { flushSyncQueue(false); }, 200);
           }
@@ -693,11 +700,9 @@
       if (!cleanCode) return;
 
       var now = Date.now();
-      // Chống camera quét trùng cùng 1 tem trong vòng 1.8 giây
       if (cleanCode === lastScanCode && (now - lastScanTime) < 1800) {
         return;
       }
-      // Chống nhảy mã quá nhanh dưới 450ms
       if ((now - lastScanTime) < 450) {
         return;
       }
@@ -710,8 +715,7 @@
       if (navigator.vibrate) navigator.vibrate(90);
 
       if (qcMode === 'fast') {
-        // Ghi nhận tức thì 0.05s + đẩy ngầm lên Sheet
-        enqueueStageCompletion(cleanCode);
+        enqueueStageCompletion(cleanCode, false);
         fastToastEl.style.display = 'block';
         fastToastEl.className = 'fast-toast fast-ok';
         fastToastEl.innerText = '✅ Đã nhận #' + cleanCode + ' [' + currentProfile.stage + '] — Quét tiếp đơn sau!';
@@ -719,7 +723,6 @@
         return;
       }
 
-      // Chế độ 1: Soi thiết kế rồi chốt
       if (isCameraRunning) stopCamera();
       runDesignLookup(cleanCode);
     }
@@ -732,7 +735,8 @@
 
     function confirmStageComplete() {
       if (!activeOrderCode) return;
-      enqueueStageCompletion(activeOrderCode);
+      playBeep(true);
+      enqueueStageCompletion(activeOrderCode, true);
       btnCompleteEl.classList.add('done');
       btnCompleteEl.disabled = true;
       btnCompleteEl.innerText = '✔ ĐÃ CHỐT XONG (' + new Date().toLocaleTimeString('vi-VN') + ')';
@@ -999,7 +1003,6 @@
       };
 
       html5QrCode.start({ facingMode: "environment" }, config, function(decodedText) {
-        // Không tắt camera ở chế độ 'fast', xử lý liên tiếp ngay
         processIncomingCode(decodedText);
       }, function() {}).then(function() {
         isCameraRunning = true;
@@ -1083,10 +1086,11 @@
     function addHistory(code, specs, url, success, files, isFolder, origUrl, forceCompleted, isSynced) {
       var prev = historyItems.find(function(i) { return i.code === code; });
       var wasCompleted = forceCompleted || (prev ? prev.completed : false);
+      var wasSynced = isSynced || (prev ? prev.synced : false);
       historyItems = historyItems.filter(function(i) { return i.code !== code; });
       historyItems.unshift({
         code: code, specs: specs, url: url, success: success,
-        completed: wasCompleted, synced: Boolean(isSynced),
+        completed: wasCompleted, synced: wasSynced,
         files: files || [], isFolder: Boolean(isFolder), origUrl: origUrl || ''
       });
       if (historyItems.length > 80) historyItems.pop();
@@ -1109,7 +1113,6 @@
 
     window.addEventListener('load', function() {
       preloadRecentOrders(false);
-      // Tự động đẩy nốt các đơn còn kẹt trong hàng đợi nếu lần trước tắt trình duyệt sớm
       if (syncQueue.length > 0) flushSyncQueue(false);
     });
   </script>
