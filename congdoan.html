@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>NTH - Ghi Nhận Công Đoạn (v3.3)</title>
+  <title>NTH - Ghi Nhận Công Đoạn (v3.4)</title>
   <link rel="icon" type="image/png" href="nthfactory.png">
   <link rel="apple-touch-icon" href="nthfactory.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
@@ -158,7 +158,7 @@
       <div class="header-brand">
         <img src="nthfactory.png" alt="NTH Logo" class="header-logo" onerror="this.style.display='none'">
         <div class="header-text">
-          <h1>NTH - Báo Công Đoạn <span style="font-size:10px; background:#059669; padding:2px 5px; border-radius:4px;">v3.3</span></h1>
+          <h1>NTH - Báo Công Đoạn <span style="font-size:10px; background:#059669; padding:2px 5px; border-radius:4px;">v3.4</span></h1>
           <p>Quét liên tiếp, Đổi mật khẩu & Check tiến độ</p>
         </div>
       </div>
@@ -335,7 +335,7 @@
       { name: "Trần Quang Đức", dept: "KHSX / Kho", defaultStage: "Đóng gói / Xuất kho" }
     ];
 
-    var workMode = "record"; // 'record' (chốt xong) | 'track' (check ngược tiến độ)
+    var workMode = "record";
     var staffDirectory = [];
     var currentProfile = null;
     var historyItems = [];
@@ -388,9 +388,14 @@
       if (isMobileDevice() || isCameraRunning || !currentProfile) return;
       try { inputEl.focus(); } catch (e) {}
     }
+
+    // Hàm escapeHtml viết bằng DOM để không bao giờ bị lỗi cú pháp khi copy-paste
     function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+      var div = document.createElement('div');
+      div.appendChild(document.createTextNode(String(str || '')));
+      return div.innerHTML;
     }
+
     function formatNowVi() {
       var d = new Date();
       var pad = function(n) { return n < 10 ? '0' + n : n; };
@@ -674,16 +679,25 @@
       document.body.appendChild(s);
     }
 
-    /* --- ĐỒNG BỘ DANH SÁCH NHÂN SỰ --- */
+    /* --- ĐỒNG BỘ DANH SÁCH NHÂN SỰ (TẠO OPTION AN TOÀN BẰNG DOM) --- */
     function renderStaffDropdown(list, selectedName) {
       staffDirectory = (list && list.length) ? list : FALLBACK_STAFF;
-      var html = '<option value="">-- Chọn tài khoản nhân sự (' + staffDirectory.length + ') --</option>';
+      workerSelectEl.innerHTML = '';
+
+      var defaultOpt = document.createElement('option');
+      defaultOpt.value = '';
+      defaultOpt.textContent = '-- Chọn tài khoản nhân sự (' + staffDirectory.length + ') --';
+      workerSelectEl.appendChild(defaultOpt);
+
       staffDirectory.forEach(function(person) {
-        var label = person.dept ? (person.name + ' (' + person.dept + ')') : person.name;
-        var sel = (selectedName && selectedName === person.name) ? ' selected' : '';
-        html += '<option value="' + escapeHtml(person.name) + '"' + sel + '>' + escapeHtml(label) + '</option>';
+        var opt = document.createElement('option');
+        opt.value = person.name;
+        opt.textContent = person.dept ? (person.name + ' (' + person.dept + ')') : person.name;
+        if (selectedName && selectedName === person.name) {
+          opt.selected = true;
+        }
+        workerSelectEl.appendChild(opt);
       });
-      workerSelectEl.innerHTML = html;
     }
 
     function fetchStaffFromSheet(showAlert) {
@@ -728,9 +742,9 @@
           currentProfile = savedProfile;
           applyProfileToUI();
         } else {
-          setupBoxEl.style.display = 'block';
+          setupCardEl.style.display = 'block';
         }
-      } catch (e) { setupBoxEl.style.display = 'block'; }
+      } catch (e) { setupCardEl.style.display = 'block'; }
 
       fetchStaffFromSheet(false);
     })();
