@@ -1628,4 +1628,166 @@
           var caps = html5QrCode.getRunningTrackCapabilities();
           var adv = [];
           if (caps && caps.focusMode && caps.focusMode.indexOf('continuous') !== -1) adv.push({ focusMode: 'continuous' });
-          if (adv.length)
+          if (adv.length) html5QrCode.applyVideoConstraints({ advanced: adv }).catch(function() {});
+          if (caps && caps.torch) flashBtnEl.style.display = 'inline-flex';
+        } catch (e) {}
+      }).catch(function(err) {
+        stopCamera();
+        alert('Không mở được Camera (' + err + '). Hãy đảm bảo trang đang chạy qua HTTPS và đã cấp quyền Camera.');
+      });
+    }
+
+    function toggleFlash() {
+      if (!html5QrCode || !isCameraRunning) return;
+      isFlashOn = !isFlashOn;
+      html5QrCode.applyVideoConstraints({ advanced: [{ torch: isFlashOn }] }).then(function() {
+        flashBtnEl.classList.toggle('active', isFlashOn);
+        flashBtnEl.innerText = isFlashOn ? '💡 Tắt đèn' : '🔦 Bật đèn';
+      }).catch(function() { isFlashOn = false; });
+    }
+
+    function stopCamera() {
+      var overlay = document.getElementById('cameraOverlay');
+      isFlashOn = false;
+      flashBtnEl.style.display = 'none';
+      if (html5QrCode && isCameraRunning) {
+        html5QrCode.stop().catch(function() {}).finally(function() {
+          isCameraRunning = false;
+          overlay.style.display = 'none';
+          document.getElementById('cameraToggleBtn').innerText = '📷 Quét mã';
+        });
+      } else {
+        overlay.style.display = 'none';
+        isCameraRunning = false;
+        document.getElementById('cameraToggleBtn').innerText = '📷 Quét mã';
+      }
+    }
+
+    function triggerNativeCamera() {
+      if (isCameraRunning) stopCamera();
+      var fi = document.getElementById('nativeCameraInput');
+      fi.value = '';
+      fi.click();
+    }
+
+    function handleNativePhoto(e) {
+      if (!e.target.files || !e.target.files.length) return;
+      if (typeof Html5Qrcode === "undefined") {
+        alert('Thư viện quét mã chưa tải được.');
+        return;
+      }
+      snapBtnEl.disabled = true;
+      var fileOpts = SUPPORTED_FORMATS.length > 0 ? { formatsToSupport: SUPPORTED_FORMATS } : {};
+      var scanner = new Html5Qrcode("fileScanReader", fileOpts);
+      scanner.scanFile(e.target.files[0], false).then(function(decoded) {
+        snapBtnEl.disabled = false;
+        scanner.clear();
+        processIncomingCode(decoded);
+      }).catch(function() {
+        snapBtnEl.disabled = false;
+        scanner.clear();
+        alert('Không đọc được mã trong ảnh.');
+      });
+    }
+
+    function renderHistory() {
+      historyCountEl.innerText = historyItems.length;
+      if (!historyItems.length) {
+        historyEl.innerHTML = '<div style="color:#94a3b8; font-size:12px; font-style:italic; text-align:center; padding:6px;">Chưa có đơn hàng nào.</div>';
+        return;
+      }
+      historyEl.innerHTML = '';
+      historyItems.forEach(function(item, idx) {
+        var row = document.createElement('div'); row.className = 'history-item';
+        var left = document.createElement('div'); left.className = 'history-left';
+        var iconSpan = document.createElement('span'); iconSpan.textContent = item.undone ? '↩️' : (item.completed ? '✅' : (item.success ? '🟢' : '🔴')); left.appendChild(iconSpan);
+        var codeB = document.createElement('b'); codeB.textContent = '#' + item.code; if (item.undone) codeB.style.textDecoration = 'line-through'; left.appendChild(codeB);
+
+        if (item.undone) {
+          var bUndone = document.createElement('span'); bUndone.className = 'badge-undone'; bUndone.textContent = 'Đã hủy'; left.appendChild(bUndone);
+        } else if (item.completed) {
+          var bStatus = document.createElement('span'); bStatus.className = item.synced ? 'badge-ok' : 'badge-queue';
+          bStatus.textContent = item.synced ? ('✔ PASS: ' + (item.stageDone || 'Xong')) : '⏳ Đang đồng bộ...'; left.appendChild(bStatus);
+        }
+
+        var right = document.createElement('div'); right.className = 'history-right';
+        if (item.completed && !item.undone && item.createdAt) {
+          var remSec = getRemainingUndoSec(item.createdAt);
+          if (remSec > 0) {
+            var undoBtn = document.createElement('button'); undoBtn.className = 'btn-undo-sm'; undoBtn.disabled = Boolean(item.undoing);
+            undoBtn.textContent = item.undoing ? '⏳...' : ('↩️ Hủy (' + remSec + 's)');
+            undoBtn.onclick = function() { undoHistoryRecord(item.recordId); };
+            right.appendChild(undoBtn);
+          }
+        }
+        var viewBtn = document.createElement('button'); viewBtn.className = 'btn-link-sm'; viewBtn.textContent = '👁️ Xem';
+        viewBtn.onclick = function() { previewFromHistory(idx); }; right.appendChild(viewBtn);
+
+        row.appendChild(left); row.appendChild(right); historyEl.appendChild(row);
+      });
+    }
+
+    function addHistory(code, specs, url, success, files, isFolder, origUrl, forceCompleted, isSynced, stageDone, workerDone, tsDone, recordId, createdAt) {
+      var prev = historyItems.find(function(i) { return i.code === code; });
+      var wasCompleted = forceCompleted || (prev ? prev.completed : false);
+      var wasSynced = isSynced || (prev ? prev.synced : false);
+      var stg = stageDone || (prev ? prev.stageDone : '');
+      var wrk = workerDone || (prev ? prev.workerDone : '');
+      var ts = tsDone || (prev ? prev.tsDone : '');
+      var rId = recordId || (prev ? prev.recordId : '');
+      var cAt = createdAt || (prev ? prev.createdAt : 0);
+
+      historyItems = historyItems.filter(function(i) { return i.code !== code; });
+      historyItems.unshift({
+        code: code, specs: specs, url: url, success: success,
+        completed: wasCompleted, undone: false, synced: wasSynced,
+        stageDone: stg, workerDone: wrk, tsDone: ts,
+        recordId: rId, createdAt: cAt,
+        files: files || [], isFolder: Boolean(isFolder), origUrl: origUrl || ''
+      });
+      if (historyItems.length > 80) historyItems.pop();
+      try { localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyItems)); } catch (e) {}
+      renderHistory();
+    }
+
+    function clearHistory() { historyItems = []; try { localStorage.removeItem(HISTORY_STORAGE_KEY); } catch (e) {} renderHistory(); }
+    function previewFromHistory(idx) {
+      var item = historyItems[idx]; if (!item) return;
+      if (activeTab !== 'design') switchAppTab('design');
+      runDesignLookup(item.code); checkOrderStageProgress(item.code);
+    }
+
+    (function enableDragToPan() {
+      var isDown = false, startX = 0, startY = 0, scrollL = 0, scrollT = 0;
+      pdfScrollWrapperEl.addEventListener('mousedown', function(e) {
+        if (currentZoom <= 100) return;
+        isDown = true; pdfScrollWrapperEl.style.cursor = 'grabbing';
+        startX = e.pageX - pdfScrollWrapperEl.offsetLeft; startY = e.pageY - pdfScrollWrapperEl.offsetTop;
+        scrollL = pdfScrollWrapperEl.scrollLeft; scrollT = pdfScrollWrapperEl.scrollTop;
+        e.preventDefault();
+      });
+      window.addEventListener('mouseup', function() {
+        isDown = false; pdfScrollWrapperEl.style.cursor = currentZoom > 100 ? 'grab' : 'default';
+      });
+      pdfScrollWrapperEl.addEventListener('mousemove', function(e) {
+        if (!isDown) return;
+        var x = e.pageX - pdfScrollWrapperEl.offsetLeft, y = e.pageY - pdfScrollWrapperEl.offsetTop;
+        pdfScrollWrapperEl.scrollLeft = scrollL - (x - startX); pdfScrollWrapperEl.scrollTop = scrollT - (y - startY);
+      });
+    })();
+
+    (function bootstrap() {
+      loadSyncQueue();
+      try { var cachedStaff = JSON.parse(localStorage.getItem(STAFF_CACHE_KEY) || 'null'); renderStaffOptions(cachedStaff || FALLBACK_STAFF, ''); } catch (e) { renderStaffOptions(FALLBACK_STAFF, ''); }
+      try { var savedAuth = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); if (savedAuth && savedAuth.worker && savedAuth.stage) { currentProfile = savedAuth; applyLoggedInUI(); } } catch (e) {}
+      try { var savedH = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || '[]'); if (Array.isArray(savedH)) { historyItems = savedH; renderHistory(); } } catch (e) {}
+
+      switchAppTab('design');
+      preloadRecentOrders(false);
+      preloadAllOrderProgress(false);
+      fetchStaffList(false);
+      if (syncQueue.length > 0) flushSyncQueue(false);
+    })();
+  </script>
+</body>
+</html>
