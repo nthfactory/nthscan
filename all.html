@@ -1288,9 +1288,14 @@
         var isResolved = !isFolder;
         if (isFolder && Array.isArray(row[3]) && row[3].length > 0) {
           preResolvedFiles = row[3].map(function(f) {
-            return { name: f.n || f.name || "File thiết kế", url: "https://drive.google.com/file/d/" + f.id + "/view" };
-          });
-          isResolved = true;
+            var fUrl = f.url || (f.id ? ("https://drive.google.com/file/d/" + f.id + "/view") : "");
+            return {
+              name: f.name || f.n || "File thiết kế",
+              url: fUrl,
+              mimeType: f.mimeType || ""
+            };
+          }).filter(function(x) { return Boolean(x.url); });
+          if (preResolvedFiles.length > 0) isResolved = true;
         }
 
         orderCache[code] = {
