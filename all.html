@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>NTH - Tra Cứu Thiết Kế & Ghi Nhận Sản Xuất (v4.3)</title>
+  <title>NTH - Tra Cứu Thiết Kế & Ghi Nhận Sản Xuất (v4.4)</title>
   <link rel="icon" type="image/png" href="nthfactory.png">
   <link rel="apple-touch-icon" href="nthfactory.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
@@ -119,6 +119,22 @@
     .options-row { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: #475569; margin-top: 7px; }
     .options-row label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
 
+    /* Hộp Cảnh báo trùng trong phân hệ Ghi nhận / PASS QC */
+    .fast-dup-box {
+      display: none; margin-top: 8px; padding: 10px; border-radius: 8px;
+      background: #fef3c7; border: 2px solid #f59e0b; color: #92400e;
+      font-size: 12px; font-weight: 700; line-height: 1.4;
+    }
+    .fast-dup-actions { display: flex; gap: 6px; margin-top: 8px; }
+    .btn-force-pass {
+      flex: 1.2; background: #d97706; color: #fff; border: none; border-radius: 6px;
+      padding: 7px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn-skip-dup {
+      flex: 0.8; background: #fff; color: #78350f; border: 1px solid #f59e0b; border-radius: 6px;
+      padding: 7px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+
     /* Thông báo ghi nhận tức thì + Nút hoàn tác nhanh */
     .fast-toast {
       display: none; margin-top: 8px; padding: 9px 10px; border-radius: 8px;
@@ -126,6 +142,7 @@
       background: #dcfce7; color: #166534; border: 1.5px solid #22c55e;
       align-items: center; justify-content: space-between; gap: 8px;
     }
+    .fast-toast.warn-toast { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
     .fast-toast.undone-toast { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
     .btn-undo-pill {
       background: #dc2626; color: #fff; border: none; border-radius: 6px;
@@ -251,7 +268,7 @@
         <div class="header-brand">
           <img src="nthfactory.png" alt="NTH Logo" class="header-logo" onerror="this.style.display='none'">
           <div class="header-text">
-            <h1>NTH - Tra Cứu & Ghi Nhận SX <span style="font-size:10px; background:#059669; padding:2px 5px; border-radius:4px;">v4.3</span></h1>
+            <h1>NTH - Tra Cứu & Ghi Nhận SX <span style="font-size:10px; background:#059669; padding:2px 5px; border-radius:4px;">v4.4</span></h1>
             <p>Kiểm tra thiết kế • Đối soát tiến độ • Xác nhận PASS QC</p>
           </div>
         </div>
@@ -260,7 +277,7 @@
       <div class="card scan-card">
         <!-- 2 PHÂN HỆ CHÍNH -->
         <div class="module-tabs">
-          <button id="tabDesignBtn" class="mod-tab-btn active-design" onclick="switchAppTab('design')">🔍 Kiểm tra Thiết kế & Tiến độ</button>
+          <button id="tabDesignBtn" class="mod-tab-btn active-design" onclick="switchAppTab('design')">🔍 Kiểm tra Thiết kế</button>
           <button id="tabStageBtn" class="mod-tab-btn" onclick="switchAppTab('stage')">✅ Ghi nhận / PASS QC</button>
         </div>
 
@@ -347,7 +364,7 @@
               </select>
             </div>
             <div style="margin-top:5px; font-size:11px; color:#047857;">
-              ⚡ Quét liên tục: Camera giữ mở xuyên suốt. Bắn nhầm có thể bấm <b>Hoàn tác (60s)</b> ngay bên dưới.
+              ⚡ Quét liên tục có tự động phát hiện & cảnh báo trùng công đoạn.
             </div>
           </div>
 
@@ -369,7 +386,7 @@
             </div>
           </div>
 
-          <input type="text" id="orderInput" class="input-box" placeholder="Bắn mã Order để kiểm tra thiết kế & Tiến độ..." autocomplete="off">
+          <input type="text" id="orderInput" class="input-box" placeholder="Bắn mã Order để kiểm tra thiết kế..." autocomplete="off">
 
           <div class="btn-group">
             <button id="mainActionBtn" class="btn btn-primary" onclick="handleMainAction()">🔍 Tra cứu</button>
@@ -386,6 +403,15 @@
               <span>Mở đồng thời tab riêng</span>
             </label>
             <span id="queueBadgeText" style="font-weight:700; color:#166534;">☁️ Đã đồng bộ Sheet</span>
+          </div>
+
+          <!-- HỘP CẢNH BÁO TRÙNG CÔNG ĐOẠN TRONG PHÂN HỆ GHI NHẬN / PASS QC -->
+          <div id="fastDupBox" class="fast-dup-box">
+            <div id="fastDupText"></div>
+            <div class="fast-dup-actions">
+              <button id="btnForcePassDup" class="btn-force-pass">✅ Vẫn ghi nhận PASS lại</button>
+              <button id="btnSkipDup" class="btn-skip-dup" onclick="dismissFastDupBox()">✖ Bỏ qua</button>
+            </div>
           </div>
 
           <!-- THÔNG BÁO GHI NHẬN TỨC THÌ + NÚT HOÀN TÁC NHANH -->
@@ -493,7 +519,7 @@
     // 2. LINK APPS SCRIPT THEO DÕI TIẾN ĐỘ (NTH_THEO DÕI TIẾN ĐỘ):
     var GAS_STAGE_URL = "https://script.google.com/macros/s/AKfycbysIfHagt9vEbogI_zrovUd5rZ9N_I6lIw9CrzeDQYCI8fW6qxVETAD9WT-EclBE0Ca/exec";
 
-    var UNDO_WINDOW_MS = 60000; // Cửa sổ cho phép Hoàn tác / Xóa bản ghi: 60 giây
+    var UNDO_WINDOW_MS = 60000;
     var AUTH_KEY = "nth_all_auth_v4";
     var STAFF_CACHE_KEY = "nth_staff_list_cache_v1";
     var HISTORY_STORAGE_KEY = "nth_all_history_v4";
@@ -538,6 +564,7 @@
     var latestSignoffRecordId = "";
 
     var orderCache = {};
+    var stageProgressCache = {}; // Lưu cache lộ trình công đoạn đã check theo mã Order
     var externalDocCache = {};
     var historyItems = [];
     var syncQueue = [];
@@ -568,6 +595,9 @@
     var syncBtnEl = document.getElementById('syncBtn');
     var cacheStatusEl = document.getElementById('cacheStatusText');
     var queueBadgeEl = document.getElementById('queueBadgeText');
+    var fastDupBoxEl = document.getElementById('fastDupBox');
+    var fastDupTextEl = document.getElementById('fastDupText');
+    var btnForcePassDupEl = document.getElementById('btnForcePassDup');
     var fastToastEl = document.getElementById('fastToast');
     var fastToastTextEl = document.getElementById('fastToastText');
     var fastToastUndoBtnEl = document.getElementById('fastToastUndoBtn');
@@ -643,6 +673,93 @@
         + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
     }
 
+    /* --- KIỂM TRA TRÙNG CỤC BỘ (0 GIÂY) CHO PHÂN HỆ GHI NHẬN / PASS QC --- */
+    function findLocalDuplicateRecord(orderCode, targetStage) {
+      // 1. Tìm trong hàng đợi đang chờ đẩy lên Sheet
+      for (var i = syncQueue.length - 1; i >= 0; i--) {
+        if (syncQueue[i].code === orderCode && syncQueue[i].stage === targetStage) {
+          return { worker: syncQueue[i].worker, time: syncQueue[i].ts };
+        }
+      }
+      // 2. Tìm trong nhật ký quét trên máy (các bản ghi chưa bị hủy)
+      for (var j = 0; j < historyItems.length; j++) {
+        var h = historyItems[j];
+        if (h.code === orderCode && h.completed && !h.undone && h.stageDone === targetStage) {
+          return { worker: h.workerDone || 'Nhân sự', time: h.tsDone || 'vừa xong' };
+        }
+      }
+      // 3. Tìm trong bộ nhớ đệm tiến độ Sheet đã từng tải
+      var cachedLogs = stageProgressCache[orderCode];
+      if (Array.isArray(cachedLogs)) {
+        for (var k = cachedLogs.length - 1; k >= 0; k--) {
+          if (cachedLogs[k].stage === targetStage) {
+            return { worker: cachedLogs[k].worker, time: cachedLogs[k].time };
+          }
+        }
+      }
+      return null;
+    }
+
+    function dismissFastDupBox() {
+      fastDupBoxEl.style.display = 'none';
+      safeFocusInput();
+    }
+
+    function executeFastPassRecord(orderCode, isDuplicateOverride) {
+      dismissFastDupBox();
+      var recId = enqueueStageCompletion(orderCode, false);
+      latestToastRecordId = recId;
+
+      fastToastEl.style.display = 'flex';
+      fastToastEl.className = 'fast-toast';
+      fastToastTextEl.innerText = '✅ ĐÃ GHI NHẬN PASS #' + orderCode + ' [' + currentProfile.stage + '] (' + new Date().toLocaleTimeString('vi-VN') + ')';
+      fastToastUndoBtnEl.style.display = 'inline-block';
+      fastToastUndoBtnEl.disabled = false;
+      fastToastUndoBtnEl.innerText = '↩️ Hoàn tác (60s)';
+      fastToastUndoBtnEl.onclick = function() { undoHistoryRecord(recId); };
+
+      // Chạy ngầm đối soát Sheet để phát hiện nếu người ở máy khác đã chốt trùng trước đó
+      if (!isDuplicateOverride) {
+        verifyServerDuplicateInBackground(orderCode, currentProfile.stage, recId);
+      }
+      safeFocusInput();
+    }
+
+    function verifyServerDuplicateInBackground(orderCode, targetStage, currentRecId) {
+      var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
+      var cbName = 'nthCheckDupBg_' + Date.now();
+      var s = document.createElement('script');
+
+      window[cbName] = function(res) {
+        delete window[cbName];
+        if (s.parentNode) s.parentNode.removeChild(s);
+        if (!res || !res.success || !Array.isArray(res.logs)) return;
+
+        stageProgressCache[orderCode] = res.logs;
+        var currentItem = historyItems.find(function(i) { return i.recordId === currentRecId; });
+        var currentTs = currentItem ? currentItem.tsDone : '';
+
+        // Tìm xem có bản ghi nào khác (khác timestamp vừa tạo) đã PASS cùng công đoạn trên Sheet chưa
+        for (var i = res.logs.length - 1; i >= 0; i--) {
+          var lg = res.logs[i];
+          if (lg.stage === targetStage && lg.time !== currentTs) {
+            playBeep(false);
+            if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+            if (latestToastRecordId === currentRecId && currentItem && !currentItem.undone) {
+              fastToastEl.style.display = 'flex';
+              fastToastEl.className = 'fast-toast warn-toast';
+              fastToastTextEl.innerText = '⚠️ Cảnh báo trùng trên Sheet: Đơn #' + orderCode + ' đã được [' + lg.worker + '] xác nhận "' + targetStage + '" lúc ' + lg.time + '!';
+            }
+            break;
+          }
+        }
+      };
+
+      var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
+      s.src = cleanUrl + sep + 'action=checkProgress&code=' + encodeURIComponent(orderCode) + '&callback=' + cbName;
+      document.body.appendChild(s);
+    }
+
     /* --- CƠ CHẾ HOÀN TÁC / XÓA BẢN GHI TRONG VÒNG 60 GIÂY --- */
     function getRemainingUndoSec(createdAt) {
       if (!createdAt) return 0;
@@ -660,7 +777,6 @@
         return;
       }
 
-      // 1. Nếu bản ghi vẫn đang nằm trong hàng đợi cục bộ chưa đẩy lên Sheet -> Gỡ ngay lập tức!
       var inQueueIdx = syncQueue.findIndex(function(q) { return q.id === recordId; });
       if (inQueueIdx !== -1) {
         syncQueue.splice(inQueueIdx, 1);
@@ -669,7 +785,6 @@
         return;
       }
 
-      // 2. Nếu đã đẩy lên Google Sheet -> Gửi lệnh xóa dòng trên tab LOG_CONG_DOAN
       item.undoing = true;
       renderHistory();
       if (latestToastRecordId === recordId) {
@@ -724,11 +839,11 @@
       item.completed = false;
       item.undone = true;
       item.undoing = false;
+      delete stageProgressCache[item.code];
       try { localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyItems)); } catch (e) {}
       renderHistory();
       playBeep(false);
 
-      // Reset trạng thái lặp lại trên lastScanCode để có thể quét lại ngay nếu cần
       if (lastScanCode === item.code) {
         lastScanCode = "";
         lastScanTime = 0;
@@ -746,12 +861,11 @@
         btnCompleteEl.disabled = false;
         btnCompleteEl.classList.remove('done');
         refreshSignoffButtonState();
-        checkOrderStageProgress(item.code);
+        if (activeTab === 'design') checkOrderStageProgress(item.code);
       }
       safeFocusInput();
     }
 
-    // Bộ đếm ngược mỗi 1 giây cho các nút Hoàn tác đang mở
     setInterval(function() {
       var hasActiveUndo = false;
       for (var i = 0; i < historyItems.length; i++) {
@@ -806,7 +920,7 @@
       }
     }
 
-    /* --- CHUYỂN PHÂN HỆ: KIỂM TRA THIẾT KẾ vs GHI NHẬN / PASS QC --- */
+    /* --- CHUYỂN PHÂN HỆ --- */
     function switchAppTab(tab) {
       activeTab = tab;
       var tDesign = document.getElementById('tabDesignBtn');
@@ -816,6 +930,7 @@
       tDesign.className = 'mod-tab-btn';
       tStage.className = 'mod-tab-btn';
       fastToastEl.style.display = 'none';
+      fastDupBoxEl.style.display = 'none';
 
       if (tab === 'stage') {
         tStage.className = 'mod-tab-btn active-stage';
@@ -839,7 +954,7 @@
         inputEl.placeholder = '⚡ Bắn mã liên tiếp để ghi nhận / PASS...';
         mainBtnEl.className = 'btn btn-stage-go';
         mainBtnEl.innerHTML = '✅ Ghi nhận / PASS';
-        document.getElementById('scanHintText').innerText = '⚡ Camera mở liên tục — đưa lần lượt từng tem vào khung';
+        document.getElementById('scanHintText').innerText = '⚡ Camera mở liên tục — tự động cảnh báo nếu quét trùng';
       } else {
         tDesign.className = 'mod-tab-btn active-design';
         loginGateEl.style.display = 'none';
@@ -867,7 +982,7 @@
         btnCompleteEl.innerText = '✅ XÁC NHẬN PASS / HOÀN THÀNH [' + currentProfile.stage.toUpperCase() + ']';
       } else {
         btnCompleteEl.classList.add('locked');
-        btnCompleteEl.innerText = '🔐 ĐĂNG NHẬP ĐỂ GHI NHẬP / PASS';
+        btnCompleteEl.innerText = '🔐 ĐĂNG NHẬP ĐỂ GHI NHẬN / PASS';
       }
     }
 
@@ -958,6 +1073,7 @@
       currentProfile.stage = activeStageSelectEl.value;
       try { localStorage.setItem(AUTH_KEY, JSON.stringify(currentProfile)); } catch (e) {}
       document.getElementById('displayStageName').innerText = 'Công đoạn: ' + currentProfile.stage;
+      fastDupBoxEl.style.display = 'none';
       refreshSignoffButtonState();
     }
 
@@ -1000,12 +1116,12 @@
       var s = document.createElement('script');
       window[cbName] = function(res) {
         delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s);
-        saveBtn.disabled = false; saveBtn.innerHTML = '💾 Lưu MK mới';
+        saveBtn.disabled = false; saveBtn.innerHTML = '💾 Lưu mật khẩu mới';
         if (res && res.success) {
           msgEl.className = 'msg-box msg-ok'; msgEl.innerText = '✅ ' + res.message; msgEl.style.display = 'block';
           setTimeout(closeChangePassBox, 1500);
         } else {
-          msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ ' + (res && res.message ? res.message : 'Lỗi đổi MK'); msgEl.style.display = 'block';
+          msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ ' + (res && res.message ? res.message : 'Lỗi đổi mật khẩu'); msgEl.style.display = 'block';
         }
       };
       var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
@@ -1178,13 +1294,16 @@
 
         if (res && res.success) {
           var logs = Array.isArray(res.logs) ? res.logs : [];
+          stageProgressCache[orderCode] = logs;
+
+          var mergedLogs = logs.slice();
           syncQueue.forEach(function(q) {
             if (q.code === orderCode) {
-              logs.push({ time: q.ts, stage: q.stage, worker: q.worker + ' (vừa ghi nhận)', status: 'Đã hoàn thành' });
+              mergedLogs.push({ time: q.ts, stage: q.stage, worker: q.worker + ' (vừa ghi nhận)', status: 'Đã hoàn thành' });
             }
           });
 
-          var latestStage = logs.length > 0 ? logs[logs.length - 1].stage : '';
+          var latestStage = mergedLogs.length > 0 ? mergedLogs[mergedLogs.length - 1].stage : '';
           if (latestStage) {
             trackerPillEl.className = 'tracker-status-pill has-data';
             trackerPillEl.innerText = '✅ Hiện tại: ' + latestStage;
@@ -1192,7 +1311,7 @@
             trackerPillEl.className = 'tracker-status-pill';
             trackerPillEl.innerText = '⚪ Chưa vào chuyền';
           }
-          renderStageProgressSteps(logs, latestStage, orderCode);
+          renderStageProgressSteps(mergedLogs, latestStage, orderCode);
         } else {
           trackerPillEl.innerText = '⚠️ Không tải được tiến độ';
         }
@@ -1259,29 +1378,37 @@
       lastScanTime = now;
       inputEl.value = '';
 
-      playBeep(true);
-      if (navigator.vibrate) navigator.vibrate(80);
-      flashCameraGreen();
-
-      // Phân hệ 2: Ghi nhận / PASS QC liên tiếp
+      // Phân hệ 2: Ghi nhận / PASS QC liên tiếp (có kiểm tra & cảnh báo trùng)
       if (activeTab === 'stage') {
         if (!currentProfile) { switchAppTab('stage'); return; }
-        var recId = enqueueStageCompletion(cleanCode, false);
-        latestToastRecordId = recId;
-        fastToastEl.style.display = 'flex';
-        fastToastEl.className = 'fast-toast';
-        fastToastTextEl.innerText = '✅ ĐÃ GHI NHẬN PASS #' + cleanCode + ' [' + currentProfile.stage + '] (' + new Date().toLocaleTimeString('vi-VN') + ')';
-        fastToastUndoBtnEl.style.display = 'inline-block';
-        fastToastUndoBtnEl.disabled = false;
-        fastToastUndoBtnEl.innerText = '↩️ Hoàn tác (60s)';
-        fastToastUndoBtnEl.onclick = function() { undoHistoryRecord(recId); };
-        safeFocusInput();
+
+        var dup = findLocalDuplicateRecord(cleanCode, currentProfile.stage);
+        if (dup) {
+          // Phát bíp trầm cảnh báo trùng và tạm dừng chờ xác nhận
+          playBeep(false);
+          if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+          fastToastEl.style.display = 'none';
+          fastDupBoxEl.style.display = 'block';
+          fastDupTextEl.innerText = '⚠️ Cảnh báo trùng: Đơn #' + cleanCode + ' đã được [' + dup.worker + '] xác nhận hoàn thành "' + currentProfile.stage + '" lúc ' + dup.time + '!';
+          btnForcePassDupEl.onclick = function() { executeFastPassRecord(cleanCode, true); };
+          safeFocusInput();
+          return;
+        }
+
+        playBeep(true);
+        if (navigator.vibrate) navigator.vibrate(80);
+        flashCameraGreen();
+        executeFastPassRecord(cleanCode, false);
         return;
       }
 
       // Phân hệ 1: Kiểm tra Thiết kế + Đối soát tiến độ
+      playBeep(true);
+      if (navigator.vibrate) navigator.vibrate(80);
+      flashCameraGreen();
       if (isCameraRunning) stopCamera();
       fastToastEl.style.display = 'none';
+      fastDupBoxEl.style.display = 'none';
       runDesignLookup(cleanCode);
       checkOrderStageProgress(cleanCode);
     }
@@ -1397,12 +1524,12 @@
         var osc = ctx.createOscillator();
         var gain = ctx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(isOk === false ? 450 : 1850, ctx.currentTime);
+        osc.frequency.setValueAtTime(isOk === false ? 420 : 1850, ctx.currentTime);
         gain.gain.setValueAtTime(0.28, ctx.currentTime);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start();
-        osc.stop(ctx.currentTime + (isOk === false ? 0.3 : 0.1));
+        osc.stop(ctx.currentTime + (isOk === false ? 0.32 : 0.1));
       } catch (e) {}
     }
 
@@ -1710,7 +1837,6 @@
         var right = document.createElement('div');
         right.className = 'history-right';
 
-        // Hiển thị nút Hoàn tác nếu vừa ghi nhận trong vòng 60 giây
         if (item.completed && !item.undone && item.createdAt) {
           var remSec = getRemainingUndoSec(item.createdAt);
           if (remSec > 0) {
