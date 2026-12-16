@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>NTH - Tra Cứu Thiết Kế, Tiến Độ & Chốt Công Đoạn (v4.0)</title>
+  <title>NTH - Tra Cứu Thiết Kế & Chốt Công Đoạn (v4.1)</title>
   <link rel="icon" type="image/png" href="nthfactory.png">
   <link rel="apple-touch-icon" href="nthfactory.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
@@ -28,47 +28,68 @@
 
     .card { background: #fff; border-radius: 10px; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); border: 1px solid #cbd5e1; width: 100%; }
 
-    /* Thanh công cụ 3 Module */
+    /* Thanh 2 Module chính */
     .module-tabs {
-      display: flex; gap: 4px; background: #f1f5f9; padding: 4px; border-radius: 8px;
+      display: flex; gap: 5px; background: #f1f5f9; padding: 4px; border-radius: 8px;
       border: 1px solid #cbd5e1; margin-bottom: 8px;
     }
     .mod-tab-btn {
-      flex: 1; padding: 8px 4px; border: none; border-radius: 6px;
-      font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700;
+      flex: 1; padding: 9px 6px; border: none; border-radius: 6px;
+      font-family: 'Montserrat', sans-serif; font-size: 11.5px; font-weight: 700;
       cursor: pointer; background: transparent; color: #475569; transition: all 0.15s; line-height: 1.25;
     }
     .mod-tab-btn.active-design { background: #2563eb; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
     .mod-tab-btn.active-stage { background: #059669; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
-    .mod-tab-btn.active-track { background: #7c3aed; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
 
-    /* Cấu hình nhanh Công đoạn & Nhân sự (Tùy chọn, không bắt đăng nhập) */
-    .quick-config-box {
-      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px;
-      padding: 8px 10px; margin-bottom: 8px;
+    /* Form đăng nhập (Chỉ hiện khi cần Chốt hoàn thành) */
+    .login-gate-box {
+      display: none; background: #f8fafc; border: 1.5px solid #059669;
+      border-radius: 8px; padding: 11px; margin-bottom: 8px;
     }
-    .config-row { display: flex; gap: 6px; margin-bottom: 6px; }
-    .config-col { flex: 1; min-width: 0; }
-    .mini-label { display: block; font-size: 10.5px; font-weight: 700; color: #475569; margin-bottom: 3px; text-transform: uppercase; }
-    .mini-select {
-      width: 100%; padding: 7px 8px; font-size: 12.5px; border: 1.5px solid #cbd5e1;
-      border-radius: 6px; background: #fff; color: #0f172a; font-weight: 700; outline: none;
+    .gate-title { font-family: 'Montserrat', sans-serif; font-size: 13.5px; font-weight: 700; color: #065f46; margin-bottom: 3px; }
+    .gate-desc { font-size: 11.5px; color: #475569; margin-bottom: 9px; line-height: 1.35; }
+    .field-label { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+    .select-box, .text-input {
+      width: 100%; padding: 9px 10px; font-size: 13px; border: 1.5px solid #cbd5e1;
+      border-radius: 7px; background: #fff; color: #0f172a; font-weight: 600; margin-bottom: 8px; outline: none;
     }
-    .mini-select:focus { border-color: #059669; }
-    .auto-commit-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      padding-top: 4px; border-top: 1px dashed #e2e8f0; font-size: 12px; font-weight: 700; color: #065f46;
-    }
-    .auto-commit-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
-    .auto-commit-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: #059669; cursor: pointer; }
+    .select-box:focus, .text-input:focus { border-color: #059669; }
+    .pass-wrapper { position: relative; display: flex; align-items: center; margin-bottom: 8px; }
+    .pass-wrapper .text-input { margin-bottom: 0; padding-right: 38px; letter-spacing: 1px; }
+    .btn-toggle-pass { position: absolute; right: 6px; background: none; border: none; font-size: 15px; cursor: pointer; padding: 4px; color: #64748b; }
+    .msg-box { display: none; border-radius: 6px; padding: 7px 9px; font-size: 12px; font-weight: 700; margin-bottom: 8px; line-height: 1.35; }
+    .msg-err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .msg-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
 
-    /* Thanh đồng bộ dữ liệu */
+    /* Thẻ tài khoản đã đăng nhập */
+    .user-badge-bar {
+      display: none; justify-content: space-between; align-items: center; gap: 6px;
+      background: #ecfdf5; border: 1.5px solid #6ee7b7; border-radius: 8px;
+      padding: 7px 9px; margin-bottom: 8px; flex-wrap: wrap;
+    }
+    .user-name-line { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: #064e3b; }
+    .user-stage-line { font-size: 11px; font-weight: 600; color: #047857; }
+    .user-actions { display: flex; gap: 4px; }
+    .btn-mini { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 5px; padding: 4px 7px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
+
+    /* Khung đổi mật khẩu */
+    .change-pass-box { display: none; background: #f8fafc; border: 1.5px solid #93c5fd; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+    .change-pass-title { font-family: 'Montserrat', sans-serif; font-size: 12.5px; font-weight: 700; color: #1e3a8a; margin-bottom: 7px; }
+
+    /* Tùy chọn quét nhanh liên tiếp (trong Tab Chốt hoàn thành) */
+    .stage-options-box {
+      display: none; background: #f0fdf4; border: 1px solid #86efac; border-radius: 7px;
+      padding: 7px 9px; margin-bottom: 8px; font-size: 12px; font-weight: 700; color: #065f46;
+    }
+    .stage-options-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .stage-options-row select { padding: 4px 6px; border-radius: 5px; border: 1px solid #34d399; font-weight: 700; font-size: 12px; color: #064e3b; background: #fff; }
+
+    /* Thanh trạng thái đồng bộ */
     .status-strip {
       display: flex; justify-content: space-between; align-items: center; gap: 6px;
       font-size: 11px; color: #475569; background: #f8fafc; border: 1px solid #e2e8f0;
       border-radius: 6px; padding: 4px 8px; margin-bottom: 8px;
     }
-    .status-strip.has-pending { background: #fefce8; border-color: #fde047; color: #854d0e; font-weight: 700; }
     .btn-link-sm { background: none; border: none; color: #2563eb; font-weight: 700; cursor: pointer; font-size: 11px; }
 
     /* Camera */
@@ -83,13 +104,11 @@
     /* Ô nhập mã & Nút thao tác */
     .input-box { width: 100%; padding: 11px 12px; font-size: 15.5px; border: 2px solid #2563eb; border-radius: 8px; outline: none; font-weight: 700; margin-bottom: 8px; }
     .input-box.mode-stage { border-color: #059669; background: #f0fdf4; color: #064e3b; }
-    .input-box.mode-track { border-color: #7c3aed; background: #f5f3ff; color: #4c1d95; }
 
     .btn-group { display: flex; gap: 6px; width: 100%; }
     .btn { padding: 10px; font-family: 'Montserrat', sans-serif; font-size: 12.5px; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
     .btn-primary { flex: 1.1; background: #2563eb; color: #fff; }
     .btn-stage-go { flex: 1.1; background: #059669; color: #fff; }
-    .btn-track-go { flex: 1.1; background: #7c3aed; color: #fff; }
     .btn-camera { flex: 1.3; background: #0f766e; color: #fff; }
     .btn-snap { flex: 0.8; background: #e2e8f0; color: #1e293b; border: 1px solid #cbd5e1; }
     .btn-danger { background: #dc2626; color: #fff; }
@@ -100,14 +119,13 @@
     .options-row { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: #475569; margin-top: 7px; }
     .options-row label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
 
-    /* Thông báo chốt nhanh tức thì */
     .fast-toast {
       display: none; margin-top: 8px; padding: 9px 11px; border-radius: 8px;
       font-size: 12.5px; font-weight: 700; line-height: 1.35;
       background: #dcfce7; color: #166534; border: 1.5px solid #22c55e;
     }
 
-    /* KHỐI CHỐT HOÀN THÀNH TÍCH HỢP QC (NGAY TRÊN THẺ ĐƠN HÀNG) */
+    /* KHỐI CHỐT HOÀN THÀNH TÍCH HỢP QC */
     .signoff-box {
       display: none; margin-top: 10px; padding: 10px; border-radius: 9px;
       background: #f0fdf4; border: 2px solid #16a34a;
@@ -123,14 +141,15 @@
       background: #16a34a; color: #fff; border: none; border-radius: 8px; cursor: pointer;
       box-shadow: 0 3px 8px rgba(22, 163, 74, 0.28);
     }
+    .btn-complete-big.locked { background: #475569; box-shadow: none; }
     .btn-complete-big.done { background: #065f46; cursor: default; box-shadow: none; }
     .signoff-feedback { display: none; margin-top: 7px; padding: 7px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
 
     /* Quy cách sản phẩm */
     .result-box { display: none; margin-top: 8px; }
-    .specs-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 10px; font-size: 12.5px; line-height: 1.5; color: #334155; white-space: pre-wrap; font-weight: 500; max-height: 200px; overflow-y: auto; }
+    .specs-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 10px; font-size: 12.5px; line-height: 1.5; color: #334155; white-space: pre-wrap; font-weight: 500; max-height: 190px; overflow-y: auto; }
 
-    /* BẢNG LỘ TRÌNH TIẾN ĐỘ 6 CÔNG ĐOẠN (MODULE 3) */
+    /* BẢNG LỘ TRÌNH TIẾN ĐỘ 6 CÔNG ĐOẠN */
     .progress-tracker-box {
       display: none; margin-top: 10px; padding: 10px; border-radius: 9px;
       background: #f8fafc; border: 1.5px solid #cbd5e1;
@@ -149,7 +168,7 @@
     .stage-step-row.latest { border: 1.5px solid #16a34a; }
     .stage-step-meta { font-size: 10.5px; text-align: right; color: #15803d; }
 
-    /* Khung hiển thị thiết kế bên phải */
+    /* Khung hiển thị file thiết kế bên phải */
     .pdf-container { background: #fff; border-radius: 10px; border: 1px solid #cbd5e1; padding: 8px; width: 100%; height: calc(100vh - 20px); position: sticky; top: 10px; display: flex; flex-direction: column; }
     .pdf-toolbar { display: none; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 6px; flex-wrap: wrap; flex-shrink: 0; }
     .zoom-controls, .toolbar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -182,7 +201,7 @@
     /* Lịch sử */
     .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .history-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12.5px; color: #334155; text-transform: uppercase; }
-    #historyList { max-height: 230px; overflow-y: auto; }
+    #historyList { max-height: 220px; overflow-y: auto; }
     .history-item { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid #f1f5f9; font-size: 12px; gap: 6px; }
     .badge-ok { background: #dcfce7; color: #166534; padding: 2px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 700; }
     .badge-queue { background: #fef9c3; color: #854d0e; padding: 2px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 700; }
@@ -211,26 +230,94 @@
         <div class="header-brand">
           <img src="nthfactory.png" alt="NTH Logo" class="header-logo" onerror="this.style.display='none'">
           <div class="header-text">
-            <h1>NTH - Hệ Thống Quét 3-in-1 <span style="font-size:10px; background:#059669; padding:2px 5px; border-radius:4px;">v4.0</span></h1>
-            <p>Tra cứu thiết kế • QC • Báo hoàn thành công đoạn</p>
+            <h1>NTH - Tra Cứu & Chốt Tiến Độ <span style="font-size:10px; background:#059669; padding:2px 5px; border-radius:4px;">v4.1</span></h1>
+            <p>Soi file tự do • Đăng nhập khi chốt công đoạn</p>
           </div>
         </div>
       </div>
 
       <div class="card scan-card">
-        <!-- 3 CHẾ ĐỘ HOẠT ĐỘNG KHÔNG CẦN TÀI KHOẢN -->
+        <!-- 2 TAB CHÍNH: SOI FILE (TỰ DO) | CHỐT HOÀN THÀNH (CẦN ĐĂNG NHẬP) -->
         <div class="module-tabs">
-          <button id="tabDesignBtn" class="mod-tab-btn active-design" onclick="switchAppTab('design')">🔍 Soi file & QC</button>
-          <button id="tabStageBtn" class="mod-tab-btn" onclick="switchAppTab('stage')">⚡ Chốt nhanh</button>
-          <button id="tabTrackBtn" class="mod-tab-btn" onclick="switchAppTab('track')">📍 Check tiến độ</button>
+          <button id="tabDesignBtn" class="mod-tab-btn active-design" onclick="switchAppTab('design')">🔍 Soi thiết kế (Tự do)</button>
+          <button id="tabStageBtn" class="mod-tab-btn" onclick="switchAppTab('stage')">✅ Chốt công đoạn / QC</button>
         </div>
 
-        <!-- CHỌN NHANH CÔNG ĐOẠN & NHÂN SỰ (KHÔNG BẮT BUỘC MẬT KHẨU) -->
-        <div class="quick-config-box">
-          <div class="config-row">
-            <div class="config-col">
-              <label class="mini-label" for="stageSelect">Công đoạn chốt:</label>
-              <select id="stageSelect" class="mini-select" onchange="saveLocalPrefs()">
+        <!-- THẺ TÀI KHOẢN ĐÃ ĐĂNG NHẬP -->
+        <div id="userBadgeBar" class="user-badge-bar">
+          <div>
+            <div class="user-name-line" id="displayWorkerName">👤 ...</div>
+            <div class="user-stage-line" id="displayStageName">Công đoạn: ...</div>
+          </div>
+          <div class="user-actions">
+            <button class="btn-mini" onclick="openChangePassBox()">🔑 Đổi MK</button>
+            <button class="btn-mini" onclick="logoutAccount()">🚪 Đăng xuất</button>
+          </div>
+        </div>
+
+        <!-- KHUNG ĐỔI MẬT KHẨU -->
+        <div id="changePassBox" class="change-pass-box">
+          <div class="change-pass-title">🔑 Đổi mật khẩu tài khoản</div>
+          <div class="pass-wrapper">
+            <input type="password" id="oldPassInput" class="text-input" style="padding:8px 34px 8px 9px; font-size:12.5px;" placeholder="Nhập mật khẩu cũ...">
+            <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('oldPassInput')">👁️</button>
+          </div>
+          <div class="pass-wrapper">
+            <input type="password" id="newPassInput" class="text-input" style="padding:8px 34px 8px 9px; font-size:12.5px;" placeholder="Mật khẩu mới (tối thiểu 4 ký tự)...">
+            <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('newPassInput')">👁️</button>
+          </div>
+          <div class="pass-wrapper">
+            <input type="password" id="confirmPassInput" class="text-input" style="padding:8px 34px 8px 9px; font-size:12.5px;" placeholder="Nhập lại mật khẩu mới...">
+            <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('confirmPassInput')">👁️</button>
+          </div>
+          <div id="changePassMsg" class="msg-box"></div>
+          <div style="display:flex; gap:6px;">
+            <button id="saveNewPassBtn" class="btn btn-stage-go" style="flex:1; padding:8px; font-size:11.5px;" onclick="submitChangePassword()">💾 Lưu MK mới</button>
+            <button class="btn btn-snap" style="flex:0.6; padding:8px; font-size:11.5px;" onclick="closeChangePassBox()">Hủy</button>
+          </div>
+        </div>
+
+        <!-- CỔNG ĐĂNG NHẬP (CHỈ HIỆN KHI CHƯA ĐĂNG NHẬP MÀ MUỐN CHỐT CÔNG ĐOẠN) -->
+        <div id="loginGateBox" class="login-gate-box">
+          <div class="gate-title">🔐 Đăng nhập để chốt hoàn thành</div>
+          <div class="gate-desc">Tra cứu file thiết kế không cần mật khẩu. Để ghi nhận hoàn thành công đoạn / QC, vui lòng đăng nhập 1 lần:</div>
+
+          <div class="field-label">
+            <span>1. Tên nhân sự:</span>
+            <button type="button" class="btn-link-sm" onclick="fetchStaffList(true)">🔄 Tải DS</button>
+          </div>
+          <select id="workerSelect" class="select-box" onchange="onSelectWorkerChange()"></select>
+
+          <div class="field-label"><span>2. Mật khẩu:</span></div>
+          <div class="pass-wrapper">
+            <input type="password" id="passwordInput" class="text-input" placeholder="Nhập mật khẩu..." autocomplete="current-password">
+            <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('passwordInput')">👁️</button>
+          </div>
+
+          <div class="field-label"><span>3. Công đoạn phụ trách:</span></div>
+          <select id="stageSelect" class="select-box">
+            <option value="QC Kiểm tra">🔎 QC Kiểm tra</option>
+            <option value="Thiết kế">🎨 Thiết kế</option>
+            <option value="In UV">🖨️ In UV</option>
+            <option value="Cắt Laser / CNC">✂️ Cắt Laser / CNC</option>
+            <option value="Gia công / Lắp ráp">🛠️ Gia công / Lắp ráp</option>
+            <option value="Đóng gói / Xuất kho">📦 Đóng gói / Xuất kho</option>
+          </select>
+
+          <div id="loginErrorBox" class="msg-box msg-err"></div>
+          <div style="display:flex; gap:6px;">
+            <button id="loginBtn" class="btn btn-stage-go" style="flex:1; padding:10px;" onclick="verifyAndLogin()">🔓 Đăng nhập</button>
+            <button class="btn btn-snap" style="flex:0.5; padding:10px;" onclick="switchAppTab('design')">Quay lại</button>
+          </div>
+        </div>
+
+        <!-- KHU VỰC QUÉT MÃ CHÍNH -->
+        <div id="mainScanArea">
+          <!-- Thanh tùy chọn công đoạn khi đã đăng nhập -->
+          <div id="stageOptionsBox" class="stage-options-box">
+            <div class="stage-options-row">
+              <span>Công đoạn chốt:</span>
+              <select id="activeStageSelect" onchange="onActiveStageChange()">
                 <option value="QC Kiểm tra">🔎 QC Kiểm tra</option>
                 <option value="Thiết kế">🎨 Thiết kế</option>
                 <option value="In UV">🖨️ In UV</option>
@@ -239,86 +326,77 @@
                 <option value="Đóng gói / Xuất kho">📦 Đóng gói / Xuất kho</option>
               </select>
             </div>
-            <div class="config-col">
-              <label class="mini-label" for="workerSelect">Người thao tác (tùy chọn):</label>
-              <select id="workerSelect" class="mini-select" onchange="saveLocalPrefs()">
-                <option value="">-- Theo công đoạn --</option>
-              </select>
+            <div style="margin-top:5px; font-size:11px; color:#047857;">
+              ⚡ Chế độ quét liên tiếp: Camera không tự tắt, đẩy ngầm siêu tốc về Sheet.
             </div>
           </div>
-          <div class="auto-commit-row">
-            <label for="autoCommitCheck">
-              <input type="checkbox" id="autoCommitCheck" onchange="saveLocalPrefs()">
-              <span>⚡ Tự động chốt xong ngay khi quét mã</span>
+
+          <!-- THANH TRẠNG THÁI ĐỒNG BỘ -->
+          <div id="syncStrip" class="status-strip">
+            <span id="cacheStatusText">⚡ Sẵn sàng tra cứu thiết kế</span>
+            <button id="syncBtn" class="btn-link-sm" onclick="manualRefreshAll()">🔄 Làm mới</button>
+          </div>
+
+          <!-- CAMERA -->
+          <div id="cameraOverlay">
+            <div id="camLiveBadge" class="cam-live-badge" style="display:none;">🔁 Đang mở quét liên tiếp</div>
+            <div id="camFlashEffect" class="cam-flash-effect"></div>
+            <div id="cameraView"></div>
+            <div id="scanHintText" class="scan-hint">Đưa mã vạch / QR vào khung sáng</div>
+            <div class="cam-controls">
+              <button id="flashBtn" class="btn btn-flash" style="display:none;" onclick="toggleFlash()">🔦 Bật đèn</button>
+              <button class="btn btn-danger" onclick="stopCamera()">✖ Đóng Cam</button>
+            </div>
+          </div>
+
+          <input type="text" id="orderInput" class="input-box" placeholder="Bắn mã Order để xem file thiết kế..." autocomplete="off">
+
+          <div class="btn-group">
+            <button id="mainActionBtn" class="btn btn-primary" onclick="handleMainAction()">🔍 Kiểm tra</button>
+            <button id="cameraToggleBtn" class="btn btn-camera" onclick="toggleCamera()">📷 Quét mã</button>
+            <button id="snapBtn" class="btn btn-snap" onclick="triggerNativeCamera()">🖼️ Ảnh</button>
+          </div>
+
+          <input type="file" id="nativeCameraInput" accept="image/*" style="display:none;" onchange="handleNativePhoto(event)">
+          <div id="fileScanReader" style="display:none;"></div>
+
+          <div class="options-row">
+            <label for="autoNewTab">
+              <input type="checkbox" id="autoNewTab">
+              <span>Mở đồng thời tab riêng</span>
             </label>
+            <span id="queueBadgeText" style="font-weight:700; color:#166534;">☁️ Đã lưu 100%</span>
           </div>
-        </div>
 
-        <!-- THANH TRẠNG THÁI ĐỒNG BỘ -->
-        <div id="syncStrip" class="status-strip">
-          <span id="cacheStatusText">⚡ Đang nạp dữ liệu...</span>
-          <button id="syncBtn" class="btn-link-sm" onclick="manualRefreshAll()">🔄 Làm mới</button>
-        </div>
+          <!-- THÔNG BÁO TỨC THÌ KHI CHỐT NHANH -->
+          <div id="fastToast" class="fast-toast"></div>
 
-        <!-- CAMERA -->
-        <div id="cameraOverlay">
-          <div id="camLiveBadge" class="cam-live-badge" style="display:none;">🔁 Đang mở quét liên tiếp</div>
-          <div id="camFlashEffect" class="cam-flash-effect"></div>
-          <div id="cameraView"></div>
-          <div id="scanHintText" class="scan-hint">Đưa mã vạch / QR vào khung sáng</div>
-          <div class="cam-controls">
-            <button id="flashBtn" class="btn btn-flash" style="display:none;" onclick="toggleFlash()">🔦 Bật đèn</button>
-            <button class="btn btn-danger" onclick="stopCamera()">✖ Đóng Cam</button>
+          <!-- KHỐI CHỐT HOÀN THÀNH TÍCH HỢP QC (SAU KHI SOI FILE) -->
+          <div id="signoffBox" class="signoff-box">
+            <div class="signoff-header">
+              <span class="signoff-code" id="signoffOrderLabel">Đơn: #...</span>
+              <a id="btnNewTab" href="#" target="_blank" class="btn-tab" style="display:none;">↗ Tab riêng</a>
+            </div>
+            <div id="dupWarnBanner" class="dup-warn-banner"></div>
+            <button id="btnCompleteStage" class="btn-complete-big" onclick="handleSignoffButtonClick()">
+              ✅ ĐẠT QC — CHỐT HOÀN THÀNH
+            </button>
+            <div id="signoffFeedback" class="signoff-feedback"></div>
           </div>
-        </div>
 
-        <input type="text" id="orderInput" class="input-box" placeholder="Bắn mã Order để soi thiết kế & QC..." autocomplete="off">
-
-        <div class="btn-group">
-          <button id="mainActionBtn" class="btn btn-primary" onclick="handleMainAction()">🔍 Kiểm tra</button>
-          <button id="cameraToggleBtn" class="btn btn-camera" onclick="toggleCamera()">📷 Quét mã</button>
-          <button id="snapBtn" class="btn btn-snap" onclick="triggerNativeCamera()">🖼️ Ảnh</button>
-        </div>
-
-        <input type="file" id="nativeCameraInput" accept="image/*" style="display:none;" onchange="handleNativePhoto(event)">
-        <div id="fileScanReader" style="display:none;"></div>
-
-        <div class="options-row">
-          <label for="autoNewTab">
-            <input type="checkbox" id="autoNewTab">
-            <span>Mở đồng thời tab riêng khi soi file</span>
-          </label>
-          <span id="queueBadgeText" style="font-weight:700; color:#166534;">☁️ Đã lưu 100%</span>
-        </div>
-
-        <!-- THÔNG BÁO TỨC THÌ KHI CHỐT NHANH -->
-        <div id="fastToast" class="fast-toast"></div>
-
-        <!-- KHỐI CHỐT HOÀN THÀNH TÍCH HỢP QC -->
-        <div id="signoffBox" class="signoff-box">
-          <div class="signoff-header">
-            <span class="signoff-code" id="signoffOrderLabel">Đơn: #...</span>
-            <a id="btnNewTab" href="#" target="_blank" class="btn-tab" style="display:none;">↗ Tab riêng</a>
+          <!-- QUY CÁCH ĐƠN HÀNG -->
+          <div id="resultBox" class="result-box">
+            <div id="specsText" class="specs-card"></div>
           </div>
-          <div id="dupWarnBanner" class="dup-warn-banner"></div>
-          <button id="btnCompleteStage" class="btn-complete-big" onclick="confirmStageComplete()">
-            ✅ ĐẠT QC — CHỐT HOÀN THÀNH
-          </button>
-          <div id="signoffFeedback" class="signoff-feedback"></div>
-        </div>
 
-        <!-- QUY CÁCH ĐƠN HÀNG -->
-        <div id="resultBox" class="result-box">
-          <div id="specsText" class="specs-card"></div>
-        </div>
-
-        <!-- BẢNG LỘ TRÌNH TIẾN ĐỘ 6 CÔNG ĐOẠN -->
-        <div id="progressTrackerBox" class="progress-tracker-box">
-          <div class="tracker-header">
-            <span class="tracker-title" id="trackerOrderTitle">📍 Tiến độ đơn #...</span>
-            <span class="tracker-status-pill" id="trackerSummaryPill">Đang tải...</span>
+          <!-- BẢNG LỘ TRÌNH TIẾN ĐỘ 6 CÔNG ĐOẠN -->
+          <div id="progressTrackerBox" class="progress-tracker-box">
+            <div class="tracker-header">
+              <span class="tracker-title" id="trackerOrderTitle">📍 Tiến độ đơn #...</span>
+              <span class="tracker-status-pill" id="trackerSummaryPill">Đang tải...</span>
+            </div>
+            <div id="stageStepsList" class="stage-steps-list"></div>
           </div>
-          <div id="stageStepsList" class="stage-steps-list"></div>
         </div>
       </div>
 
@@ -368,7 +446,7 @@
 
         <div id="pdfEmptyState" class="pdf-empty">
           <div style="font-size: 40px;">📂</div>
-          <div>Bắn mã vạch hoặc bấm <b>Quét mã</b>.<br>Bản vẽ thiết kế (PDF / Ảnh / .AI), quy cách đơn hàng và tiến độ 6 công đoạn sẽ hiển thị tại đây.</div>
+          <div>Bắn mã vạch hoặc bấm <b>Quét mã</b> để xem file thiết kế ngay (không cần đăng nhập).<br>Khi cần chốt hoàn thành công đoạn hoặc QC, chọn tab <b>✅ Chốt công đoạn / QC</b>.</div>
         </div>
 
         <div id="pdfScrollWrapper" class="pdf-scroll-wrapper" style="display:none;">
@@ -389,10 +467,10 @@
     // 2. LINK APPS SCRIPT THEO DÕI TIẾN ĐỘ (NTH_THEO DÕI TIẾN ĐỘ):
     var GAS_STAGE_URL = "https://script.google.com/macros/s/AKfycbysIfHagt9vEbogI_zrovUd5rZ9N_I6lIw9CrzeDQYCI8fW6qxVETAD9WT-EclBE0Ca/exec";
 
-    var PREFS_KEY = "nth_all_in_one_prefs_v1";
+    var AUTH_KEY = "nth_all_auth_v4";
     var STAFF_CACHE_KEY = "nth_staff_list_cache_v1";
-    var HISTORY_STORAGE_KEY = "nth_all_in_one_history_v1";
-    var SYNC_QUEUE_KEY = "nth_all_in_one_queue_v1";
+    var HISTORY_STORAGE_KEY = "nth_all_history_v4";
+    var SYNC_QUEUE_KEY = "nth_all_queue_v4";
     var PRELOAD_STORAGE_KEY = "nth_scan_preload_tracuu_v1";
 
     if (typeof pdfjsLib !== "undefined") {
@@ -424,8 +502,12 @@
       { name: "Trần Quang Đức", dept: "Kho/ĐG", defaultStage: "Đóng gói / Xuất kho" }
     ];
 
-    var activeTab = "design"; // 'design' | 'stage' | 'track'
+    var activeTab = "design"; // 'design' (tự do) | 'stage' (cần đăng nhập)
+    var currentProfile = null; // { worker, stage } hoặc null nếu chưa đăng nhập
+    var staffDirectory = [];
     var activeOrderCode = "";
+    var pendingSignoffAfterLogin = false;
+
     var orderCache = {};
     var externalDocCache = {};
     var historyItems = [];
@@ -439,9 +521,17 @@
     var currentFolderFiles = [];
     var currentFileIndex = 0;
 
-    var stageSelectEl = document.getElementById('stageSelect');
+    var loginGateEl = document.getElementById('loginGateBox');
+    var mainScanAreaEl = document.getElementById('mainScanArea');
+    var userBadgeEl = document.getElementById('userBadgeBar');
     var workerSelectEl = document.getElementById('workerSelect');
-    var autoCommitEl = document.getElementById('autoCommitCheck');
+    var passwordInputEl = document.getElementById('passwordInput');
+    var stageSelectEl = document.getElementById('stageSelect');
+    var loginBtnEl = document.getElementById('loginBtn');
+    var loginErrorEl = document.getElementById('loginErrorBox');
+
+    var stageOptionsEl = document.getElementById('stageOptionsBox');
+    var activeStageSelectEl = document.getElementById('activeStageSelect');
     var inputEl = document.getElementById('orderInput');
     var mainBtnEl = document.getElementById('mainActionBtn');
     var snapBtnEl = document.getElementById('snapBtn');
@@ -504,18 +594,15 @@
     function isMobileDevice() {
       return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 900;
     }
-
     function safeFocusInput() {
       if (isMobileDevice() || isCameraRunning) return;
       try { inputEl.focus(); } catch (e) {}
     }
-
     function escapeHtml(str) {
       var div = document.createElement('div');
       div.appendChild(document.createTextNode(String(str || '')));
       return div.innerHTML;
     }
-
     function formatNowVi() {
       var d = new Date();
       var pad = function(n) { return n < 10 ? '0' + n : n; };
@@ -523,83 +610,32 @@
         + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
     }
 
-    function getWorkerIdentity() {
-      var w = workerSelectEl.value.trim();
-      return w || ('Tổ ' + stageSelectEl.value);
-    }
-
-    /* --- LƯU & KHÔI PHỤC CẤU HÌNH NHANH --- */
-    function saveLocalPrefs() {
-      try {
-        localStorage.setItem(PREFS_KEY, JSON.stringify({
-          tab: activeTab,
-          stage: stageSelectEl.value,
-          worker: workerSelectEl.value,
-          autoCommit: autoCommitEl.checked
-        }));
-      } catch (e) {}
-      updateCompleteButtonLabel();
-    }
-
-    function updateCompleteButtonLabel() {
-      var stg = stageSelectEl.value.toUpperCase();
-      if (!btnCompleteEl.classList.contains('done')) {
-        btnCompleteEl.innerText = '✅ CHỐT HOÀN THÀNH [' + stg + ']';
-      }
-    }
-
-    function renderStaffOptions(list, selectedWorker) {
-      var staffList = (list && list.length) ? list : FALLBACK_STAFF;
-      workerSelectEl.innerHTML = '';
-
-      var defOpt = document.createElement('option');
-      defOpt.value = '';
-      defOpt.textContent = '-- Không cần chọn tên --';
-      workerSelectEl.appendChild(defOpt);
-
-      staffList.forEach(function(p) {
-        var opt = document.createElement('option');
-        opt.value = p.name;
-        opt.textContent = p.dept ? (p.name + ' (' + p.dept + ')') : p.name;
-        if (selectedWorker && selectedWorker === p.name) opt.selected = true;
-        workerSelectEl.appendChild(opt);
-      });
-    }
-
-    function fetchStaffList() {
-      var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
-      var cbName = 'nthAllStaff_' + Date.now();
-      var s = document.createElement('script');
-      window[cbName] = function(res) {
-        delete window[cbName];
-        if (s.parentNode) s.parentNode.removeChild(s);
-        if (res && res.success && Array.isArray(res.staff) && res.staff.length) {
-          try { localStorage.setItem(STAFF_CACHE_KEY, JSON.stringify(res.staff)); } catch (e) {}
-          renderStaffOptions(res.staff, workerSelectEl.value);
-        }
-      };
-      var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
-      s.src = cleanUrl + sep + 'action=getStaff&callback=' + cbName;
-      document.body.appendChild(s);
-    }
-
-    /* --- CHUYỂN ĐỔI 3 MODULE --- */
+    /* --- PHÂN QUYỀN 2 TAB: SOI FILE TỰ DO vs CHỐT CÔNG ĐOẠN (CẦN ĐĂNG NHẬP) --- */
     function switchAppTab(tab) {
       activeTab = tab;
       var tDesign = document.getElementById('tabDesignBtn');
       var tStage = document.getElementById('tabStageBtn');
-      var tTrack = document.getElementById('tabTrackBtn');
       var liveBadge = document.getElementById('camLiveBadge');
 
       tDesign.className = 'mod-tab-btn';
       tStage.className = 'mod-tab-btn';
-      tTrack.className = 'mod-tab-btn';
       fastToastEl.style.display = 'none';
 
       if (tab === 'stage') {
-        document.body.classList.add('hide-design-mobile');
         tStage.className = 'mod-tab-btn active-stage';
-        autoCommitEl.checked = true;
+        if (!currentProfile) {
+          // Chưa đăng nhập -> Hiện cổng đăng nhập, ẩn vùng quét chốt
+          if (isCameraRunning) stopCamera();
+          loginGateEl.style.display = 'block';
+          mainScanAreaEl.style.display = 'none';
+          loginErrorEl.style.display = 'none';
+          return;
+        }
+        // Đã đăng nhập -> Vào thẳng vùng quét liên tiếp
+        loginGateEl.style.display = 'none';
+        mainScanAreaEl.style.display = 'block';
+        document.body.classList.add('hide-design-mobile');
+        stageOptionsEl.style.display = 'block';
         signoffBoxEl.style.display = 'none';
         resultEl.style.display = 'none';
         trackerBoxEl.style.display = 'none';
@@ -610,47 +646,235 @@
         mainBtnEl.className = 'btn btn-stage-go';
         mainBtnEl.innerHTML = '✅ Chốt ngay';
         document.getElementById('scanHintText').innerText = '⚡ Camera mở liên tiếp — đưa lần lượt từng tem vào khung';
-      } else if (tab === 'track') {
-        document.body.classList.add('hide-design-mobile');
-        tTrack.className = 'mod-tab-btn active-track';
-        signoffBoxEl.style.display = 'none';
-        resultEl.style.display = 'none';
-        liveBadge.style.display = 'block';
-
-        inputEl.className = 'input-box mode-track';
-        inputEl.placeholder = '📍 Bắn mã Order để xem đang ở khâu nào...';
-        mainBtnEl.className = 'btn btn-track-go';
-        mainBtnEl.innerHTML = '📍 Check tiến độ';
-        document.getElementById('scanHintText').innerText = '📍 Quét mã để xem lộ trình 6 công đoạn (không ghi đè dữ liệu)';
       } else {
-        document.body.classList.remove('hide-design-mobile');
+        // Tab Soi thiết kế -> Luôn mở tự do không cần đăng nhập
         tDesign.className = 'mod-tab-btn active-design';
-        liveBadge.style.display = autoCommitEl.checked ? 'block' : 'none';
+        loginGateEl.style.display = 'none';
+        mainScanAreaEl.style.display = 'block';
+        document.body.classList.remove('hide-design-mobile');
+        stageOptionsEl.style.display = 'none';
+        liveBadge.style.display = 'none';
 
         inputEl.className = 'input-box';
-        inputEl.placeholder = 'Bắn mã Order để soi thiết kế & QC...';
+        inputEl.placeholder = 'Bắn mã Order để xem file thiết kế...';
         mainBtnEl.className = 'btn btn-primary';
         mainBtnEl.innerHTML = '🔍 Kiểm tra';
         document.getElementById('scanHintText').innerText = 'Đưa mã vạch / QR vào khung sáng';
       }
-      saveLocalPrefs();
+      refreshSignoffButtonState();
       safeFocusInput();
+    }
+
+    function refreshSignoffButtonState() {
+      if (!activeOrderCode) return;
+      if (btnCompleteEl.classList.contains('done')) return;
+
+      if (currentProfile) {
+        btnCompleteEl.classList.remove('locked');
+        btnCompleteEl.innerText = '✅ CHỐT HOÀN THÀNH [' + currentProfile.stage.toUpperCase() + ']';
+      } else {
+        btnCompleteEl.classList.add('locked');
+        btnCompleteEl.innerText = '🔐 ĐĂNG NHẬP ĐỂ CHỐT HOÀN THÀNH / QC';
+      }
+    }
+
+    function handleSignoffButtonClick() {
+      if (!activeOrderCode) return;
+      if (!currentProfile) {
+        // Đang soi file tự do mà bấm Chốt -> Mở cổng đăng nhập, đăng nhập xong tự chốt đơn này luôn
+        pendingSignoffAfterLogin = true;
+        switchAppTab('stage');
+        return;
+      }
+      confirmStageComplete();
+    }
+
+    /* --- ĐĂNG NHẬP & ĐỔI MẬT KHẨU --- */
+    function togglePasswordVisibility(inputId) {
+      var el = document.getElementById(inputId);
+      if (el) el.type = (el.type === 'password') ? 'text' : 'password';
+    }
+    passwordInputEl.addEventListener('keypress', function(e) { if (e.key === 'Enter') verifyAndLogin(); });
+
+    function showLoginError(msg) { loginErrorEl.style.display = 'block'; loginErrorEl.innerText = '❌ ' + msg; }
+
+    function verifyAndLogin() {
+      loginErrorEl.style.display = 'none';
+      var worker = workerSelectEl.value;
+      var password = passwordInputEl.value.trim();
+      var stage = stageSelectEl.value;
+
+      if (!worker) { showLoginError('Vui lòng chọn tên nhân sự!'); return; }
+      if (!password) { showLoginError('Vui lòng nhập mật khẩu!'); passwordInputEl.focus(); return; }
+
+      loginBtnEl.disabled = true;
+      loginBtnEl.innerHTML = '<span class="spinner"></span> Đang kiểm tra...';
+
+      var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
+      var cbName = 'nthAllLogin_' + Date.now();
+      var s = document.createElement('script');
+      var finished = false;
+
+      var timer = setTimeout(function() {
+        if (finished) return;
+        finished = true; cleanup();
+        loginBtnEl.disabled = false; loginBtnEl.innerHTML = '🔓 Đăng nhập';
+        showLoginError('Mạng phản hồi chậm. Vui lòng bấm Đăng nhập lại!');
+      }, 15000);
+
+      function cleanup() { clearTimeout(timer); delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s); }
+
+      window[cbName] = function(res) {
+        if (finished) return;
+        finished = true; cleanup();
+        loginBtnEl.disabled = false; loginBtnEl.innerHTML = '🔓 Đăng nhập';
+
+        if (res && res.success) {
+          currentProfile = { worker: worker, stage: stage, loggedInAt: Date.now() };
+          try { localStorage.setItem(AUTH_KEY, JSON.stringify(currentProfile)); } catch (e) {}
+          passwordInputEl.value = '';
+          applyLoggedInUI();
+
+          if (pendingSignoffAfterLogin && activeOrderCode) {
+            pendingSignoffAfterLogin = false;
+            switchAppTab('design');
+            confirmStageComplete();
+          } else {
+            switchAppTab('stage');
+          }
+        } else {
+          showLoginError(res && res.message ? res.message : 'Sai mật khẩu!');
+          passwordInputEl.select();
+        }
+      };
+
+      var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
+      s.src = cleanUrl + sep + 'action=login&worker=' + encodeURIComponent(worker) + '&password=' + encodeURIComponent(password) + '&callback=' + cbName;
+      document.body.appendChild(s);
+    }
+
+    function applyLoggedInUI() {
+      userBadgeEl.style.display = 'flex';
+      document.getElementById('displayWorkerName').innerText = '👤 ' + currentProfile.worker;
+      document.getElementById('displayStageName').innerText = 'Công đoạn: ' + currentProfile.stage;
+      activeStageSelectEl.value = currentProfile.stage;
+      refreshSignoffButtonState();
+    }
+
+    function onActiveStageChange() {
+      if (!currentProfile) return;
+      currentProfile.stage = activeStageSelectEl.value;
+      try { localStorage.setItem(AUTH_KEY, JSON.stringify(currentProfile)); } catch (e) {}
+      document.getElementById('displayStageName').innerText = 'Công đoạn: ' + currentProfile.stage;
+      refreshSignoffButtonState();
+    }
+
+    function logoutAccount() {
+      if (isCameraRunning) stopCamera();
+      currentProfile = null;
+      pendingSignoffAfterLogin = false;
+      try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
+      closeChangePassBox();
+      userBadgeEl.style.display = 'none';
+      switchAppTab('design');
+    }
+
+    function openChangePassBox() {
+      document.getElementById('oldPassInput').value = '';
+      document.getElementById('newPassInput').value = '';
+      document.getElementById('confirmPassInput').value = '';
+      document.getElementById('changePassMsg').style.display = 'none';
+      document.getElementById('changePassBox').style.display = 'block';
+    }
+    function closeChangePassBox() { document.getElementById('changePassBox').style.display = 'none'; safeFocusInput(); }
+
+    function submitChangePassword() {
+      if (!currentProfile) return;
+      var oldP = document.getElementById('oldPassInput').value.trim();
+      var newP = document.getElementById('newPassInput').value.trim();
+      var confirmP = document.getElementById('confirmPassInput').value.trim();
+      var msgEl = document.getElementById('changePassMsg');
+      var saveBtn = document.getElementById('saveNewPassBtn');
+
+      msgEl.style.display = 'none';
+      if (!oldP) { msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ Nhập mật khẩu cũ!'; msgEl.style.display = 'block'; return; }
+      if (newP.length < 4) { msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ Mật khẩu mới tối thiểu 4 ký tự!'; msgEl.style.display = 'block'; return; }
+      if (newP !== confirmP) { msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ Mật khẩu mới không khớp!'; msgEl.style.display = 'block'; return; }
+
+      saveBtn.disabled = true; saveBtn.innerHTML = '<span class="spinner"></span>';
+
+      var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
+      var cbName = 'nthAllChgPass_' + Date.now();
+      var s = document.createElement('script');
+      window[cbName] = function(res) {
+        delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s);
+        saveBtn.disabled = false; saveBtn.innerHTML = '💾 Lưu MK mới';
+        if (res && res.success) {
+          msgEl.className = 'msg-box msg-ok'; msgEl.innerText = '✅ ' + res.message; msgEl.style.display = 'block';
+          setTimeout(closeChangePassBox, 1500);
+        } else {
+          msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ ' + (res && res.message ? res.message : 'Lỗi đổi MK'); msgEl.style.display = 'block';
+        }
+      };
+      var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
+      s.src = cleanUrl + sep + 'action=changePassword&worker=' + encodeURIComponent(currentProfile.worker) + '&oldPass=' + encodeURIComponent(oldP) + '&newPass=' + encodeURIComponent(newP) + '&callback=' + cbName;
+      document.body.appendChild(s);
+    }
+
+    function renderStaffOptions(list, selectedWorker) {
+      staffDirectory = (list && list.length) ? list : FALLBACK_STAFF;
+      workerSelectEl.innerHTML = '';
+
+      var defOpt = document.createElement('option');
+      defOpt.value = '';
+      defOpt.textContent = '-- Chọn tên nhân sự (' + staffDirectory.length + ') --';
+      workerSelectEl.appendChild(defOpt);
+
+      staffDirectory.forEach(function(p) {
+        var opt = document.createElement('option');
+        opt.value = p.name;
+        opt.textContent = p.dept ? (p.name + ' (' + p.dept + ')') : p.name;
+        if (selectedWorker && selectedWorker === p.name) opt.selected = true;
+        workerSelectEl.appendChild(opt);
+      });
+    }
+
+    function fetchStaffList(showAlert) {
+      var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
+      var cbName = 'nthAllStaff_' + Date.now();
+      var s = document.createElement('script');
+      window[cbName] = function(res) {
+        delete window[cbName];
+        if (s.parentNode) s.parentNode.removeChild(s);
+        if (res && res.success && Array.isArray(res.staff) && res.staff.length) {
+          try { localStorage.setItem(STAFF_CACHE_KEY, JSON.stringify(res.staff)); } catch (e) {}
+          renderStaffOptions(res.staff, workerSelectEl.value);
+          if (showAlert) alert('Đã tải ' + res.staff.length + ' nhân sự từ Sheet!');
+        }
+      };
+      var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
+      s.src = cleanUrl + sep + 'action=getStaff&callback=' + cbName;
+      document.body.appendChild(s);
+    }
+
+    function onSelectWorkerChange() {
+      loginErrorEl.style.display = 'none';
+      var val = workerSelectEl.value;
+      for (var i = 0; i < staffDirectory.length; i++) {
+        if (staffDirectory[i].name === val && staffDirectory[i].defaultStage) {
+          stageSelectEl.value = staffDirectory[i].defaultStage;
+          break;
+        }
+      }
+      if (val) passwordInputEl.focus();
     }
 
     /* --- HÀNG ĐỢI ĐỒNG BỘ NGẦM LÊN GOOGLE SHEET --- */
     function loadSyncQueue() {
-      try {
-        var saved = JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY) || '[]');
-        if (Array.isArray(saved)) syncQueue = saved;
-      } catch (e) {}
+      try { var saved = JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY) || '[]'); if (Array.isArray(saved)) syncQueue = saved; } catch (e) {}
       updateQueueBadge();
     }
-
-    function saveSyncQueue() {
-      try { localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(syncQueue)); } catch (e) {}
-      updateQueueBadge();
-    }
-
+    function saveSyncQueue() { try { localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(syncQueue)); } catch (e) {} updateQueueBadge(); }
     function updateQueueBadge() {
       if (syncQueue.length === 0) {
         queueBadgeEl.style.color = '#166534';
@@ -662,9 +886,10 @@
     }
 
     function enqueueStageCompletion(orderCode, preserveHistoryDesign) {
+      if (!currentProfile) return;
       var ts = formatNowVi();
-      var stage = stageSelectEl.value;
-      var worker = getWorkerIdentity();
+      var stage = currentProfile.stage;
+      var worker = currentProfile.worker;
 
       syncQueue.push({
         id: Date.now() + '_' + Math.random().toString(36).substr(2, 5),
@@ -686,18 +911,12 @@
       }
 
       if (batchDebounceTimer) clearTimeout(batchDebounceTimer);
-      batchDebounceTimer = setTimeout(function() {
-        flushSyncQueue(false);
-      }, 1100);
+      batchDebounceTimer = setTimeout(function() { flushSyncQueue(false); }, 1100);
     }
 
     function flushSyncQueue(isManual) {
-      if (isSyncingQueue || syncQueue.length === 0) {
-        if (isManual) updateQueueBadge();
-        return;
-      }
-      isSyncingQueue = true;
-      updateQueueBadge();
+      if (isSyncingQueue || syncQueue.length === 0) { if (isManual) updateQueueBadge(); return; }
+      isSyncingQueue = true; updateQueueBadge();
 
       var batch = syncQueue.slice(0, 30);
       var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
@@ -705,33 +924,22 @@
       var s = document.createElement('script');
       var finished = false;
 
-      var timer = setTimeout(function() {
-        if (finished) return;
-        finished = true; cleanup();
-        isSyncingQueue = false; updateQueueBadge();
-      }, 15000);
-
+      var timer = setTimeout(function() { if (finished) return; finished = true; cleanup(); isSyncingQueue = false; updateQueueBadge(); }, 15000);
       function cleanup() { clearTimeout(timer); delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s); }
 
       window[cbName] = function(res) {
         if (finished) return;
-        finished = true; cleanup();
-        isSyncingQueue = false;
-
+        finished = true; cleanup(); isSyncingQueue = false;
         if (res && res.success) {
           var sentIds = {}, sentCodes = {};
           batch.forEach(function(item) { sentIds[item.id] = true; sentCodes[item.code] = true; });
           syncQueue = syncQueue.filter(function(item) { return !sentIds[item.id]; });
           saveSyncQueue();
-
           historyItems.forEach(function(h) { if (sentCodes[h.code]) h.synced = true; });
           try { localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyItems)); } catch (e) {}
           renderHistory();
-
           if (syncQueue.length > 0) setTimeout(function() { flushSyncQueue(false); }, 250);
-        } else {
-          updateQueueBadge();
-        }
+        } else { updateQueueBadge(); }
       };
 
       var payload = batch.map(function(b) { return { code: b.code, stage: b.stage, worker: b.worker, ts: b.ts }; });
@@ -740,7 +948,7 @@
       document.body.appendChild(s);
     }
 
-    /* --- MODULE 3: CHECK NGƯỢC LỘ TRÌNH 6 CÔNG ĐOẠN --- */
+    /* --- CHECK NGƯỢC LỘ TRÌNH 6 CÔNG ĐOẠN (CHẠY TỰ DO) --- */
     function checkOrderStageProgress(orderCode) {
       trackerBoxEl.style.display = 'block';
       trackerTitleEl.innerText = '📍 Tiến độ đơn #' + orderCode;
@@ -806,11 +1014,10 @@
       });
       stageStepsListEl.innerHTML = html;
 
-      var selectedStage = stageSelectEl.value;
-      if (stageMap[selectedStage] && activeOrderCode === orderCode && activeTab === 'design') {
-        var prevRec = stageMap[selectedStage];
+      if (currentProfile && stageMap[currentProfile.stage] && activeOrderCode === orderCode && activeTab === 'design') {
+        var prevRec = stageMap[currentProfile.stage];
         dupWarnEl.style.display = 'block';
-        dupWarnEl.innerText = '⚠️ Đơn #' + orderCode + ' đã được [' + prevRec.worker + '] chốt xong "' + selectedStage + '" lúc ' + prevRec.time + '!';
+        dupWarnEl.innerText = '⚠️ Đơn #' + orderCode + ' đã được [' + prevRec.worker + '] chốt xong "' + currentProfile.stage + '" lúc ' + prevRec.time + '!';
       }
     }
 
@@ -845,39 +1052,21 @@
       if (navigator.vibrate) navigator.vibrate(80);
       flashCameraGreen();
 
-      // MODULE 2: Chế độ Chốt nhanh liên tiếp
+      // Tab 2: Chốt hoàn thành liên tiếp (yêu cầu đã đăng nhập)
       if (activeTab === 'stage') {
+        if (!currentProfile) { switchAppTab('stage'); return; }
         enqueueStageCompletion(cleanCode, false);
         fastToastEl.style.display = 'block';
-        fastToastEl.innerText = '✅ ĐÃ CHỐT #' + cleanCode + ' [' + stageSelectEl.value + '] (' + new Date().toLocaleTimeString('vi-VN') + ') — Đưa tiếp mã sau!';
+        fastToastEl.innerText = '✅ ĐÃ CHỐT #' + cleanCode + ' [' + currentProfile.stage + '] (' + new Date().toLocaleTimeString('vi-VN') + ') — Đưa tiếp mã sau!';
         safeFocusInput();
         return;
       }
 
-      // MODULE 3: Chế độ Check tiến độ đơn
-      if (activeTab === 'track') {
-        activeOrderCode = cleanCode;
-        checkOrderStageProgress(cleanCode);
-        safeFocusInput();
-        return;
-      }
-
-      // MODULE 1: Soi thiết kế + QC + Check tiến độ
-      var shouldAutoCommit = autoCommitEl.checked;
-      if (!shouldAutoCommit && isCameraRunning) {
-        stopCamera();
-      }
-
-      runDesignLookup(cleanCode, shouldAutoCommit);
+      // Tab 1: Soi file thiết kế + Check tiến độ (hoàn toàn tự do không cần đăng nhập)
+      if (isCameraRunning) stopCamera();
+      fastToastEl.style.display = 'none';
+      runDesignLookup(cleanCode);
       checkOrderStageProgress(cleanCode);
-
-      if (shouldAutoCommit) {
-        enqueueStageCompletion(cleanCode, true);
-        fastToastEl.style.display = 'block';
-        fastToastEl.innerText = '✅ Đã mở bản vẽ & Tự động chốt xong #' + cleanCode + ' [' + stageSelectEl.value + ']';
-      } else {
-        fastToastEl.style.display = 'none';
-      }
     }
 
     function handleMainAction() {
@@ -887,19 +1076,19 @@
     }
 
     function confirmStageComplete() {
-      if (!activeOrderCode) return;
+      if (!activeOrderCode || !currentProfile) return;
       playBeep(true);
       enqueueStageCompletion(activeOrderCode, true);
       btnCompleteEl.classList.add('done');
       btnCompleteEl.disabled = true;
       btnCompleteEl.innerText = '✔ ĐÃ CHỐT XONG (' + new Date().toLocaleTimeString('vi-VN') + ')';
       signoffFbEl.style.display = 'block';
-      signoffFbEl.innerText = '✅ Đã ghi nhận #' + activeOrderCode + ' xong [' + stageSelectEl.value + ']';
+      signoffFbEl.innerText = '✅ Đã ghi nhận #' + activeOrderCode + ' xong [' + currentProfile.stage + ']';
       checkOrderStageProgress(activeOrderCode);
       safeFocusInput();
     }
 
-    /* --- MODULE 1: TRA CỨU & HIỂN THỊ FILE THIẾT KẾ --- */
+    /* --- TRA CỨU & HIỂN THỊ FILE THIẾT KẾ --- */
     function expandDriveUrl(compact) {
       if (!compact) return "";
       if (compact.indexOf("F:") === 0) return "https://drive.google.com/file/d/" + compact.substring(2) + "/view";
@@ -937,8 +1126,7 @@
       var cbName = 'nthAllPreload_' + Date.now();
       var s = document.createElement('script');
       window[cbName] = function(res) {
-        delete window[cbName];
-        if (s.parentNode) s.parentNode.removeChild(s);
+        delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s);
         syncBtnEl.disabled = false;
         if (res && res.success && Array.isArray(res.items)) {
           orderCache = {};
@@ -955,7 +1143,7 @@
 
     function manualRefreshAll() {
       preloadRecentOrders(true);
-      fetchStaffList();
+      fetchStaffList(false);
       flushSyncQueue(true);
     }
 
@@ -1042,10 +1230,8 @@
     }
 
     function renderExternalDocDirect(url, isAi) {
-      pdfFrameEl.style.display = 'none';
-      pdfFrameEl.src = 'about:blank';
-      designImageEl.style.display = 'none';
-      designImageEl.removeAttribute('src');
+      pdfFrameEl.style.display = 'none'; pdfFrameEl.src = 'about:blank';
+      designImageEl.style.display = 'none'; designImageEl.removeAttribute('src');
       aiCanvasContainerEl.style.display = 'flex';
       aiCanvasContainerEl.innerHTML = '<div class="ai-loading-msg">⏳ Đang dựng xem trước file thiết kế' + (isAi ? ' (.AI)' : '') + '...</div>';
 
@@ -1060,8 +1246,7 @@
       var cbName = 'nthAllRemote_' + Date.now();
       var s = document.createElement('script');
       window[cbName] = function(res) {
-        delete window[cbName];
-        if (s.parentNode) s.parentNode.removeChild(s);
+        delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s);
         if (res && res.success && res.base64) {
           var bytes = base64ToUint8Array(res.base64);
           externalDocCache[url] = bytes;
@@ -1075,37 +1260,28 @@
 
     function renderSingleFileUrl(fileUrl) {
       resetZoom();
-      btnTabEl.href = fileUrl;
-      btnTabEl.style.display = 'inline-block';
-      btnToolbarFullEl.href = fileUrl;
-      btnToolbarFullEl.style.display = 'inline-flex';
+      btnTabEl.href = fileUrl; btnTabEl.style.display = 'inline-block';
+      btnToolbarFullEl.href = fileUrl; btnToolbarFullEl.style.display = 'inline-flex';
       pdfToolbarEl.style.display = 'flex';
       pdfScrollWrapperEl.style.display = 'block';
       pdfEmptyEl.style.display = 'none';
 
       if (isExternalVectorAiUrl(fileUrl)) {
-        aiNoticeBarEl.style.display = 'flex';
-        btnAiDownloadEl.href = fileUrl;
+        aiNoticeBarEl.style.display = 'flex'; btnAiDownloadEl.href = fileUrl;
         renderExternalDocDirect(fileUrl, true);
       } else if (isExternalPdfUrl(fileUrl) && isMobileDevice()) {
         aiNoticeBarEl.style.display = 'none';
         renderExternalDocDirect(fileUrl, false);
       } else if (isDirectImageUrl(fileUrl)) {
         aiNoticeBarEl.style.display = 'none';
-        aiCanvasContainerEl.style.display = 'none';
-        aiCanvasContainerEl.innerHTML = '';
-        pdfFrameEl.style.display = 'none';
-        pdfFrameEl.src = 'about:blank';
-        designImageEl.src = fileUrl;
-        designImageEl.style.display = 'block';
+        aiCanvasContainerEl.style.display = 'none'; aiCanvasContainerEl.innerHTML = '';
+        pdfFrameEl.style.display = 'none'; pdfFrameEl.src = 'about:blank';
+        designImageEl.src = fileUrl; designImageEl.style.display = 'block';
       } else {
         aiNoticeBarEl.style.display = 'none';
-        aiCanvasContainerEl.style.display = 'none';
-        aiCanvasContainerEl.innerHTML = '';
-        designImageEl.style.display = 'none';
-        designImageEl.removeAttribute('src');
-        pdfFrameEl.style.display = 'block';
-        pdfFrameEl.src = toEmbedUrl(fileUrl);
+        aiCanvasContainerEl.style.display = 'none'; aiCanvasContainerEl.innerHTML = '';
+        designImageEl.style.display = 'none'; designImageEl.removeAttribute('src');
+        pdfFrameEl.style.display = 'block'; pdfFrameEl.src = toEmbedUrl(fileUrl);
       }
     }
 
@@ -1129,31 +1305,22 @@
 
     function selectFolderFile(idx) {
       if (idx < 0 || idx >= currentFolderFiles.length) return;
-      currentFileIndex = idx;
-      updateMultiFileBar();
-      renderSingleFileUrl(currentFolderFiles[idx].url);
+      currentFileIndex = idx; updateMultiFileBar(); renderSingleFileUrl(currentFolderFiles[idx].url);
     }
     function switchFolderFile(delta) { selectFolderFile(currentFileIndex + delta); }
 
-    function activateSignoffBox(orderCode, autoCommitted) {
+    function activateSignoffBox(orderCode) {
       activeOrderCode = orderCode;
       signoffBoxEl.style.display = 'block';
       signoffLabelEl.innerText = 'Đơn: #' + orderCode;
       signoffFbEl.style.display = 'none';
-
-      if (autoCommitted) {
-        btnCompleteEl.disabled = true;
-        btnCompleteEl.classList.add('done');
-        btnCompleteEl.innerText = '✔ ĐÃ TỰ ĐỘNG CHỐT [' + stageSelectEl.value.toUpperCase() + ']';
-      } else {
-        btnCompleteEl.disabled = false;
-        btnCompleteEl.classList.remove('done');
-        btnCompleteEl.innerText = '✅ CHỐT HOÀN THÀNH [' + stageSelectEl.value.toUpperCase() + ']';
-      }
+      btnCompleteEl.disabled = false;
+      btnCompleteEl.classList.remove('done');
+      refreshSignoffButtonState();
     }
 
-    function displayOrder(orderCode, specs, pdfUrl, hasLink, folderFiles, isFolder, origUrl, autoCommitted) {
-      activateSignoffBox(orderCode, autoCommitted);
+    function displayOrder(orderCode, specs, pdfUrl, hasLink, folderFiles, isFolder, origUrl) {
+      activateSignoffBox(orderCode);
       resultEl.style.display = 'block';
       specsEl.innerText = specs || 'Không có ghi chú quy cách.';
 
@@ -1161,11 +1328,8 @@
       currentFileIndex = 0;
 
       if (isFolder && origUrl && origUrl.indexOf('/folders/') !== -1) {
-        btnOpenFolderEl.href = origUrl;
-        btnOpenFolderEl.style.display = 'inline-flex';
-      } else {
-        btnOpenFolderEl.style.display = 'none';
-      }
+        btnOpenFolderEl.href = origUrl; btnOpenFolderEl.style.display = 'inline-flex';
+      } else { btnOpenFolderEl.style.display = 'none'; }
 
       if (hasLink) {
         var targetUrl = (currentFolderFiles.length > 0) ? currentFolderFiles[0].url : pdfUrl;
@@ -1175,42 +1339,35 @@
         renderSingleFileUrl(targetUrl);
         if (autoNewTabEl.checked) window.open(targetUrl, '_blank');
       } else {
-        btnTabEl.style.display = 'none';
-        btnToolbarFullEl.style.display = 'none';
+        btnTabEl.style.display = 'none'; btnToolbarFullEl.style.display = 'none';
         pdfToolbarEl.style.display = isFolder ? 'flex' : 'none';
-        multiFileBarEl.style.display = 'none';
-        aiNoticeBarEl.style.display = 'none';
-        aiCanvasContainerEl.style.display = 'none';
-        aiCanvasContainerEl.innerHTML = '';
-        pdfScrollWrapperEl.style.display = 'none';
-        pdfFrameEl.src = 'about:blank';
+        multiFileBarEl.style.display = 'none'; aiNoticeBarEl.style.display = 'none';
+        aiCanvasContainerEl.style.display = 'none'; aiCanvasContainerEl.innerHTML = '';
+        pdfScrollWrapperEl.style.display = 'none'; pdfFrameEl.src = 'about:blank';
         designImageEl.removeAttribute('src');
         pdfEmptyEl.style.display = 'flex';
         pdfEmptyEl.innerHTML = '<div style="font-size:36px;">⚠️</div><div style="color:#b91c1c;font-weight:600;">Đơn #' + escapeHtml(orderCode) + ' chưa có file thiết kế trên Sheet.</div>';
       }
     }
 
-    function runDesignLookup(cleanCode, autoCommitted) {
+    function runDesignLookup(cleanCode) {
       var cached = orderCache[cleanCode];
       if (cached && cached.resolved) {
         var hasUrl = Boolean(cached.pdfUrl && cached.pdfUrl.indexOf("http") === 0 && cached.pdfUrl.indexOf("/folders/") === -1);
-        displayOrder(cached.orderCode, cached.specs, cached.pdfUrl, hasUrl, cached.files, cached.isFolder, cached.origUrl, autoCommitted);
-        addHistory(cached.orderCode, cached.specs, hasUrl ? cached.pdfUrl : null, true, cached.files, cached.isFolder, cached.origUrl, autoCommitted, false, autoCommitted ? stageSelectEl.value : '');
+        displayOrder(cached.orderCode, cached.specs, cached.pdfUrl, hasUrl, cached.files, cached.isFolder, cached.origUrl);
+        addHistory(cached.orderCode, cached.specs, hasUrl ? cached.pdfUrl : null, true, cached.files, cached.isFolder, cached.origUrl, false, false, '');
         safeFocusInput();
         return;
       }
 
-      mainBtnEl.disabled = true;
-      mainBtnEl.innerHTML = '<span class="spinner"></span>';
+      mainBtnEl.disabled = true; mainBtnEl.innerHTML = '<span class="spinner"></span>';
 
       var cleanApiUrl = GAS_LOOKUP_URL.replace(/\/u\/\d+\//, '/');
       var cbName = 'nthAllLookup_' + Date.now();
       var s = document.createElement('script');
       window[cbName] = function(res) {
-        delete window[cbName];
-        if (s.parentNode) s.parentNode.removeChild(s);
-        mainBtnEl.disabled = false;
-        mainBtnEl.innerHTML = '🔍 Kiểm tra';
+        delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s);
+        mainBtnEl.disabled = false; mainBtnEl.innerHTML = '🔍 Kiểm tra';
 
         if (res && res.success) {
           var validHasLink = Boolean(res.hasLink && res.pdfUrl && res.pdfUrl.indexOf('/folders/') === -1);
@@ -1219,16 +1376,16 @@
             origUrl: res.origUrl || res.pdfUrl || '', isFolder: Boolean(res.isFolder),
             files: Array.isArray(res.files) ? res.files : [], resolved: true
           };
-          displayOrder(res.orderCode, res.specs, res.pdfUrl, validHasLink, res.files, res.isFolder, res.origUrl, autoCommitted);
-          addHistory(res.orderCode, res.specs, validHasLink ? res.pdfUrl : null, true, res.files, res.isFolder, res.origUrl, autoCommitted, false, autoCommitted ? stageSelectEl.value : '');
+          displayOrder(res.orderCode, res.specs, res.pdfUrl, validHasLink, res.files, res.isFolder, res.origUrl);
+          addHistory(res.orderCode, res.specs, validHasLink ? res.pdfUrl : null, true, res.files, res.isFolder, res.origUrl, false, false, '');
         } else {
-          activateSignoffBox(cleanCode, autoCommitted);
+          activateSignoffBox(cleanCode);
           resultEl.style.display = 'block';
           specsEl.innerText = (res && res.message) ? res.message : 'Không tìm thấy thông tin trên Sheet tra cứu.';
           pdfScrollWrapperEl.style.display = 'none';
           pdfEmptyEl.style.display = 'flex';
           pdfEmptyEl.innerHTML = '<div style="font-size:36px;">🔴</div><div style="color:#b91c1c;font-weight:600;">Không có bản vẽ cho #' + escapeHtml(cleanCode) + '</div>';
-          addHistory(cleanCode, '', null, false, [], false, '', autoCommitted, false, autoCommitted ? stageSelectEl.value : '');
+          addHistory(cleanCode, '', null, false, [], false, '', false, false, '');
         }
         safeFocusInput();
       };
@@ -1242,21 +1399,12 @@
     function startCamera() {
       var overlay = document.getElementById('cameraOverlay');
       overlay.style.display = 'block';
-      isFlashOn = false;
-      flashBtnEl.style.display = 'none';
+      isFlashOn = false; flashBtnEl.style.display = 'none';
 
       if (!html5QrCode) {
-        html5QrCode = new Html5Qrcode("cameraView", {
-          formatsToSupport: SUPPORTED_FORMATS,
-          useBarCodeDetectorIfSupported: true,
-          verbose: false
-        });
+        html5QrCode = new Html5Qrcode("cameraView", { formatsToSupport: SUPPORTED_FORMATS, useBarCodeDetectorIfSupported: true, verbose: false });
       }
-      var config = {
-        fps: 30,
-        qrbox: function(w, h) { return { width: Math.floor(w * 0.88), height: Math.floor(h * 0.48) }; },
-        videoConstraints: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } }
-      };
+      var config = { fps: 30, qrbox: function(w, h) { return { width: Math.floor(w * 0.88), height: Math.floor(h * 0.48) }; }, videoConstraints: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } } };
 
       html5QrCode.start({ facingMode: "environment" }, config, function(decodedText) {
         processIncomingCode(decodedText);
@@ -1282,8 +1430,7 @@
     }
     function stopCamera() {
       var overlay = document.getElementById('cameraOverlay');
-      isFlashOn = false;
-      flashBtnEl.style.display = 'none';
+      isFlashOn = false; flashBtnEl.style.display = 'none';
       if (html5QrCode && isCameraRunning) {
         html5QrCode.stop().finally(function() { isCameraRunning = false; overlay.style.display = 'none'; document.getElementById('cameraToggleBtn').innerText = '📷 Quét mã'; });
       } else { overlay.style.display = 'none'; isCameraRunning = false; document.getElementById('cameraToggleBtn').innerText = '📷 Quét mã'; }
@@ -1342,7 +1489,7 @@
       var item = historyItems[idx];
       if (!item) return;
       if (activeTab !== 'design') switchAppTab('design');
-      runDesignLookup(item.code, false);
+      runDesignLookup(item.code);
       checkOrderStageProgress(item.code);
     }
 
@@ -1355,23 +1502,21 @@
       } catch (e) { renderStaffOptions(FALLBACK_STAFF, ''); }
 
       try {
-        var prefs = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null');
-        if (prefs) {
-          if (prefs.stage) stageSelectEl.value = prefs.stage;
-          if (prefs.worker) workerSelectEl.value = prefs.worker;
-          if (typeof prefs.autoCommit === 'boolean') autoCommitEl.checked = prefs.autoCommit;
-          if (prefs.tab) switchAppTab(prefs.tab);
+        var savedAuth = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null');
+        if (savedAuth && savedAuth.worker && savedAuth.stage) {
+          currentProfile = savedAuth;
+          applyLoggedInUI();
         }
       } catch (e) {}
-      updateCompleteButtonLabel();
 
       try {
         var savedH = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || '[]');
         if (Array.isArray(savedH)) { historyItems = savedH; renderHistory(); }
       } catch (e) {}
 
+      switchAppTab('design');
       preloadRecentOrders(false);
-      fetchStaffList();
+      fetchStaffList(false);
       if (syncQueue.length > 0) flushSyncQueue(false);
     })();
   </script>
