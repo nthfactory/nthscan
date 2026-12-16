@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>NTH - Tra Cứu Thiết Kế & Ghi Nhận Sản Xuất (v4.2)</title>
+  <title>NTH - Tra Cứu Thiết Kế & Ghi Nhận Sản Xuất (v4.3)</title>
   <link rel="icon" type="image/png" href="nthfactory.png">
   <link rel="apple-touch-icon" href="nthfactory.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
@@ -16,7 +16,7 @@
     body { padding: 10px; }
 
     .main-layout { display: flex; gap: 12px; align-items: stretch; width: 100%; min-height: calc(100vh - 20px); }
-    .left-panel { width: 375px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; }
+    .left-panel { width: 380px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; }
     .right-panel { flex: 1; min-width: 0; width: 100%; display: flex; }
 
     /* Header */
@@ -41,7 +41,7 @@
     .mod-tab-btn.active-design { background: #2563eb; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
     .mod-tab-btn.active-stage { background: #059669; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
 
-    /* Cổng đăng nhập (Chỉ hiển thị khi vào phân hệ Ghi nhận / PASS QC) */
+    /* Cổng đăng nhập */
     .login-gate-box {
       display: none; background: #f8fafc; border: 1.5px solid #059669;
       border-radius: 8px; padding: 11px; margin-bottom: 8px;
@@ -76,7 +76,7 @@
     .change-pass-box { display: none; background: #f8fafc; border: 1.5px solid #93c5fd; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
     .change-pass-title { font-family: 'Montserrat', sans-serif; font-size: 12.5px; font-weight: 700; color: #1e3a8a; margin-bottom: 7px; }
 
-    /* Cấu hình công đoạn trong phân hệ Ghi nhận / PASS */
+    /* Cấu hình công đoạn trong phân hệ Ghi nhận / PASS QC */
     .stage-options-box {
       display: none; background: #f0fdf4; border: 1px solid #86efac; border-radius: 7px;
       padding: 7px 9px; margin-bottom: 8px; font-size: 12px; font-weight: 700; color: #065f46;
@@ -119,11 +119,20 @@
     .options-row { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: #475569; margin-top: 7px; }
     .options-row label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
 
+    /* Thông báo ghi nhận tức thì + Nút hoàn tác nhanh */
     .fast-toast {
-      display: none; margin-top: 8px; padding: 9px 11px; border-radius: 8px;
-      font-size: 12.5px; font-weight: 700; line-height: 1.35;
+      display: none; margin-top: 8px; padding: 9px 10px; border-radius: 8px;
+      font-size: 12px; font-weight: 700; line-height: 1.35;
       background: #dcfce7; color: #166534; border: 1.5px solid #22c55e;
+      align-items: center; justify-content: space-between; gap: 8px;
     }
+    .fast-toast.undone-toast { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    .btn-undo-pill {
+      background: #dc2626; color: #fff; border: none; border-radius: 6px;
+      padding: 5px 8px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .btn-undo-pill:hover { background: #b91c1c; }
+    .btn-undo-pill:disabled { opacity: 0.55; cursor: not-allowed; }
 
     /* KHỐI XÁC NHẬN PASS / HOÀN THÀNH TÍCH HỢP QC */
     .signoff-box {
@@ -143,7 +152,11 @@
     }
     .btn-complete-big.locked { background: #475569; box-shadow: none; }
     .btn-complete-big.done { background: #065f46; cursor: default; box-shadow: none; }
-    .signoff-feedback { display: none; margin-top: 7px; padding: 7px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .signoff-feedback {
+      display: none; margin-top: 7px; padding: 7px 9px; border-radius: 6px;
+      font-size: 12px; font-weight: 700; background: #dcfce7; color: #166534; border: 1px solid #86efac;
+      align-items: center; justify-content: space-between; gap: 6px;
+    }
 
     /* Quy cách sản xuất */
     .result-box { display: none; margin-top: 8px; }
@@ -198,13 +211,21 @@
     .ai-loading-msg { color: #475569; font-size: 13px; font-weight: 500; padding: 20px; text-align: center; }
     .pdf-empty { flex: 1; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 14px; font-style: italic; flex-direction: column; gap: 10px; text-align: center; padding: 16px; }
 
-    /* Nhật ký quét */
+    /* Nhật ký quét + Nút Hoàn tác 60s */
     .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .history-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12.5px; color: #334155; text-transform: uppercase; }
-    #historyList { max-height: 220px; overflow-y: auto; }
-    .history-item { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid #f1f5f9; font-size: 12px; gap: 6px; }
+    #historyList { max-height: 240px; overflow-y: auto; }
+    .history-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 12px; gap: 6px; }
+    .history-left { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; min-width: 0; }
+    .history-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .badge-ok { background: #dcfce7; color: #166534; padding: 2px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 700; }
     .badge-queue { background: #fef9c3; color: #854d0e; padding: 2px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 700; }
+    .badge-undone { background: #f1f5f9; color: #64748b; padding: 2px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 700; text-decoration: line-through; }
+    .btn-undo-sm {
+      background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; border-radius: 5px;
+      padding: 2px 6px; font-size: 10.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .btn-undo-sm:hover { background: #fecaca; }
 
     .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -230,14 +251,14 @@
         <div class="header-brand">
           <img src="nthfactory.png" alt="NTH Logo" class="header-logo" onerror="this.style.display='none'">
           <div class="header-text">
-            <h1>NTH - Tra Cứu & Ghi Nhận SX <span style="font-size:10px; background:#059669; padding:2px 5px; border-radius:4px;">v4.2</span></h1>
+            <h1>NTH - Tra Cứu & Ghi Nhận SX <span style="font-size:10px; background:#059669; padding:2px 5px; border-radius:4px;">v4.3</span></h1>
             <p>Kiểm tra thiết kế • Đối soát tiến độ • Xác nhận PASS QC</p>
           </div>
         </div>
       </div>
 
       <div class="card scan-card">
-        <!-- 2 PHÂN HỆ CHÍNH: KIỂM TRA THIẾT KẾ (MỞ TỰ DO) | GHI NHẬN / PASS QC (CẦN XÁC THỰC) -->
+        <!-- 2 PHÂN HỆ CHÍNH -->
         <div class="module-tabs">
           <button id="tabDesignBtn" class="mod-tab-btn active-design" onclick="switchAppTab('design')">🔍 Kiểm tra Thiết kế & Tiến độ</button>
           <button id="tabStageBtn" class="mod-tab-btn" onclick="switchAppTab('stage')">✅ Ghi nhận / PASS QC</button>
@@ -277,7 +298,7 @@
           </div>
         </div>
 
-        <!-- CỔNG XÁC THỰC (CHỈ HIỆN KHI VÀO PHÂN HỆ GHI NHẬN / PASS QC) -->
+        <!-- CỔNG XÁC THỰC -->
         <div id="loginGateBox" class="login-gate-box">
           <div class="gate-title">🔐 Xác thực nhân sự sản xuất / QC</div>
           <div class="gate-desc">Phân hệ <b>Kiểm tra Thiết kế</b> mở tự do. Để xác nhận hoàn thành công đoạn hoặc <b>PASS QC</b>, vui lòng đăng nhập 1 lần:</div>
@@ -313,7 +334,6 @@
 
         <!-- KHU VỰC QUÉT MÃ CHÍNH -->
         <div id="mainScanArea">
-          <!-- Chọn công đoạn trong phân hệ Ghi nhận / PASS QC -->
           <div id="stageOptionsBox" class="stage-options-box">
             <div class="stage-options-row">
               <span>Công đoạn ghi nhận:</span>
@@ -327,7 +347,7 @@
               </select>
             </div>
             <div style="margin-top:5px; font-size:11px; color:#047857;">
-              ⚡ Quét liên tục: Camera giữ mở xuyên suốt và tự động đồng bộ dữ liệu về Sheet.
+              ⚡ Quét liên tục: Camera giữ mở xuyên suốt. Bắn nhầm có thể bấm <b>Hoàn tác (60s)</b> ngay bên dưới.
             </div>
           </div>
 
@@ -349,7 +369,7 @@
             </div>
           </div>
 
-          <input type="text" id="orderInput" class="input-box" placeholder="Bắn mã Order để kiểm tra thiết kế..." autocomplete="off">
+          <input type="text" id="orderInput" class="input-box" placeholder="Bắn mã Order để kiểm tra thiết kế & Tiến độ..." autocomplete="off">
 
           <div class="btn-group">
             <button id="mainActionBtn" class="btn btn-primary" onclick="handleMainAction()">🔍 Tra cứu</button>
@@ -368,10 +388,13 @@
             <span id="queueBadgeText" style="font-weight:700; color:#166534;">☁️ Đã đồng bộ Sheet</span>
           </div>
 
-          <!-- THÔNG BÁO GHI NHẬN TỨC THÌ -->
-          <div id="fastToast" class="fast-toast"></div>
+          <!-- THÔNG BÁO GHI NHẬN TỨC THÌ + NÚT HOÀN TÁC NHANH -->
+          <div id="fastToast" class="fast-toast">
+            <span id="fastToastText"></span>
+            <button id="fastToastUndoBtn" class="btn-undo-pill" style="display:none;">↩️ Hoàn tác</button>
+          </div>
 
-          <!-- KHỐI XÁC NHẬN PASS / HOÀN THÀNH (SAU KHI KIỂM TRA THIẾT KẾ) -->
+          <!-- KHỐI XÁC NHẬN PASS / HOÀN THÀNH -->
           <div id="signoffBox" class="signoff-box">
             <div class="signoff-header">
               <span class="signoff-code" id="signoffOrderLabel">Đơn: #...</span>
@@ -381,7 +404,10 @@
             <button id="btnCompleteStage" class="btn-complete-big" onclick="handleSignoffButtonClick()">
               ✅ XÁC NHẬN PASS / HOÀN THÀNH
             </button>
-            <div id="signoffFeedback" class="signoff-feedback"></div>
+            <div id="signoffFeedback" class="signoff-feedback">
+              <span id="signoffFbText"></span>
+              <button id="signoffUndoBtn" class="btn-undo-pill" style="display:none;">↩️ Hoàn tác</button>
+            </div>
           </div>
 
           <!-- THÔNG SỐ KỸ THUẬT & QUY CÁCH -->
@@ -400,11 +426,11 @@
         </div>
       </div>
 
-      <!-- NHẬT KÝ THAO TÁC -->
+      <!-- NHẬT KÝ QUÉT (CÓ HOÀN TÁC / XÓA TRONG 60 GIÂY) -->
       <div class="card history-card" style="flex:1;">
         <div class="history-header">
           <div class="history-title">🕒 Nhật ký quét (<span id="historyCount">0</span>)</div>
-          <button class="btn-link-sm" style="color:#94a3b8;" onclick="clearHistory()">Xóa</button>
+          <button class="btn-link-sm" style="color:#94a3b8;" onclick="clearHistory()">Xóa danh sách</button>
         </div>
         <div id="historyList">
           <div style="color:#94a3b8; font-size:12px; font-style:italic; text-align:center; padding:6px;">Chưa có đơn hàng nào.</div>
@@ -467,6 +493,7 @@
     // 2. LINK APPS SCRIPT THEO DÕI TIẾN ĐỘ (NTH_THEO DÕI TIẾN ĐỘ):
     var GAS_STAGE_URL = "https://script.google.com/macros/s/AKfycbysIfHagt9vEbogI_zrovUd5rZ9N_I6lIw9CrzeDQYCI8fW6qxVETAD9WT-EclBE0Ca/exec";
 
+    var UNDO_WINDOW_MS = 60000; // Cửa sổ cho phép Hoàn tác / Xóa bản ghi: 60 giây
     var AUTH_KEY = "nth_all_auth_v4";
     var STAFF_CACHE_KEY = "nth_staff_list_cache_v1";
     var HISTORY_STORAGE_KEY = "nth_all_history_v4";
@@ -502,11 +529,13 @@
       { name: "Trần Quang Đức", dept: "Kho/ĐG", defaultStage: "Đóng gói / Xuất kho" }
     ];
 
-    var activeTab = "design"; // 'design' (Kiểm tra Thiết kế) | 'stage' (Ghi nhận / PASS QC)
+    var activeTab = "design";
     var currentProfile = null;
     var staffDirectory = [];
     var activeOrderCode = "";
     var pendingSignoffAfterLogin = false;
+    var latestToastRecordId = "";
+    var latestSignoffRecordId = "";
 
     var orderCache = {};
     var externalDocCache = {};
@@ -540,11 +569,15 @@
     var cacheStatusEl = document.getElementById('cacheStatusText');
     var queueBadgeEl = document.getElementById('queueBadgeText');
     var fastToastEl = document.getElementById('fastToast');
+    var fastToastTextEl = document.getElementById('fastToastText');
+    var fastToastUndoBtnEl = document.getElementById('fastToastUndoBtn');
     var signoffBoxEl = document.getElementById('signoffBox');
     var signoffLabelEl = document.getElementById('signoffOrderLabel');
     var dupWarnEl = document.getElementById('dupWarnBanner');
     var btnCompleteEl = document.getElementById('btnCompleteStage');
     var signoffFbEl = document.getElementById('signoffFeedback');
+    var signoffFbTextEl = document.getElementById('signoffFbText');
+    var signoffUndoBtnEl = document.getElementById('signoffUndoBtn');
     var resultEl = document.getElementById('resultBox');
     var specsEl = document.getElementById('specsText');
     var trackerBoxEl = document.getElementById('progressTrackerBox');
@@ -610,6 +643,169 @@
         + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
     }
 
+    /* --- CƠ CHẾ HOÀN TÁC / XÓA BẢN GHI TRONG VÒNG 60 GIÂY --- */
+    function getRemainingUndoSec(createdAt) {
+      if (!createdAt) return 0;
+      var rem = Math.ceil((UNDO_WINDOW_MS - (Date.now() - createdAt)) / 1000);
+      return rem > 0 ? rem : 0;
+    }
+
+    function undoHistoryRecord(recordId) {
+      var item = historyItems.find(function(i) { return i.recordId === recordId; });
+      if (!item || !item.completed || item.undone) return;
+
+      if (getRemainingUndoSec(item.createdAt) <= 0) {
+        alert('Đã quá 60 giây, bản ghi này đã được khóa!');
+        renderHistory();
+        return;
+      }
+
+      // 1. Nếu bản ghi vẫn đang nằm trong hàng đợi cục bộ chưa đẩy lên Sheet -> Gỡ ngay lập tức!
+      var inQueueIdx = syncQueue.findIndex(function(q) { return q.id === recordId; });
+      if (inQueueIdx !== -1) {
+        syncQueue.splice(inQueueIdx, 1);
+        saveSyncQueue();
+        finalizeLocalUndo(item, 'Đã hủy #' + item.code + ' trước khi đồng bộ lên Sheet!');
+        return;
+      }
+
+      // 2. Nếu đã đẩy lên Google Sheet -> Gửi lệnh xóa dòng trên tab LOG_CONG_DOAN
+      item.undoing = true;
+      renderHistory();
+      if (latestToastRecordId === recordId) {
+        fastToastUndoBtnEl.disabled = true;
+        fastToastUndoBtnEl.innerText = '⏳ Đang hủy...';
+      }
+      if (latestSignoffRecordId === recordId) {
+        signoffUndoBtnEl.disabled = true;
+        signoffUndoBtnEl.innerText = '⏳ Đang hủy...';
+      }
+
+      var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
+      var cbName = 'nthAllUndo_' + Date.now();
+      var s = document.createElement('script');
+      var finished = false;
+
+      var timer = setTimeout(function() {
+        if (finished) return;
+        finished = true; cleanup();
+        item.undoing = false;
+        renderHistory();
+        alert('Mạng chậm, chưa hủy được trên Sheet. Vui lòng bấm Hoàn tác lại!');
+      }, 15000);
+
+      function cleanup() { clearTimeout(timer); delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s); }
+
+      window[cbName] = function(res) {
+        if (finished) return;
+        finished = true; cleanup();
+        item.undoing = false;
+
+        if (res && res.success) {
+          finalizeLocalUndo(item, res.message || ('Đã hủy bản ghi #' + item.code));
+        } else {
+          renderHistory();
+          alert(res && res.message ? res.message : 'Không thể hoàn tác bản ghi này.');
+        }
+      };
+
+      var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
+      s.src = cleanUrl + sep
+        + 'action=undoRecord'
+        + '&code=' + encodeURIComponent(item.code)
+        + '&stage=' + encodeURIComponent(item.stageDone || '')
+        + '&worker=' + encodeURIComponent(item.workerDone || '')
+        + '&ts=' + encodeURIComponent(item.tsDone || '')
+        + '&callback=' + cbName;
+      document.body.appendChild(s);
+    }
+
+    function finalizeLocalUndo(item, msg) {
+      item.completed = false;
+      item.undone = true;
+      item.undoing = false;
+      try { localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyItems)); } catch (e) {}
+      renderHistory();
+      playBeep(false);
+
+      // Reset trạng thái lặp lại trên lastScanCode để có thể quét lại ngay nếu cần
+      if (lastScanCode === item.code) {
+        lastScanCode = "";
+        lastScanTime = 0;
+      }
+
+      if (latestToastRecordId === item.recordId) {
+        fastToastEl.style.display = 'flex';
+        fastToastEl.className = 'fast-toast undone-toast';
+        fastToastTextEl.innerText = '↩️ ' + msg;
+        fastToastUndoBtnEl.style.display = 'none';
+      }
+
+      if (latestSignoffRecordId === item.recordId || activeOrderCode === item.code) {
+        signoffFbEl.style.display = 'none';
+        btnCompleteEl.disabled = false;
+        btnCompleteEl.classList.remove('done');
+        refreshSignoffButtonState();
+        checkOrderStageProgress(item.code);
+      }
+      safeFocusInput();
+    }
+
+    // Bộ đếm ngược mỗi 1 giây cho các nút Hoàn tác đang mở
+    setInterval(function() {
+      var hasActiveUndo = false;
+      for (var i = 0; i < historyItems.length; i++) {
+        var it = historyItems[i];
+        if (it.completed && !it.undone && it.createdAt) {
+          var rem = getRemainingUndoSec(it.createdAt);
+          if (rem > 0) {
+            hasActiveUndo = true;
+          } else if (!it.undoExpired) {
+            it.undoExpired = true;
+            hasActiveUndo = true;
+          }
+        }
+      }
+      if (hasActiveUndo) {
+        renderHistory();
+        updateActiveUndoButtons();
+      }
+    }, 1000);
+
+    function updateActiveUndoButtons() {
+      if (latestToastRecordId) {
+        var tItem = historyItems.find(function(i) { return i.recordId === latestToastRecordId; });
+        if (tItem && tItem.completed && !tItem.undone) {
+          var remT = getRemainingUndoSec(tItem.createdAt);
+          if (remT > 0 && !tItem.undoing) {
+            fastToastUndoBtnEl.style.display = 'inline-block';
+            fastToastUndoBtnEl.disabled = false;
+            fastToastUndoBtnEl.innerText = '↩️ Hoàn tác (' + remT + 's)';
+          } else if (remT <= 0) {
+            fastToastUndoBtnEl.style.display = 'none';
+          }
+        } else {
+          fastToastUndoBtnEl.style.display = 'none';
+        }
+      }
+
+      if (latestSignoffRecordId) {
+        var sItem = historyItems.find(function(i) { return i.recordId === latestSignoffRecordId; });
+        if (sItem && sItem.completed && !sItem.undone) {
+          var remS = getRemainingUndoSec(sItem.createdAt);
+          if (remS > 0 && !sItem.undoing) {
+            signoffUndoBtnEl.style.display = 'inline-block';
+            signoffUndoBtnEl.disabled = false;
+            signoffUndoBtnEl.innerText = '↩️ Hoàn tác (' + remS + 's)';
+          } else if (remS <= 0) {
+            signoffUndoBtnEl.style.display = 'none';
+          }
+        } else {
+          signoffUndoBtnEl.style.display = 'none';
+        }
+      }
+    }
+
     /* --- CHUYỂN PHÂN HỆ: KIỂM TRA THIẾT KẾ vs GHI NHẬN / PASS QC --- */
     function switchAppTab(tab) {
       activeTab = tab;
@@ -671,7 +867,7 @@
         btnCompleteEl.innerText = '✅ XÁC NHẬN PASS / HOÀN THÀNH [' + currentProfile.stage.toUpperCase() + ']';
       } else {
         btnCompleteEl.classList.add('locked');
-        btnCompleteEl.innerText = '🔐 ĐĂNG NHẬP ĐỂ GHI NHẬN / PASS';
+        btnCompleteEl.innerText = '🔐 ĐĂNG NHẬP ĐỂ GHI NHẬP / PASS';
       }
     }
 
@@ -804,12 +1000,12 @@
       var s = document.createElement('script');
       window[cbName] = function(res) {
         delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s);
-        saveBtn.disabled = false; saveBtn.innerHTML = '💾 Lưu mật khẩu mới';
+        saveBtn.disabled = false; saveBtn.innerHTML = '💾 Lưu MK mới';
         if (res && res.success) {
           msgEl.className = 'msg-box msg-ok'; msgEl.innerText = '✅ ' + res.message; msgEl.style.display = 'block';
           setTimeout(closeChangePassBox, 1500);
         } else {
-          msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ ' + (res && res.message ? res.message : 'Lỗi đổi mật khẩu'); msgEl.style.display = 'block';
+          msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ ' + (res && res.message ? res.message : 'Lỗi đổi MK'); msgEl.style.display = 'block';
         }
       };
       var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
@@ -882,13 +1078,15 @@
     }
 
     function enqueueStageCompletion(orderCode, preserveHistoryDesign) {
-      if (!currentProfile) return;
+      if (!currentProfile) return '';
+      var nowMs = Date.now();
+      var recordId = nowMs + '_' + Math.random().toString(36).substr(2, 5);
       var ts = formatNowVi();
       var stage = currentProfile.stage;
       var worker = currentProfile.worker;
 
       syncQueue.push({
-        id: Date.now() + '_' + Math.random().toString(36).substr(2, 5),
+        id: recordId,
         code: orderCode,
         stage: stage,
         worker: worker,
@@ -897,17 +1095,34 @@
       saveSyncQueue();
 
       if (preserveHistoryDesign) {
+        var found = false;
         historyItems.forEach(function(h) {
-          if (h.code === orderCode) { h.completed = true; h.synced = false; h.stageDone = stage; }
+          if (h.code === orderCode) {
+            found = true;
+            h.recordId = recordId;
+            h.completed = true;
+            h.undone = false;
+            h.undoExpired = false;
+            h.synced = false;
+            h.stageDone = stage;
+            h.workerDone = worker;
+            h.tsDone = ts;
+            h.createdAt = nowMs;
+          }
         });
-        try { localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyItems)); } catch (e) {}
-        renderHistory();
+        if (!found) {
+          addHistory(orderCode, '', null, true, [], false, '', true, false, stage, worker, ts, recordId, nowMs);
+        } else {
+          try { localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyItems)); } catch (e) {}
+          renderHistory();
+        }
       } else {
-        addHistory(orderCode, '', null, true, [], false, '', true, false, stage);
+        addHistory(orderCode, '', null, true, [], false, '', true, false, stage, worker, ts, recordId, nowMs);
       }
 
       if (batchDebounceTimer) clearTimeout(batchDebounceTimer);
       batchDebounceTimer = setTimeout(function() { flushSyncQueue(false); }, 1100);
+      return recordId;
     }
 
     function flushSyncQueue(isManual) {
@@ -927,11 +1142,11 @@
         if (finished) return;
         finished = true; cleanup(); isSyncingQueue = false;
         if (res && res.success) {
-          var sentIds = {}, sentCodes = {};
-          batch.forEach(function(item) { sentIds[item.id] = true; sentCodes[item.code] = true; });
+          var sentIds = {};
+          batch.forEach(function(item) { sentIds[item.id] = true; });
           syncQueue = syncQueue.filter(function(item) { return !sentIds[item.id]; });
           saveSyncQueue();
-          historyItems.forEach(function(h) { if (sentCodes[h.code]) h.synced = true; });
+          historyItems.forEach(function(h) { if (sentIds[h.recordId]) h.synced = true; });
           try { localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyItems)); } catch (e) {}
           renderHistory();
           if (syncQueue.length > 0) setTimeout(function() { flushSyncQueue(false); }, 250);
@@ -1048,17 +1263,23 @@
       if (navigator.vibrate) navigator.vibrate(80);
       flashCameraGreen();
 
-      // Phân hệ 2: Ghi nhận / PASS QC liên tiếp (yêu cầu đã đăng nhập)
+      // Phân hệ 2: Ghi nhận / PASS QC liên tiếp
       if (activeTab === 'stage') {
         if (!currentProfile) { switchAppTab('stage'); return; }
-        enqueueStageCompletion(cleanCode, false);
-        fastToastEl.style.display = 'block';
-        fastToastEl.innerText = '✅ ĐÃ GHI NHẬN PASS #' + cleanCode + ' [' + currentProfile.stage + '] (' + new Date().toLocaleTimeString('vi-VN') + ') — Quét tiếp mã sau!';
+        var recId = enqueueStageCompletion(cleanCode, false);
+        latestToastRecordId = recId;
+        fastToastEl.style.display = 'flex';
+        fastToastEl.className = 'fast-toast';
+        fastToastTextEl.innerText = '✅ ĐÃ GHI NHẬN PASS #' + cleanCode + ' [' + currentProfile.stage + '] (' + new Date().toLocaleTimeString('vi-VN') + ')';
+        fastToastUndoBtnEl.style.display = 'inline-block';
+        fastToastUndoBtnEl.disabled = false;
+        fastToastUndoBtnEl.innerText = '↩️ Hoàn tác (60s)';
+        fastToastUndoBtnEl.onclick = function() { undoHistoryRecord(recId); };
         safeFocusInput();
         return;
       }
 
-      // Phân hệ 1: Kiểm tra Thiết kế + Đối soát tiến độ (mở tự do)
+      // Phân hệ 1: Kiểm tra Thiết kế + Đối soát tiến độ
       if (isCameraRunning) stopCamera();
       fastToastEl.style.display = 'none';
       runDesignLookup(cleanCode);
@@ -1074,12 +1295,20 @@
     function confirmStageComplete() {
       if (!activeOrderCode || !currentProfile) return;
       playBeep(true);
-      enqueueStageCompletion(activeOrderCode, true);
+      var recId = enqueueStageCompletion(activeOrderCode, true);
+      latestSignoffRecordId = recId;
+
       btnCompleteEl.classList.add('done');
       btnCompleteEl.disabled = true;
       btnCompleteEl.innerText = '✔ ĐÃ XÁC NHẬN PASS (' + new Date().toLocaleTimeString('vi-VN') + ')';
-      signoffFbEl.style.display = 'block';
-      signoffFbEl.innerText = '✅ Đã ghi nhận #' + activeOrderCode + ' hoàn thành [' + currentProfile.stage + ']';
+
+      signoffFbEl.style.display = 'flex';
+      signoffFbTextEl.innerText = '✅ Đã ghi nhận #' + activeOrderCode + ' [' + currentProfile.stage + ']';
+      signoffUndoBtnEl.style.display = 'inline-block';
+      signoffUndoBtnEl.disabled = false;
+      signoffUndoBtnEl.innerText = '↩️ Hoàn tác (60s)';
+      signoffUndoBtnEl.onclick = function() { undoHistoryRecord(recId); };
+
       checkOrderStageProgress(activeOrderCode);
       safeFocusInput();
     }
@@ -1351,7 +1580,7 @@
       if (cached && cached.resolved) {
         var hasUrl = Boolean(cached.pdfUrl && cached.pdfUrl.indexOf("http") === 0 && cached.pdfUrl.indexOf("/folders/") === -1);
         displayOrder(cached.orderCode, cached.specs, cached.pdfUrl, hasUrl, cached.files, cached.isFolder, cached.origUrl);
-        addHistory(cached.orderCode, cached.specs, hasUrl ? cached.pdfUrl : null, true, cached.files, cached.isFolder, cached.origUrl, false, false, '');
+        addHistory(cached.orderCode, cached.specs, hasUrl ? cached.pdfUrl : null, true, cached.files, cached.isFolder, cached.origUrl, false, false, '', '', '', '', 0);
         safeFocusInput();
         return;
       }
@@ -1373,7 +1602,7 @@
             files: Array.isArray(res.files) ? res.files : [], resolved: true
           };
           displayOrder(res.orderCode, res.specs, res.pdfUrl, validHasLink, res.files, res.isFolder, res.origUrl);
-          addHistory(res.orderCode, res.specs, validHasLink ? res.pdfUrl : null, true, res.files, res.isFolder, res.origUrl, false, false, '');
+          addHistory(res.orderCode, res.specs, validHasLink ? res.pdfUrl : null, true, res.files, res.isFolder, res.origUrl, false, false, '', '', '', '', 0);
         } else {
           activateSignoffBox(cleanCode);
           resultEl.style.display = 'block';
@@ -1381,7 +1610,7 @@
           pdfScrollWrapperEl.style.display = 'none';
           pdfEmptyEl.style.display = 'flex';
           pdfEmptyEl.innerHTML = '<div style="font-size:36px;">🔴</div><div style="color:#b91c1c;font-weight:600;">Không có bản vẽ cho #' + escapeHtml(cleanCode) + '</div>';
-          addHistory(cleanCode, '', null, false, [], false, '', false, false, '');
+          addHistory(cleanCode, '', null, false, [], false, '', false, false, '', '', '', '', 0);
         }
         safeFocusInput();
       };
@@ -1441,38 +1670,87 @@
       }).catch(function() { snapBtnEl.disabled = false; scanner.clear(); alert('Không đọc được mã trong ảnh.'); });
     }
 
-    /* --- NHẬT KÝ QUÉT --- */
+    /* --- NHẬT KÝ QUÉT (CÓ HOÀN TÁC / XÓA TRONG 60 GIÂY) --- */
     function renderHistory() {
       historyCountEl.innerText = historyItems.length;
       if (!historyItems.length) {
         historyEl.innerHTML = '<div style="color:#94a3b8; font-size:12px; font-style:italic; text-align:center; padding:6px;">Chưa có đơn hàng nào.</div>';
         return;
       }
-      var html = '';
+
+      historyEl.innerHTML = '';
       historyItems.forEach(function(item, idx) {
-        var badge = '';
-        if (item.completed) {
-          badge = item.synced
-            ? ' <span class="badge-ok">✔ PASS: ' + escapeHtml(item.stageDone || 'Hoàn thành') + '</span>'
-            : ' <span class="badge-queue">⏳ Đang đồng bộ...</span>';
+        var row = document.createElement('div');
+        row.className = 'history-item';
+
+        var left = document.createElement('div');
+        left.className = 'history-left';
+
+        var iconSpan = document.createElement('span');
+        iconSpan.textContent = item.undone ? '↩️' : (item.completed ? '✅' : (item.success ? '🟢' : '🔴'));
+        left.appendChild(iconSpan);
+
+        var codeB = document.createElement('b');
+        codeB.textContent = '#' + item.code;
+        if (item.undone) codeB.style.textDecoration = 'line-through';
+        left.appendChild(codeB);
+
+        if (item.undone) {
+          var bUndone = document.createElement('span');
+          bUndone.className = 'badge-undone';
+          bUndone.textContent = 'Đã hủy';
+          left.appendChild(bUndone);
+        } else if (item.completed) {
+          var bStatus = document.createElement('span');
+          bStatus.className = item.synced ? 'badge-ok' : 'badge-queue';
+          bStatus.textContent = item.synced ? ('✔ PASS: ' + (item.stageDone || 'Xong')) : '⏳ Đang đồng bộ...';
+          left.appendChild(bStatus);
         }
-        html += '<div class="history-item">';
-        html += '<span>' + (item.completed ? '✅' : (item.success ? '🟢' : '🔴')) + ' <b>#' + escapeHtml(item.code) + '</b>' + badge + '</span>';
-        html += '<button class="btn-link-sm" onclick="previewFromHistory(' + idx + ')">👁️ Xem</button>';
-        html += '</div>';
+
+        var right = document.createElement('div');
+        right.className = 'history-right';
+
+        // Hiển thị nút Hoàn tác nếu vừa ghi nhận trong vòng 60 giây
+        if (item.completed && !item.undone && item.createdAt) {
+          var remSec = getRemainingUndoSec(item.createdAt);
+          if (remSec > 0) {
+            var undoBtn = document.createElement('button');
+            undoBtn.className = 'btn-undo-sm';
+            undoBtn.disabled = Boolean(item.undoing);
+            undoBtn.textContent = item.undoing ? '⏳...' : ('↩️ Hủy (' + remSec + 's)');
+            undoBtn.onclick = function() { undoHistoryRecord(item.recordId); };
+            right.appendChild(undoBtn);
+          }
+        }
+
+        var viewBtn = document.createElement('button');
+        viewBtn.className = 'btn-link-sm';
+        viewBtn.textContent = '👁️ Xem';
+        viewBtn.onclick = function() { previewFromHistory(idx); };
+        right.appendChild(viewBtn);
+
+        row.appendChild(left);
+        row.appendChild(right);
+        historyEl.appendChild(row);
       });
-      historyEl.innerHTML = html;
     }
 
-    function addHistory(code, specs, url, success, files, isFolder, origUrl, forceCompleted, isSynced, stageDone) {
+    function addHistory(code, specs, url, success, files, isFolder, origUrl, forceCompleted, isSynced, stageDone, workerDone, tsDone, recordId, createdAt) {
       var prev = historyItems.find(function(i) { return i.code === code; });
       var wasCompleted = forceCompleted || (prev ? prev.completed : false);
       var wasSynced = isSynced || (prev ? prev.synced : false);
       var stg = stageDone || (prev ? prev.stageDone : '');
+      var wrk = workerDone || (prev ? prev.workerDone : '');
+      var ts = tsDone || (prev ? prev.tsDone : '');
+      var rId = recordId || (prev ? prev.recordId : '');
+      var cAt = createdAt || (prev ? prev.createdAt : 0);
+
       historyItems = historyItems.filter(function(i) { return i.code !== code; });
       historyItems.unshift({
         code: code, specs: specs, url: url, success: success,
-        completed: wasCompleted, synced: wasSynced, stageDone: stg,
+        completed: wasCompleted, undone: false, synced: wasSynced,
+        stageDone: stg, workerDone: wrk, tsDone: ts,
+        recordId: rId, createdAt: cAt,
         files: files || [], isFolder: Boolean(isFolder), origUrl: origUrl || ''
       });
       if (historyItems.length > 80) historyItems.pop();
