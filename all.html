@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>NTH - Tra Cứu Thiết Kế & Chốt Công Đoạn (v4.1)</title>
+  <title>NTH - Tra Cứu Thiết Kế & Ghi Nhận Sản Xuất (v4.2)</title>
   <link rel="icon" type="image/png" href="nthfactory.png">
   <link rel="apple-touch-icon" href="nthfactory.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
@@ -23,12 +23,12 @@
     .header { background: #1e293b; color: #fff; padding: 10px 14px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
     .header-brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
     .header-logo { height: 38px; width: auto; max-width: 110px; object-fit: contain; border-radius: 6px; background: #fff; padding: 4px 8px; }
-    .header-text h1 { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    .header-text h1 { font-family: 'Montserrat', sans-serif; font-size: 13.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
     .header-text p { font-size: 11px; opacity: 0.85; margin-top: 2px; }
 
     .card { background: #fff; border-radius: 10px; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); border: 1px solid #cbd5e1; width: 100%; }
 
-    /* Thanh 2 Module chính */
+    /* Thanh 2 Phân hệ chính */
     .module-tabs {
       display: flex; gap: 5px; background: #f1f5f9; padding: 4px; border-radius: 8px;
       border: 1px solid #cbd5e1; margin-bottom: 8px;
@@ -41,7 +41,7 @@
     .mod-tab-btn.active-design { background: #2563eb; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
     .mod-tab-btn.active-stage { background: #059669; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
 
-    /* Form đăng nhập (Chỉ hiện khi cần Chốt hoàn thành) */
+    /* Cổng đăng nhập (Chỉ hiển thị khi vào phân hệ Ghi nhận / PASS QC) */
     .login-gate-box {
       display: none; background: #f8fafc; border: 1.5px solid #059669;
       border-radius: 8px; padding: 11px; margin-bottom: 8px;
@@ -61,7 +61,7 @@
     .msg-err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .msg-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
 
-    /* Thẻ tài khoản đã đăng nhập */
+    /* Thẻ nhân sự đã xác thực */
     .user-badge-bar {
       display: none; justify-content: space-between; align-items: center; gap: 6px;
       background: #ecfdf5; border: 1.5px solid #6ee7b7; border-radius: 8px;
@@ -76,7 +76,7 @@
     .change-pass-box { display: none; background: #f8fafc; border: 1.5px solid #93c5fd; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
     .change-pass-title { font-family: 'Montserrat', sans-serif; font-size: 12.5px; font-weight: 700; color: #1e3a8a; margin-bottom: 7px; }
 
-    /* Tùy chọn quét nhanh liên tiếp (trong Tab Chốt hoàn thành) */
+    /* Cấu hình công đoạn trong phân hệ Ghi nhận / PASS */
     .stage-options-box {
       display: none; background: #f0fdf4; border: 1px solid #86efac; border-radius: 7px;
       padding: 7px 9px; margin-bottom: 8px; font-size: 12px; font-weight: 700; color: #065f46;
@@ -125,7 +125,7 @@
       background: #dcfce7; color: #166534; border: 1.5px solid #22c55e;
     }
 
-    /* KHỐI CHỐT HOÀN THÀNH TÍCH HỢP QC */
+    /* KHỐI XÁC NHẬN PASS / HOÀN THÀNH TÍCH HỢP QC */
     .signoff-box {
       display: none; margin-top: 10px; padding: 10px; border-radius: 9px;
       background: #f0fdf4; border: 2px solid #16a34a;
@@ -134,7 +134,7 @@
     .signoff-code { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; color: #14532d; }
     .dup-warn-banner {
       display: none; background: #fef3c7; border: 1px solid #f59e0b; color: #92400e;
-      font-size: 11.5px; font-weight: 700; padding: 6px 8px; border-radius: 6px; margin-bottom: 7px;
+      font-size: 11.5px; font-weight: 700; padding: 6px 8px; border-radius: 6px; margin-bottom: 7px; line-height: 1.35;
     }
     .btn-complete-big {
       width: 100%; padding: 12px 10px; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
@@ -145,7 +145,7 @@
     .btn-complete-big.done { background: #065f46; cursor: default; box-shadow: none; }
     .signoff-feedback { display: none; margin-top: 7px; padding: 7px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
 
-    /* Quy cách sản phẩm */
+    /* Quy cách sản xuất */
     .result-box { display: none; margin-top: 8px; }
     .specs-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 10px; font-size: 12.5px; line-height: 1.5; color: #334155; white-space: pre-wrap; font-weight: 500; max-height: 190px; overflow-y: auto; }
 
@@ -168,7 +168,7 @@
     .stage-step-row.latest { border: 1.5px solid #16a34a; }
     .stage-step-meta { font-size: 10.5px; text-align: right; color: #15803d; }
 
-    /* Khung hiển thị file thiết kế bên phải */
+    /* Khung hiển thị bản vẽ thiết kế bên phải */
     .pdf-container { background: #fff; border-radius: 10px; border: 1px solid #cbd5e1; padding: 8px; width: 100%; height: calc(100vh - 20px); position: sticky; top: 10px; display: flex; flex-direction: column; }
     .pdf-toolbar { display: none; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 6px; flex-wrap: wrap; flex-shrink: 0; }
     .zoom-controls, .toolbar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -198,7 +198,7 @@
     .ai-loading-msg { color: #475569; font-size: 13px; font-weight: 500; padding: 20px; text-align: center; }
     .pdf-empty { flex: 1; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 14px; font-style: italic; flex-direction: column; gap: 10px; text-align: center; padding: 16px; }
 
-    /* Lịch sử */
+    /* Nhật ký quét */
     .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .history-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12.5px; color: #334155; text-transform: uppercase; }
     #historyList { max-height: 220px; overflow-y: auto; }
@@ -230,20 +230,20 @@
         <div class="header-brand">
           <img src="nthfactory.png" alt="NTH Logo" class="header-logo" onerror="this.style.display='none'">
           <div class="header-text">
-            <h1>NTH - Tra Cứu & Chốt Tiến Độ <span style="font-size:10px; background:#059669; padding:2px 5px; border-radius:4px;">v4.1</span></h1>
-            <p>Soi file tự do • Đăng nhập khi chốt công đoạn</p>
+            <h1>NTH - Tra Cứu & Ghi Nhận SX <span style="font-size:10px; background:#059669; padding:2px 5px; border-radius:4px;">v4.2</span></h1>
+            <p>Kiểm tra thiết kế • Đối soát tiến độ • Xác nhận PASS QC</p>
           </div>
         </div>
       </div>
 
       <div class="card scan-card">
-        <!-- 2 TAB CHÍNH: SOI FILE (TỰ DO) | CHỐT HOÀN THÀNH (CẦN ĐĂNG NHẬP) -->
+        <!-- 2 PHÂN HỆ CHÍNH: KIỂM TRA THIẾT KẾ (MỞ TỰ DO) | GHI NHẬN / PASS QC (CẦN XÁC THỰC) -->
         <div class="module-tabs">
-          <button id="tabDesignBtn" class="mod-tab-btn active-design" onclick="switchAppTab('design')">🔍 Soi thiết kế (Tự do)</button>
-          <button id="tabStageBtn" class="mod-tab-btn" onclick="switchAppTab('stage')">✅ Chốt công đoạn / QC</button>
+          <button id="tabDesignBtn" class="mod-tab-btn active-design" onclick="switchAppTab('design')">🔍 Kiểm tra Thiết kế</button>
+          <button id="tabStageBtn" class="mod-tab-btn" onclick="switchAppTab('stage')">✅ Ghi nhận / PASS QC</button>
         </div>
 
-        <!-- THẺ TÀI KHOẢN ĐÃ ĐĂNG NHẬP -->
+        <!-- THẺ NHÂN SỰ ĐÃ ĐĂNG NHẬP -->
         <div id="userBadgeBar" class="user-badge-bar">
           <div>
             <div class="user-name-line" id="displayWorkerName">👤 ...</div>
@@ -257,9 +257,9 @@
 
         <!-- KHUNG ĐỔI MẬT KHẨU -->
         <div id="changePassBox" class="change-pass-box">
-          <div class="change-pass-title">🔑 Đổi mật khẩu tài khoản</div>
+          <div class="change-pass-title">🔑 Đổi mật khẩu nhân sự</div>
           <div class="pass-wrapper">
-            <input type="password" id="oldPassInput" class="text-input" style="padding:8px 34px 8px 9px; font-size:12.5px;" placeholder="Nhập mật khẩu cũ...">
+            <input type="password" id="oldPassInput" class="text-input" style="padding:8px 34px 8px 9px; font-size:12.5px;" placeholder="Nhập mật khẩu hiện tại...">
             <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('oldPassInput')">👁️</button>
           </div>
           <div class="pass-wrapper">
@@ -272,23 +272,23 @@
           </div>
           <div id="changePassMsg" class="msg-box"></div>
           <div style="display:flex; gap:6px;">
-            <button id="saveNewPassBtn" class="btn btn-stage-go" style="flex:1; padding:8px; font-size:11.5px;" onclick="submitChangePassword()">💾 Lưu MK mới</button>
+            <button id="saveNewPassBtn" class="btn btn-stage-go" style="flex:1; padding:8px; font-size:11.5px;" onclick="submitChangePassword()">💾 Lưu mật khẩu mới</button>
             <button class="btn btn-snap" style="flex:0.6; padding:8px; font-size:11.5px;" onclick="closeChangePassBox()">Hủy</button>
           </div>
         </div>
 
-        <!-- CỔNG ĐĂNG NHẬP (CHỈ HIỆN KHI CHƯA ĐĂNG NHẬP MÀ MUỐN CHỐT CÔNG ĐOẠN) -->
+        <!-- CỔNG XÁC THỰC (CHỈ HIỆN KHI VÀO PHÂN HỆ GHI NHẬN / PASS QC) -->
         <div id="loginGateBox" class="login-gate-box">
-          <div class="gate-title">🔐 Đăng nhập để chốt hoàn thành</div>
-          <div class="gate-desc">Tra cứu file thiết kế không cần mật khẩu. Để ghi nhận hoàn thành công đoạn / QC, vui lòng đăng nhập 1 lần:</div>
+          <div class="gate-title">🔐 Xác thực nhân sự sản xuất / QC</div>
+          <div class="gate-desc">Phân hệ <b>Kiểm tra Thiết kế</b> mở tự do. Để xác nhận hoàn thành công đoạn hoặc <b>PASS QC</b>, vui lòng đăng nhập 1 lần:</div>
 
           <div class="field-label">
-            <span>1. Tên nhân sự:</span>
-            <button type="button" class="btn-link-sm" onclick="fetchStaffList(true)">🔄 Tải DS</button>
+            <span>1. Nhân sự thực hiện:</span>
+            <button type="button" class="btn-link-sm" onclick="fetchStaffList(true)">🔄 Tải lại DS</button>
           </div>
           <select id="workerSelect" class="select-box" onchange="onSelectWorkerChange()"></select>
 
-          <div class="field-label"><span>2. Mật khẩu:</span></div>
+          <div class="field-label"><span>2. Mật khẩu cá nhân:</span></div>
           <div class="pass-wrapper">
             <input type="password" id="passwordInput" class="text-input" placeholder="Nhập mật khẩu..." autocomplete="current-password">
             <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('passwordInput')">👁️</button>
@@ -313,10 +313,10 @@
 
         <!-- KHU VỰC QUÉT MÃ CHÍNH -->
         <div id="mainScanArea">
-          <!-- Thanh tùy chọn công đoạn khi đã đăng nhập -->
+          <!-- Chọn công đoạn trong phân hệ Ghi nhận / PASS QC -->
           <div id="stageOptionsBox" class="stage-options-box">
             <div class="stage-options-row">
-              <span>Công đoạn chốt:</span>
+              <span>Công đoạn ghi nhận:</span>
               <select id="activeStageSelect" onchange="onActiveStageChange()">
                 <option value="QC Kiểm tra">🔎 QC Kiểm tra</option>
                 <option value="Thiết kế">🎨 Thiết kế</option>
@@ -327,11 +327,11 @@
               </select>
             </div>
             <div style="margin-top:5px; font-size:11px; color:#047857;">
-              ⚡ Chế độ quét liên tiếp: Camera không tự tắt, đẩy ngầm siêu tốc về Sheet.
+              ⚡ Quét liên tục: Camera giữ mở xuyên suốt và tự động đồng bộ dữ liệu về Sheet.
             </div>
           </div>
 
-          <!-- THANH TRẠNG THÁI ĐỒNG BỘ -->
+          <!-- THANH TRẠNG THÁI DỮ LIỆU -->
           <div id="syncStrip" class="status-strip">
             <span id="cacheStatusText">⚡ Sẵn sàng tra cứu thiết kế</span>
             <button id="syncBtn" class="btn-link-sm" onclick="manualRefreshAll()">🔄 Làm mới</button>
@@ -339,7 +339,7 @@
 
           <!-- CAMERA -->
           <div id="cameraOverlay">
-            <div id="camLiveBadge" class="cam-live-badge" style="display:none;">🔁 Đang mở quét liên tiếp</div>
+            <div id="camLiveBadge" class="cam-live-badge" style="display:none;">🔁 Đang quét liên tục</div>
             <div id="camFlashEffect" class="cam-flash-effect"></div>
             <div id="cameraView"></div>
             <div id="scanHintText" class="scan-hint">Đưa mã vạch / QR vào khung sáng</div>
@@ -349,10 +349,10 @@
             </div>
           </div>
 
-          <input type="text" id="orderInput" class="input-box" placeholder="Bắn mã Order để xem file thiết kế..." autocomplete="off">
+          <input type="text" id="orderInput" class="input-box" placeholder="Bắn mã Order để kiểm tra thiết kế..." autocomplete="off">
 
           <div class="btn-group">
-            <button id="mainActionBtn" class="btn btn-primary" onclick="handleMainAction()">🔍 Kiểm tra</button>
+            <button id="mainActionBtn" class="btn btn-primary" onclick="handleMainAction()">🔍 Tra cứu</button>
             <button id="cameraToggleBtn" class="btn btn-camera" onclick="toggleCamera()">📷 Quét mã</button>
             <button id="snapBtn" class="btn btn-snap" onclick="triggerNativeCamera()">🖼️ Ảnh</button>
           </div>
@@ -365,13 +365,13 @@
               <input type="checkbox" id="autoNewTab">
               <span>Mở đồng thời tab riêng</span>
             </label>
-            <span id="queueBadgeText" style="font-weight:700; color:#166534;">☁️ Đã lưu 100%</span>
+            <span id="queueBadgeText" style="font-weight:700; color:#166534;">☁️ Đã đồng bộ Sheet</span>
           </div>
 
-          <!-- THÔNG BÁO TỨC THÌ KHI CHỐT NHANH -->
+          <!-- THÔNG BÁO GHI NHẬN TỨC THÌ -->
           <div id="fastToast" class="fast-toast"></div>
 
-          <!-- KHỐI CHỐT HOÀN THÀNH TÍCH HỢP QC (SAU KHI SOI FILE) -->
+          <!-- KHỐI XÁC NHẬN PASS / HOÀN THÀNH (SAU KHI KIỂM TRA THIẾT KẾ) -->
           <div id="signoffBox" class="signoff-box">
             <div class="signoff-header">
               <span class="signoff-code" id="signoffOrderLabel">Đơn: #...</span>
@@ -379,12 +379,12 @@
             </div>
             <div id="dupWarnBanner" class="dup-warn-banner"></div>
             <button id="btnCompleteStage" class="btn-complete-big" onclick="handleSignoffButtonClick()">
-              ✅ ĐẠT QC — CHỐT HOÀN THÀNH
+              ✅ XÁC NHẬN PASS / HOÀN THÀNH
             </button>
             <div id="signoffFeedback" class="signoff-feedback"></div>
           </div>
 
-          <!-- QUY CÁCH ĐƠN HÀNG -->
+          <!-- THÔNG SỐ KỸ THUẬT & QUY CÁCH -->
           <div id="resultBox" class="result-box">
             <div id="specsText" class="specs-card"></div>
           </div>
@@ -400,10 +400,10 @@
         </div>
       </div>
 
-      <!-- LỊCH SỬ THAO TÁC -->
+      <!-- NHẬT KÝ THAO TÁC -->
       <div class="card history-card" style="flex:1;">
         <div class="history-header">
-          <div class="history-title">🕒 Lịch sử quét (<span id="historyCount">0</span>)</div>
+          <div class="history-title">🕒 Nhật ký quét (<span id="historyCount">0</span>)</div>
           <button class="btn-link-sm" style="color:#94a3b8;" onclick="clearHistory()">Xóa</button>
         </div>
         <div id="historyList">
@@ -412,7 +412,7 @@
       </div>
     </div>
 
-    <!-- KHUNG HIỂN THỊ FILE THIẾT KẾ BÊN PHẢI -->
+    <!-- KHUNG HIỂN THỊ BẢN VẼ THIẾT KẾ BÊN PHẢI -->
     <div class="right-panel">
       <div class="pdf-container">
         <div id="pdfToolbar" class="pdf-toolbar">
@@ -440,19 +440,19 @@
         </div>
 
         <div id="aiNoticeBar" class="ai-notice-bar">
-          <span>🎨 File vector <b>(.AI)</b> — đang dựng xem trước trực tiếp:</span>
+          <span>🎨 File vector <b>(.AI)</b> — đang dựng bản xem trước:</span>
           <a id="btnAiDownload" href="#" target="_blank" download class="btn-ai-download">⬇️ Tải .AI</a>
         </div>
 
         <div id="pdfEmptyState" class="pdf-empty">
           <div style="font-size: 40px;">📂</div>
-          <div>Bắn mã vạch hoặc bấm <b>Quét mã</b> để xem file thiết kế ngay (không cần đăng nhập).<br>Khi cần chốt hoàn thành công đoạn hoặc QC, chọn tab <b>✅ Chốt công đoạn / QC</b>.</div>
+          <div>Bắn mã vạch hoặc bấm <b>Quét mã</b> để <b>Kiểm tra Thiết kế</b> và đối soát tiến độ công đoạn.<br>Để xác nhận hoàn thành công đoạn hoặc <b>PASS QC</b>, chuyển sang tab <b>✅ Ghi nhận / PASS QC</b>.</div>
         </div>
 
         <div id="pdfScrollWrapper" class="pdf-scroll-wrapper" style="display:none;">
           <div id="pdfZoomStage" class="pdf-zoom-stage">
             <iframe id="pdfFrame" class="pdf-frame" allow="autoplay"></iframe>
-            <img id="designImage" class="design-img-view" alt="File thiết kế">
+            <img id="designImage" class="design-img-view" alt="Bản vẽ thiết kế">
             <div id="aiCanvasContainer" class="ai-canvas-container"></div>
           </div>
         </div>
@@ -502,8 +502,8 @@
       { name: "Trần Quang Đức", dept: "Kho/ĐG", defaultStage: "Đóng gói / Xuất kho" }
     ];
 
-    var activeTab = "design"; // 'design' (tự do) | 'stage' (cần đăng nhập)
-    var currentProfile = null; // { worker, stage } hoặc null nếu chưa đăng nhập
+    var activeTab = "design"; // 'design' (Kiểm tra Thiết kế) | 'stage' (Ghi nhận / PASS QC)
+    var currentProfile = null;
     var staffDirectory = [];
     var activeOrderCode = "";
     var pendingSignoffAfterLogin = false;
@@ -610,7 +610,7 @@
         + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
     }
 
-    /* --- PHÂN QUYỀN 2 TAB: SOI FILE TỰ DO vs CHỐT CÔNG ĐOẠN (CẦN ĐĂNG NHẬP) --- */
+    /* --- CHUYỂN PHÂN HỆ: KIỂM TRA THIẾT KẾ vs GHI NHẬN / PASS QC --- */
     function switchAppTab(tab) {
       activeTab = tab;
       var tDesign = document.getElementById('tabDesignBtn');
@@ -624,14 +624,12 @@
       if (tab === 'stage') {
         tStage.className = 'mod-tab-btn active-stage';
         if (!currentProfile) {
-          // Chưa đăng nhập -> Hiện cổng đăng nhập, ẩn vùng quét chốt
           if (isCameraRunning) stopCamera();
           loginGateEl.style.display = 'block';
           mainScanAreaEl.style.display = 'none';
           loginErrorEl.style.display = 'none';
           return;
         }
-        // Đã đăng nhập -> Vào thẳng vùng quét liên tiếp
         loginGateEl.style.display = 'none';
         mainScanAreaEl.style.display = 'block';
         document.body.classList.add('hide-design-mobile');
@@ -642,12 +640,11 @@
         liveBadge.style.display = 'block';
 
         inputEl.className = 'input-box mode-stage';
-        inputEl.placeholder = '⚡ Bắn mã liên tiếp để chốt hoàn thành...';
+        inputEl.placeholder = '⚡ Bắn mã liên tiếp để ghi nhận / PASS...';
         mainBtnEl.className = 'btn btn-stage-go';
-        mainBtnEl.innerHTML = '✅ Chốt ngay';
-        document.getElementById('scanHintText').innerText = '⚡ Camera mở liên tiếp — đưa lần lượt từng tem vào khung';
+        mainBtnEl.innerHTML = '✅ Ghi nhận / PASS';
+        document.getElementById('scanHintText').innerText = '⚡ Camera mở liên tục — đưa lần lượt từng tem vào khung';
       } else {
-        // Tab Soi thiết kế -> Luôn mở tự do không cần đăng nhập
         tDesign.className = 'mod-tab-btn active-design';
         loginGateEl.style.display = 'none';
         mainScanAreaEl.style.display = 'block';
@@ -656,9 +653,9 @@
         liveBadge.style.display = 'none';
 
         inputEl.className = 'input-box';
-        inputEl.placeholder = 'Bắn mã Order để xem file thiết kế...';
+        inputEl.placeholder = 'Bắn mã Order để kiểm tra thiết kế...';
         mainBtnEl.className = 'btn btn-primary';
-        mainBtnEl.innerHTML = '🔍 Kiểm tra';
+        mainBtnEl.innerHTML = '🔍 Tra cứu';
         document.getElementById('scanHintText').innerText = 'Đưa mã vạch / QR vào khung sáng';
       }
       refreshSignoffButtonState();
@@ -671,17 +668,16 @@
 
       if (currentProfile) {
         btnCompleteEl.classList.remove('locked');
-        btnCompleteEl.innerText = '✅ CHỐT HOÀN THÀNH [' + currentProfile.stage.toUpperCase() + ']';
+        btnCompleteEl.innerText = '✅ XÁC NHẬN PASS / HOÀN THÀNH [' + currentProfile.stage.toUpperCase() + ']';
       } else {
         btnCompleteEl.classList.add('locked');
-        btnCompleteEl.innerText = '🔐 ĐĂNG NHẬP ĐỂ CHỐT HOÀN THÀNH / QC';
+        btnCompleteEl.innerText = '🔐 ĐĂNG NHẬP ĐỂ GHI NHẬN / PASS';
       }
     }
 
     function handleSignoffButtonClick() {
       if (!activeOrderCode) return;
       if (!currentProfile) {
-        // Đang soi file tự do mà bấm Chốt -> Mở cổng đăng nhập, đăng nhập xong tự chốt đơn này luôn
         pendingSignoffAfterLogin = true;
         switchAppTab('stage');
         return;
@@ -704,11 +700,11 @@
       var password = passwordInputEl.value.trim();
       var stage = stageSelectEl.value;
 
-      if (!worker) { showLoginError('Vui lòng chọn tên nhân sự!'); return; }
+      if (!worker) { showLoginError('Vui lòng chọn nhân sự thực hiện!'); return; }
       if (!password) { showLoginError('Vui lòng nhập mật khẩu!'); passwordInputEl.focus(); return; }
 
       loginBtnEl.disabled = true;
-      loginBtnEl.innerHTML = '<span class="spinner"></span> Đang kiểm tra...';
+      loginBtnEl.innerHTML = '<span class="spinner"></span> Đang xác thực...';
 
       var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
       var cbName = 'nthAllLogin_' + Date.now();
@@ -797,9 +793,9 @@
       var saveBtn = document.getElementById('saveNewPassBtn');
 
       msgEl.style.display = 'none';
-      if (!oldP) { msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ Nhập mật khẩu cũ!'; msgEl.style.display = 'block'; return; }
+      if (!oldP) { msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ Nhập mật khẩu hiện tại!'; msgEl.style.display = 'block'; return; }
       if (newP.length < 4) { msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ Mật khẩu mới tối thiểu 4 ký tự!'; msgEl.style.display = 'block'; return; }
-      if (newP !== confirmP) { msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ Mật khẩu mới không khớp!'; msgEl.style.display = 'block'; return; }
+      if (newP !== confirmP) { msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ Xác nhận mật khẩu mới chưa khớp!'; msgEl.style.display = 'block'; return; }
 
       saveBtn.disabled = true; saveBtn.innerHTML = '<span class="spinner"></span>';
 
@@ -808,12 +804,12 @@
       var s = document.createElement('script');
       window[cbName] = function(res) {
         delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s);
-        saveBtn.disabled = false; saveBtn.innerHTML = '💾 Lưu MK mới';
+        saveBtn.disabled = false; saveBtn.innerHTML = '💾 Lưu mật khẩu mới';
         if (res && res.success) {
           msgEl.className = 'msg-box msg-ok'; msgEl.innerText = '✅ ' + res.message; msgEl.style.display = 'block';
           setTimeout(closeChangePassBox, 1500);
         } else {
-          msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ ' + (res && res.message ? res.message : 'Lỗi đổi MK'); msgEl.style.display = 'block';
+          msgEl.className = 'msg-box msg-err'; msgEl.innerText = '❌ ' + (res && res.message ? res.message : 'Lỗi đổi mật khẩu'); msgEl.style.display = 'block';
         }
       };
       var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
@@ -827,7 +823,7 @@
 
       var defOpt = document.createElement('option');
       defOpt.value = '';
-      defOpt.textContent = '-- Chọn tên nhân sự (' + staffDirectory.length + ') --';
+      defOpt.textContent = '-- Chọn nhân sự (' + staffDirectory.length + ') --';
       workerSelectEl.appendChild(defOpt);
 
       staffDirectory.forEach(function(p) {
@@ -849,7 +845,7 @@
         if (res && res.success && Array.isArray(res.staff) && res.staff.length) {
           try { localStorage.setItem(STAFF_CACHE_KEY, JSON.stringify(res.staff)); } catch (e) {}
           renderStaffOptions(res.staff, workerSelectEl.value);
-          if (showAlert) alert('Đã tải ' + res.staff.length + ' nhân sự từ Sheet!');
+          if (showAlert) alert('Đã cập nhật ' + res.staff.length + ' nhân sự từ Sheet!');
         }
       };
       var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
@@ -878,10 +874,10 @@
     function updateQueueBadge() {
       if (syncQueue.length === 0) {
         queueBadgeEl.style.color = '#166534';
-        queueBadgeEl.innerText = isSyncingQueue ? '⏳ Đang đẩy Sheet...' : '☁️ Đã lưu 100%';
+        queueBadgeEl.innerText = isSyncingQueue ? '⏳ Đang đồng bộ...' : '☁️ Đã đồng bộ Sheet';
       } else {
         queueBadgeEl.style.color = '#b45309';
-        queueBadgeEl.innerText = '📤 Chờ đẩy: ' + syncQueue.length + ' đơn';
+        queueBadgeEl.innerText = '📤 Chờ đồng bộ: ' + syncQueue.length + ' đơn';
       }
     }
 
@@ -948,12 +944,12 @@
       document.body.appendChild(s);
     }
 
-    /* --- CHECK NGƯỢC LỘ TRÌNH 6 CÔNG ĐOẠN (CHẠY TỰ DO) --- */
+    /* --- ĐỐI SOÁT LỘ TRÌNH 6 CÔNG ĐOẠN --- */
     function checkOrderStageProgress(orderCode) {
       trackerBoxEl.style.display = 'block';
       trackerTitleEl.innerText = '📍 Tiến độ đơn #' + orderCode;
       trackerPillEl.className = 'tracker-status-pill';
-      trackerPillEl.innerText = '⏳ Đang kiểm tra...';
+      trackerPillEl.innerText = '⏳ Đang đối soát...';
       dupWarnEl.style.display = 'none';
       renderStageProgressSteps([], '', orderCode);
 
@@ -969,17 +965,17 @@
           var logs = Array.isArray(res.logs) ? res.logs : [];
           syncQueue.forEach(function(q) {
             if (q.code === orderCode) {
-              logs.push({ time: q.ts, stage: q.stage, worker: q.worker + ' (vừa quét)', status: 'Đã hoàn thành' });
+              logs.push({ time: q.ts, stage: q.stage, worker: q.worker + ' (vừa ghi nhận)', status: 'Đã hoàn thành' });
             }
           });
 
           var latestStage = logs.length > 0 ? logs[logs.length - 1].stage : '';
           if (latestStage) {
             trackerPillEl.className = 'tracker-status-pill has-data';
-            trackerPillEl.innerText = '✅ Mới nhất: ' + latestStage;
+            trackerPillEl.innerText = '✅ Hiện tại: ' + latestStage;
           } else {
             trackerPillEl.className = 'tracker-status-pill';
-            trackerPillEl.innerText = '⚪ Chưa qua công đoạn nào';
+            trackerPillEl.innerText = '⚪ Chưa vào chuyền';
           }
           renderStageProgressSteps(logs, latestStage, orderCode);
         } else {
@@ -1008,7 +1004,7 @@
         } else {
           html += '<div class="stage-step-row">';
           html += '<span>⬜ ' + st.icon + ' ' + escapeHtml(st.key) + '</span>';
-          html += '<span style="font-size:10.5px; color:#94a3b8;">Chưa xong</span>';
+          html += '<span style="font-size:10.5px; color:#94a3b8;">Chờ thực hiện</span>';
           html += '</div>';
         }
       });
@@ -1017,7 +1013,7 @@
       if (currentProfile && stageMap[currentProfile.stage] && activeOrderCode === orderCode && activeTab === 'design') {
         var prevRec = stageMap[currentProfile.stage];
         dupWarnEl.style.display = 'block';
-        dupWarnEl.innerText = '⚠️ Đơn #' + orderCode + ' đã được [' + prevRec.worker + '] chốt xong "' + currentProfile.stage + '" lúc ' + prevRec.time + '!';
+        dupWarnEl.innerText = '⚠️ Cảnh báo trùng: Đơn #' + orderCode + ' đã được [' + prevRec.worker + '] xác nhận hoàn thành "' + currentProfile.stage + '" lúc ' + prevRec.time + '!';
       }
     }
 
@@ -1052,17 +1048,17 @@
       if (navigator.vibrate) navigator.vibrate(80);
       flashCameraGreen();
 
-      // Tab 2: Chốt hoàn thành liên tiếp (yêu cầu đã đăng nhập)
+      // Phân hệ 2: Ghi nhận / PASS QC liên tiếp (yêu cầu đã đăng nhập)
       if (activeTab === 'stage') {
         if (!currentProfile) { switchAppTab('stage'); return; }
         enqueueStageCompletion(cleanCode, false);
         fastToastEl.style.display = 'block';
-        fastToastEl.innerText = '✅ ĐÃ CHỐT #' + cleanCode + ' [' + currentProfile.stage + '] (' + new Date().toLocaleTimeString('vi-VN') + ') — Đưa tiếp mã sau!';
+        fastToastEl.innerText = '✅ ĐÃ GHI NHẬN PASS #' + cleanCode + ' [' + currentProfile.stage + '] (' + new Date().toLocaleTimeString('vi-VN') + ') — Quét tiếp mã sau!';
         safeFocusInput();
         return;
       }
 
-      // Tab 1: Soi file thiết kế + Check tiến độ (hoàn toàn tự do không cần đăng nhập)
+      // Phân hệ 1: Kiểm tra Thiết kế + Đối soát tiến độ (mở tự do)
       if (isCameraRunning) stopCamera();
       fastToastEl.style.display = 'none';
       runDesignLookup(cleanCode);
@@ -1081,14 +1077,14 @@
       enqueueStageCompletion(activeOrderCode, true);
       btnCompleteEl.classList.add('done');
       btnCompleteEl.disabled = true;
-      btnCompleteEl.innerText = '✔ ĐÃ CHỐT XONG (' + new Date().toLocaleTimeString('vi-VN') + ')';
+      btnCompleteEl.innerText = '✔ ĐÃ XÁC NHẬN PASS (' + new Date().toLocaleTimeString('vi-VN') + ')';
       signoffFbEl.style.display = 'block';
-      signoffFbEl.innerText = '✅ Đã ghi nhận #' + activeOrderCode + ' xong [' + currentProfile.stage + ']';
+      signoffFbEl.innerText = '✅ Đã ghi nhận #' + activeOrderCode + ' hoàn thành [' + currentProfile.stage + ']';
       checkOrderStageProgress(activeOrderCode);
       safeFocusInput();
     }
 
-    /* --- TRA CỨU & HIỂN THỊ FILE THIẾT KẾ --- */
+    /* --- TRA CỨU & HIỂN THỊ BẢN VẼ THIẾT KẾ --- */
     function expandDriveUrl(compact) {
       if (!compact) return "";
       if (compact.indexOf("F:") === 0) return "https://drive.google.com/file/d/" + compact.substring(2) + "/view";
@@ -1233,7 +1229,7 @@
       pdfFrameEl.style.display = 'none'; pdfFrameEl.src = 'about:blank';
       designImageEl.style.display = 'none'; designImageEl.removeAttribute('src');
       aiCanvasContainerEl.style.display = 'flex';
-      aiCanvasContainerEl.innerHTML = '<div class="ai-loading-msg">⏳ Đang dựng xem trước file thiết kế' + (isAi ? ' (.AI)' : '') + '...</div>';
+      aiCanvasContainerEl.innerHTML = '<div class="ai-loading-msg">⏳ Đang dựng bản xem trước thiết kế' + (isAi ? ' (.AI)' : '') + '...</div>';
 
       var failHtml = isAi
         ? '<div class="ai-loading-msg" style="color:#9a3412;">File .AI này không nhúng sẵn lớp xem trước.<br>Bấm nút <b>⬇️ Tải .AI</b> phía trên để mở bằng Illustrator.</div>'
@@ -1346,7 +1342,7 @@
         pdfScrollWrapperEl.style.display = 'none'; pdfFrameEl.src = 'about:blank';
         designImageEl.removeAttribute('src');
         pdfEmptyEl.style.display = 'flex';
-        pdfEmptyEl.innerHTML = '<div style="font-size:36px;">⚠️</div><div style="color:#b91c1c;font-weight:600;">Đơn #' + escapeHtml(orderCode) + ' chưa có file thiết kế trên Sheet.</div>';
+        pdfEmptyEl.innerHTML = '<div style="font-size:36px;">⚠️</div><div style="color:#b91c1c;font-weight:600;">Đơn #' + escapeHtml(orderCode) + ' chưa có bản vẽ thiết kế trên Sheet.</div>';
       }
     }
 
@@ -1367,7 +1363,7 @@
       var s = document.createElement('script');
       window[cbName] = function(res) {
         delete window[cbName]; if (s.parentNode) s.parentNode.removeChild(s);
-        mainBtnEl.disabled = false; mainBtnEl.innerHTML = '🔍 Kiểm tra';
+        mainBtnEl.disabled = false; mainBtnEl.innerHTML = '🔍 Tra cứu';
 
         if (res && res.success) {
           var validHasLink = Boolean(res.hasLink && res.pdfUrl && res.pdfUrl.indexOf('/folders/') === -1);
@@ -1445,7 +1441,7 @@
       }).catch(function() { snapBtnEl.disabled = false; scanner.clear(); alert('Không đọc được mã trong ảnh.'); });
     }
 
-    /* --- LỊCH SỬ --- */
+    /* --- NHẬT KÝ QUÉT --- */
     function renderHistory() {
       historyCountEl.innerText = historyItems.length;
       if (!historyItems.length) {
@@ -1457,8 +1453,8 @@
         var badge = '';
         if (item.completed) {
           badge = item.synced
-            ? ' <span class="badge-ok">✔ ' + escapeHtml(item.stageDone || 'Đã chốt') + '</span>'
-            : ' <span class="badge-queue">⏳ Đang đẩy...</span>';
+            ? ' <span class="badge-ok">✔ PASS: ' + escapeHtml(item.stageDone || 'Hoàn thành') + '</span>'
+            : ' <span class="badge-queue">⏳ Đang đồng bộ...</span>';
         }
         html += '<div class="history-item">';
         html += '<span>' + (item.completed ? '✅' : (item.success ? '🟢' : '🔴')) + ' <b>#' + escapeHtml(item.code) + '</b>' + badge + '</span>';
