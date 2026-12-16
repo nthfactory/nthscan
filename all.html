@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>NTH - Tra Cứu Thiết Kế Siêu Tốc & Ghi Nhận SX (v4.7)</title>
+  <title>NTH - Tra Cứu Thiết Kế Siêu Tốc & Ghi Nhận SX (v4.8)</title>
   <link rel="icon" type="image/png" href="nthfactory.png">
   <link rel="apple-touch-icon" href="nthfactory.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
@@ -253,7 +253,7 @@
         <div class="header-brand">
           <img src="nthfactory.png" alt="NTH Logo" class="header-logo" onerror="this.style.display='none'">
           <div class="header-text">
-            <h1>NTH - Tra Cứu & Ghi Nhận SX <span style="font-size:10px; background:#059669; padding:2px 5px; border-radius:4px;">v4.7</span></h1>
+            <h1>NTH - Tra Cứu & Ghi Nhận SX <span style="font-size:10px; background:#059669; padding:2px 5px; border-radius:4px;">v4.8</span></h1>
             <p>Mở bản vẽ 0.5s • Đối soát 7 bước • Xác nhận PASS QC</p>
           </div>
         </div>
@@ -444,7 +444,7 @@
             <span id="zoomLevelText" class="zoom-label">100%</span>
             <button class="btn-zoom" onclick="changeZoom(25)">➕</button>
             <button class="btn-zoom" onclick="resetZoom()" style="font-size:11px; padding:6px 8px;">Vừa khung</button>
-            <button id="btnToggleViewerMode" class="btn-mode-view" style="display:none;" onclick="toggleDriveViewerMode()">📄 Xem PDF nhiều trang</button>
+            <button id="btnToggleViewerMode" class="btn-mode-view" style="display:none;" onclick="toggleDriveViewerMode()">🔍 Nét cao (w3000)</button>
           </div>
           <div class="toolbar-actions">
             <a id="btnOpenFolder" href="#" target="_blank" class="btn-folder-link" style="display:none;">📂 Mở Folder</a>
@@ -541,6 +541,8 @@
     var currentFileIndex = 0;
     var currentRenderedUrl = "";
     var useIframeFallback = false;
+    var previewTimeoutTimer = null;
+    var highResMode = false;
 
     var loginGateEl = document.getElementById('loginGateBox');
     var mainScanAreaEl = document.getElementById('mainScanArea');
@@ -603,7 +605,7 @@
     var isCameraRunning = false;
     var isFlashOn = false;
 
-    var SUPPORTED_FORMATS = [
+    var SUPPORTED_FORMATS = (typeof Html5QrcodeSupportedFormats !== "undefined") ? [
       Html5QrcodeSupportedFormats.CODE_128,
       Html5QrcodeSupportedFormats.QR_CODE,
       Html5QrcodeSupportedFormats.CODE_39,
@@ -615,7 +617,7 @@
       Html5QrcodeSupportedFormats.ITF,
       Html5QrcodeSupportedFormats.CODABAR,
       Html5QrcodeSupportedFormats.DATA_MATRIX
-    ];
+    ] : [];
 
     function isMobileDevice() {
       return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 900;
@@ -1382,21 +1384,15 @@
 
     inputEl.addEventListener('keypress', function(e) { if (e.key === 'Enter') handleMainAction(); });
 
-    var previewTimeoutTimer = null;
-    var highResMode = false;
-
     function toggleDriveViewerMode() {
       if (!currentRenderedUrl) return;
       if (!useIframeFallback && !highResMode) {
-        // Lần bấm 1: Chuyển sang ảnh độ nét cao =w3000 để soi chi tiết
         highResMode = true;
         renderSingleFileUrl(currentRenderedUrl, false);
       } else if (!useIframeFallback && highResMode) {
-        // Lần bấm 2: Chuyển sang PDF nhiều trang (iframe)
         highResMode = false;
         renderSingleFileUrl(currentRenderedUrl, true);
       } else {
-        // Lần bấm 3: Về lại chế độ xem nhanh =w1600
         highResMode = false;
         renderSingleFileUrl(currentRenderedUrl, false);
       }
@@ -1451,7 +1447,6 @@
             renderSingleFileUrl(fileUrl, true);
           };
 
-          // Nếu ảnh CDN tải quá 2.5 giây (VD file chưa kịp sinh thumbnail) -> tự chuyển iframe ngay
           previewTimeoutTimer = setTimeout(function() {
             if (designImageEl.style.display === 'block' && !designImageEl.complete) {
               designImageEl.onload = null;
@@ -1486,17 +1481,6 @@
         designImageEl.removeAttribute('src');
         pdfFrameEl.style.display = 'block';
         pdfFrameEl.src = fileUrl;
-      }
-    }
-
-      btnToggleViewerModeEl.style.display = 'none';
-      if (/\.(png|jpe?g|webp|gif|bmp|svg)(\?.*|#.*)?$/i.test(fileUrl)) {
-        pdfFrameEl.style.display = 'none'; pdfFrameEl.src = 'about:blank';
-        designImageEl.onerror = null;
-        designImageEl.src = fileUrl; designImageEl.style.display = 'block';
-      } else {
-        designImageEl.style.display = 'none'; designImageEl.removeAttribute('src');
-        pdfFrameEl.style.display = 'block'; pdfFrameEl.src = fileUrl;
       }
     }
 
@@ -1609,143 +1593,39 @@
 
     function toggleCamera() { isCameraRunning ? stopCamera() : startCamera(); }
     function startCamera() {
-      var overlay = document.getElementById('cameraOverlay'); overlay.style.display = 'block';
-      isFlashOn = false; flashBtnEl.style.display = 'none';
-      if (!html5QrCode) html5QrCode = new Html5Qrcode("cameraView", { formatsToSupport: SUPPORTED_FORMATS, useBarCodeDetectorIfSupported: true, verbose: false });
-      var config = { fps: 30, qrbox: function(w, h) { return { width: Math.floor(w * 0.88), height: Math.floor(h * 0.48) }; }, videoConstraints: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } } };
+      if (typeof Html5Qrcode === "undefined") {
+        alert('Thư viện quét camera chưa tải được. Kiểm tra kết nối mạng và tải lại trang.');
+        return;
+      }
+      var overlay = document.getElementById('cameraOverlay');
+      overlay.style.display = 'block';
+      isFlashOn = false;
+      flashBtnEl.style.display = 'none';
 
-      html5QrCode.start({ facingMode: "environment" }, config, function(decodedText) { processIncomingCode(decodedText); }, function() {}).then(function() {
-        isCameraRunning = true; document.getElementById('cameraToggleBtn').innerText = '✖ Tắt Cam';
+      if (!html5QrCode) {
+        var qrOpts = { useBarCodeDetectorIfSupported: true, verbose: false };
+        if (SUPPORTED_FORMATS.length > 0) qrOpts.formatsToSupport = SUPPORTED_FORMATS;
+        html5QrCode = new Html5Qrcode("cameraView", qrOpts);
+      }
+
+      var config = {
+        fps: 25,
+        qrbox: function(w, h) {
+          return { width: Math.max(180, Math.floor(w * 0.86)), height: Math.max(90, Math.floor(h * 0.45)) };
+        },
+        videoConstraints: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } }
+      };
+
+      html5QrCode.start(
+        { facingMode: "environment" },
+        config,
+        function(decodedText) { processIncomingCode(decodedText); },
+        function() {}
+      ).then(function() {
+        isCameraRunning = true;
+        document.getElementById('cameraToggleBtn').innerText = '✖ Tắt Cam';
         try {
           var caps = html5QrCode.getRunningTrackCapabilities();
           var adv = [];
           if (caps && caps.focusMode && caps.focusMode.indexOf('continuous') !== -1) adv.push({ focusMode: 'continuous' });
-          if (adv.length) html5QrCode.applyVideoConstraints({ advanced: adv }).catch(function() {});
-          if (caps && caps.torch) flashBtnEl.style.display = 'inline-flex';
-        } catch (e) {}
-      }).catch(function(err) { stopCamera(); alert('Không mở được Camera (' + err + ').'); });
-    }
-    function toggleFlash() {
-      if (!html5QrCode || !isCameraRunning) return;
-      isFlashOn = !isFlashOn;
-      html5QrCode.applyVideoConstraints({ advanced: [{ torch: isFlashOn }] }).then(function() {
-        flashBtnEl.classList.toggle('active', isFlashOn); flashBtnEl.innerText = isFlashOn ? '💡 Tắt đèn' : '🔦 Bật đèn';
-      }).catch(function() { isFlashOn = false; });
-    }
-    function stopCamera() {
-      var overlay = document.getElementById('cameraOverlay'); isFlashOn = false; flashBtnEl.style.display = 'none';
-      if (html5QrCode && isCameraRunning) {
-        html5QrCode.stop().finally(function() { isCameraRunning = false; overlay.style.display = 'none'; document.getElementById('cameraToggleBtn').innerText = '📷 Quét mã'; });
-      } else { overlay.style.display = 'none'; isCameraRunning = false; document.getElementById('cameraToggleBtn').innerText = '📷 Quét mã'; }
-    }
-    function triggerNativeCamera() { if (isCameraRunning) stopCamera(); var fi = document.getElementById('nativeCameraInput'); fi.value = ''; fi.click(); }
-    function handleNativePhoto(e) {
-      if (!e.target.files || !e.target.files.length) return;
-      snapBtnEl.disabled = true;
-      var scanner = new Html5Qrcode("fileScanReader", { formatsToSupport: SUPPORTED_FORMATS });
-      scanner.scanFile(e.target.files[0], false).then(function(decoded) {
-        snapBtnEl.disabled = false; scanner.clear(); processIncomingCode(decoded);
-      }).catch(function() { snapBtnEl.disabled = false; scanner.clear(); alert('Không đọc được mã trong ảnh.'); });
-    }
-
-    function renderHistory() {
-      historyCountEl.innerText = historyItems.length;
-      if (!historyItems.length) {
-        historyEl.innerHTML = '<div style="color:#94a3b8; font-size:12px; font-style:italic; text-align:center; padding:6px;">Chưa có đơn hàng nào.</div>';
-        return;
-      }
-      historyEl.innerHTML = '';
-      historyItems.forEach(function(item, idx) {
-        var row = document.createElement('div'); row.className = 'history-item';
-        var left = document.createElement('div'); left.className = 'history-left';
-        var iconSpan = document.createElement('span'); iconSpan.textContent = item.undone ? '↩️' : (item.completed ? '✅' : (item.success ? '🟢' : '🔴')); left.appendChild(iconSpan);
-        var codeB = document.createElement('b'); codeB.textContent = '#' + item.code; if (item.undone) codeB.style.textDecoration = 'line-through'; left.appendChild(codeB);
-
-        if (item.undone) {
-          var bUndone = document.createElement('span'); bUndone.className = 'badge-undone'; bUndone.textContent = 'Đã hủy'; left.appendChild(bUndone);
-        } else if (item.completed) {
-          var bStatus = document.createElement('span'); bStatus.className = item.synced ? 'badge-ok' : 'badge-queue';
-          bStatus.textContent = item.synced ? ('✔ PASS: ' + (item.stageDone || 'Xong')) : '⏳ Đang đồng bộ...'; left.appendChild(bStatus);
-        }
-
-        var right = document.createElement('div'); right.className = 'history-right';
-        if (item.completed && !item.undone && item.createdAt) {
-          var remSec = getRemainingUndoSec(item.createdAt);
-          if (remSec > 0) {
-            var undoBtn = document.createElement('button'); undoBtn.className = 'btn-undo-sm'; undoBtn.disabled = Boolean(item.undoing);
-            undoBtn.textContent = item.undoing ? '⏳...' : ('↩️ Hủy (' + remSec + 's)');
-            undoBtn.onclick = function() { undoHistoryRecord(item.recordId); };
-            right.appendChild(undoBtn);
-          }
-        }
-        var viewBtn = document.createElement('button'); viewBtn.className = 'btn-link-sm'; viewBtn.textContent = '👁️ Xem';
-        viewBtn.onclick = function() { previewFromHistory(idx); }; right.appendChild(viewBtn);
-
-        row.appendChild(left); row.appendChild(right); historyEl.appendChild(row);
-      });
-    }
-
-    function addHistory(code, specs, url, success, files, isFolder, origUrl, forceCompleted, isSynced, stageDone, workerDone, tsDone, recordId, createdAt) {
-      var prev = historyItems.find(function(i) { return i.code === code; });
-      var wasCompleted = forceCompleted || (prev ? prev.completed : false);
-      var wasSynced = isSynced || (prev ? prev.synced : false);
-      var stg = stageDone || (prev ? prev.stageDone : '');
-      var wrk = workerDone || (prev ? prev.workerDone : '');
-      var ts = tsDone || (prev ? prev.tsDone : '');
-      var rId = recordId || (prev ? prev.recordId : '');
-      var cAt = createdAt || (prev ? prev.createdAt : 0);
-
-      historyItems = historyItems.filter(function(i) { return i.code !== code; });
-      historyItems.unshift({
-        code: code, specs: specs, url: url, success: success,
-        completed: wasCompleted, undone: false, synced: wasSynced,
-        stageDone: stg, workerDone: wrk, tsDone: ts,
-        recordId: rId, createdAt: cAt,
-        files: files || [], isFolder: Boolean(isFolder), origUrl: origUrl || ''
-      });
-      if (historyItems.length > 80) historyItems.pop();
-      try { localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(historyItems)); } catch (e) {}
-      renderHistory();
-    }
-
-    function clearHistory() { historyItems = []; try { localStorage.removeItem(HISTORY_STORAGE_KEY); } catch (e) {} renderHistory(); }
-    function previewFromHistory(idx) {
-      var item = historyItems[idx]; if (!item) return;
-      if (activeTab !== 'design') switchAppTab('design');
-      runDesignLookup(item.code); checkOrderStageProgress(item.code);
-    }
-
-    (function enableDragToPan() {
-      var isDown = false, startX = 0, startY = 0, scrollL = 0, scrollT = 0;
-      pdfScrollWrapperEl.addEventListener('mousedown', function(e) {
-        if (currentZoom <= 100) return;
-        isDown = true; pdfScrollWrapperEl.style.cursor = 'grabbing';
-        startX = e.pageX - pdfScrollWrapperEl.offsetLeft; startY = e.pageY - pdfScrollWrapperEl.offsetTop;
-        scrollL = pdfScrollWrapperEl.scrollLeft; scrollT = pdfScrollWrapperEl.scrollTop;
-        e.preventDefault();
-      });
-      window.addEventListener('mouseup', function() {
-        isDown = false; pdfScrollWrapperEl.style.cursor = currentZoom > 100 ? 'grab' : 'default';
-      });
-      pdfScrollWrapperEl.addEventListener('mousemove', function(e) {
-        if (!isDown) return;
-        var x = e.pageX - pdfScrollWrapperEl.offsetLeft, y = e.pageY - pdfScrollWrapperEl.offsetTop;
-        pdfScrollWrapperEl.scrollLeft = scrollL - (x - startX); pdfScrollWrapperEl.scrollTop = scrollT - (y - startY);
-      });
-    })();
-
-    (function bootstrap() {
-      loadSyncQueue();
-      try { var cachedStaff = JSON.parse(localStorage.getItem(STAFF_CACHE_KEY) || 'null'); renderStaffOptions(cachedStaff || FALLBACK_STAFF, ''); } catch (e) { renderStaffOptions(FALLBACK_STAFF, ''); }
-      try { var savedAuth = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); if (savedAuth && savedAuth.worker && savedAuth.stage) { currentProfile = savedAuth; applyLoggedInUI(); } } catch (e) {}
-      try { var savedH = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || '[]'); if (Array.isArray(savedH)) { historyItems = savedH; renderHistory(); } } catch (e) {}
-
-      switchAppTab('design');
-      preloadRecentOrders(false);
-      preloadAllOrderProgress(false);
-      fetchStaffList(false);
-      if (syncQueue.length > 0) flushSyncQueue(false);
-    })();
-  </script>
-</body>
-</html>
+          if (adv.length)
