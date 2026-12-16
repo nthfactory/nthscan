@@ -1382,19 +1382,40 @@
 
     inputEl.addEventListener('keypress', function(e) { if (e.key === 'Enter') handleMainAction(); });
 
+    var previewTimeoutTimer = null;
+    var highResMode = false;
+
     function toggleDriveViewerMode() {
       if (!currentRenderedUrl) return;
-      useIframeFallback = !useIframeFallback;
-      renderSingleFileUrl(currentRenderedUrl, useIframeFallback);
+      if (!useIframeFallback && !highResMode) {
+        // Lần bấm 1: Chuyển sang ảnh độ nét cao =w3000 để soi chi tiết
+        highResMode = true;
+        renderSingleFileUrl(currentRenderedUrl, false);
+      } else if (!useIframeFallback && highResMode) {
+        // Lần bấm 2: Chuyển sang PDF nhiều trang (iframe)
+        highResMode = false;
+        renderSingleFileUrl(currentRenderedUrl, true);
+      } else {
+        // Lần bấm 3: Về lại chế độ xem nhanh =w1600
+        highResMode = false;
+        renderSingleFileUrl(currentRenderedUrl, false);
+      }
     }
 
     function renderSingleFileUrl(fileUrl, forceIframe) {
+      if (previewTimeoutTimer) {
+        clearTimeout(previewTimeoutTimer);
+        previewTimeoutTimer = null;
+      }
+
       currentRenderedUrl = fileUrl;
       useIframeFallback = Boolean(forceIframe);
       resetZoom();
 
-      btnTabEl.href = fileUrl; btnTabEl.style.display = 'inline-block';
-      btnToolbarFullEl.href = fileUrl; btnToolbarFullEl.style.display = 'inline-flex';
+      btnTabEl.href = fileUrl;
+      btnTabEl.style.display = 'inline-block';
+      btnToolbarFullEl.href = fileUrl;
+      btnToolbarFullEl.style.display = 'inline-flex';
       pdfToolbarEl.style.display = 'flex';
       pdfScrollWrapperEl.style.display = 'block';
       pdfEmptyEl.style.display = 'none';
@@ -1403,23 +1424,70 @@
 
       if (driveId) {
         btnToggleViewerModeEl.style.display = 'inline-block';
+
         if (!useIframeFallback) {
-          btnToggleViewerModeEl.innerText = '📄 Xem PDF nhiều trang';
-          pdfFrameEl.style.display = 'none'; pdfFrameEl.src = 'about:blank';
+          var widthParam = highResMode ? '=w3000' : '=w1600';
+          btnToggleViewerModeEl.innerText = highResMode ? '📄 Xem PDF nhiều trang' : '🔍 Nét cao (w3000)';
+
+          pdfFrameEl.style.display = 'none';
+          pdfFrameEl.src = 'about:blank';
           designImageEl.style.display = 'block';
+
+          designImageEl.onload = function() {
+            if (previewTimeoutTimer) {
+              clearTimeout(previewTimeoutTimer);
+              previewTimeoutTimer = null;
+            }
+          };
+
           designImageEl.onerror = function() {
+            if (previewTimeoutTimer) {
+              clearTimeout(previewTimeoutTimer);
+              previewTimeoutTimer = null;
+            }
+            designImageEl.onload = null;
             designImageEl.onerror = null;
+            highResMode = false;
             renderSingleFileUrl(fileUrl, true);
           };
-          designImageEl.src = 'https://lh3.googleusercontent.com/d/' + driveId + '=w3000';
+
+          // Nếu ảnh CDN tải quá 2.5 giây (VD file chưa kịp sinh thumbnail) -> tự chuyển iframe ngay
+          previewTimeoutTimer = setTimeout(function() {
+            if (designImageEl.style.display === 'block' && !designImageEl.complete) {
+              designImageEl.onload = null;
+              designImageEl.onerror = null;
+              highResMode = false;
+              renderSingleFileUrl(fileUrl, true);
+            }
+          }, 2500);
+
+          designImageEl.src = 'https://lh3.googleusercontent.com/d/' + driveId + widthParam;
         } else {
-          btnToggleViewerModeEl.innerText = '⚡ Chế độ xem nhanh';
-          designImageEl.style.display = 'none'; designImageEl.removeAttribute('src');
+          btnToggleViewerModeEl.innerText = '⚡ Xem nhanh (w1600)';
+          highResMode = false;
+          designImageEl.style.display = 'none';
+          designImageEl.removeAttribute('src');
           pdfFrameEl.style.display = 'block';
           pdfFrameEl.src = 'https://drive.google.com/file/d/' + driveId + '/preview';
         }
         return;
       }
+
+      btnToggleViewerModeEl.style.display = 'none';
+      highResMode = false;
+      if (/\.(png|jpe?g|webp|gif|bmp|svg)(\?.*|#.*)?$/i.test(fileUrl)) {
+        pdfFrameEl.style.display = 'none';
+        pdfFrameEl.src = 'about:blank';
+        designImageEl.onerror = null;
+        designImageEl.src = fileUrl;
+        designImageEl.style.display = 'block';
+      } else {
+        designImageEl.style.display = 'none';
+        designImageEl.removeAttribute('src');
+        pdfFrameEl.style.display = 'block';
+        pdfFrameEl.src = fileUrl;
+      }
+    }
 
       btnToggleViewerModeEl.style.display = 'none';
       if (/\.(png|jpe?g|webp|gif|bmp|svg)(\?.*|#.*)?$/i.test(fileUrl)) {
