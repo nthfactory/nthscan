@@ -399,9 +399,28 @@
       body.mobile-design-focus .scan-card { order: 3; }
       body.mobile-design-focus .history-card { order: 4; }
 
-      .right-control-card { height: 74vh; max-height: 74vh; min-height: 360px; }
+      /* BỎ KHÓA 74vh: Để bảng tổng thể & danh sách chi tiết tự giãn rộng rãi trên điện thoại */
+      .right-control-card {
+        height: auto;
+        max-height: none;
+        min-height: 0;
+        overflow: visible;
+      }
+
+      /* Khi xem bản vẽ trên điện thoại mới khóa chiều cao khung bản vẽ 72vh cho vừa màn hình */
+      body.mobile-design-focus .right-control-card {
+        height: 72vh;
+        max-height: 72vh;
+        overflow: hidden;
+      }
+
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .top-overview-zone { flex: none; max-height: none; }
+      .top-overview-zone { flex: none; max-height: none; overflow: visible; }
+      .matrix-wrap { max-height: 220px; }
+
+      /* Khu danh sách chi tiết SKU/Sheet/Đơn hàng trên điện thoại rộng rãi, dễ cuộn */
+      .bottom-detail-zone { flex: none; overflow: visible; }
+      .detail-table-wrap { min-height: 360px; max-height: 68vh; }
     }
   </style>
 </head>
