@@ -399,26 +399,12 @@
       body.mobile-design-focus .scan-card { order: 3; }
       body.mobile-design-focus .history-card { order: 4; }
 
-      /* BỎ KHÓA 74vh: Để bảng tổng thể & danh sách chi tiết tự giãn rộng rãi trên điện thoại */
-      .right-control-card {
-        height: auto;
-        max-height: none;
-        min-height: 0;
-        overflow: visible;
-      }
-
-      /* Khi xem bản vẽ trên điện thoại mới khóa chiều cao khung bản vẽ 72vh cho vừa màn hình */
-      body.mobile-design-focus .right-control-card {
-        height: 72vh;
-        max-height: 72vh;
-        overflow: hidden;
-      }
+      .right-control-card { height: auto; max-height: none; min-height: 0; overflow: visible; }
+      body.mobile-design-focus .right-control-card { height: 72vh; max-height: 72vh; overflow: hidden; }
 
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .top-overview-zone { flex: none; max-height: none; overflow: visible; }
       .matrix-wrap { max-height: 220px; }
-
-      /* Khu danh sách chi tiết SKU/Sheet/Đơn hàng trên điện thoại rộng rãi, dễ cuộn */
       .bottom-detail-zone { flex: none; overflow: visible; }
       .detail-table-wrap { min-height: 360px; max-height: 68vh; }
     }
@@ -427,7 +413,7 @@
 <body>
 
   <div class="main-layout">
-    <!-- 1/4 BÊN TRÁI: BẢNG ĐIỀU KHIỂN, QUÉT, CHỌN & LỌC -->
+    <!-- 1/4 BÊN TRÁI -->
     <div class="left-panel">
       <div class="header">
         <div class="header-brand">
@@ -534,7 +520,6 @@
             <button id="syncBtn" class="btn-link-sm" onclick="manualRefreshAll()">🔄 Làm mới</button>
           </div>
 
-          <!-- BỘ LỌC KHÁCH HÀNG & THỜI GIAN -->
           <div id="filterPanelBox" class="filter-panel-box">
             <div class="filter-panel-title">
               <span>🎛️ Lọc Khách hàng & Thời gian</span>
@@ -650,7 +635,7 @@
       </div>
     </div>
 
-    <!-- 3/4 BÊN PHẢI: 1/3 TRÊN TỔNG THỂ | 2/3 DƯỚI CÂY SKU/SHEET x NGÀY + TỔNG CỘNG -->
+    <!-- 3/4 BÊN PHẢI -->
     <div class="right-panel">
       <div class="right-control-card">
         <div class="right-top-bar">
@@ -663,9 +648,7 @@
           </div>
         </div>
 
-        <!-- CHẾ ĐỘ BẢNG TỔNG CHI TIẾT: 1/3 TRÊN TỔNG THỂ + 2/3 DƯỚI CÂY SKU/SHEET x NGÀY -->
         <div id="rightMatrixSubPanel">
-          <!-- 1/3 TRÊN: TỔNG THỂ (KPI + MA TRẬN KHÁCH HÀNG) -->
           <div class="top-overview-zone">
             <div id="pendingKpiGrid" class="kpi-grid"></div>
 
@@ -688,7 +671,6 @@
             </div>
           </div>
 
-          <!-- 2/3 DƯỚI: CÂY KHÁCH HÀNG -> SKU / SHEET x CÁC MỐC NGÀY + TỔNG CỘNG -->
           <div class="bottom-detail-zone">
             <div class="detail-header-bar">
               <div class="drill-sub-tabs">
@@ -712,7 +694,6 @@
           </div>
         </div>
 
-        <!-- CHẾ ĐỘ XEM BẢN VẼ THIẾT KẾ -->
         <div id="designViewerSubPanel">
           <div id="pdfToolbar" class="pdf-toolbar">
             <div class="zoom-controls">
@@ -765,7 +746,7 @@
     var HISTORY_STORAGE_KEY = "nth_all_history_v4";
     var SYNC_QUEUE_KEY = "nth_all_queue_v4";
     var PRELOAD_STORAGE_KEY = "nth_scan_preload_tracuu_v1";
-    var PROGRESS_PRELOAD_KEY = "nth_progress_preload_cache_v1";
+    var PROGRESS_PRELOAD_KEY = "nth_progress_preload_cache_v2";
 
     var PRODUCTION_STAGES = [
       { key: "Thiết kế", icon: "🎨" },
@@ -783,6 +764,7 @@
       { name: "Lê Anh Tuấn", dept: "Thiết kế", defaultStage: "Thiết kế" },
       { name: "Nguyễn Duy Mạnh", dept: "Thiết kế", defaultStage: "Thiết kế" },
       { name: "Nguyễn Văn Quyết", dept: "Thiết kế", defaultStage: "Thiết kế" },
+      { name: "Phạm Thanh Bình", dept: "Thiết kế", defaultStage: "Thiết kế" },
       { name: "Nguyễn Xuân Bách", dept: "In UV", defaultStage: "In UV" },
       { name: "Nguyễn Đình Vương", dept: "In UV", defaultStage: "In UV" },
       { name: "Đỗ Huy Tập", dept: "In/Cắt", defaultStage: "In UV" },
@@ -794,7 +776,7 @@
     ];
 
     var activeTab = "pending";
-    var drillMode = "sku_tree"; // 'sku_tree' | 'sheet_tree' | 'orders'
+    var drillMode = "sku_tree";
     var expandedCustomers = {};
     var allExpanded = true;
     var cellFilterCust = "";
@@ -1004,7 +986,7 @@
       };
 
       var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
-      s.src = cleanUrl + sep + 'action=preloadProgress&callback=' + cbName;
+      s.src = cleanUrl + sep + 'action=preloadProgress' + (isManual ? '&force=1' : '') + '&callback=' + cbName;
       document.body.appendChild(s);
     }
 
@@ -1136,7 +1118,7 @@
       };
 
       var sep = cleanUrl.indexOf('?') === -1 ? '?' : '&';
-      s.src = cleanUrl + sep + 'action=getPendingOrders&callback=' + cbName;
+      s.src = cleanUrl + sep + 'action=getPendingOrders' + (forceRefresh ? '&force=1' : '') + '&callback=' + cbName;
       document.body.appendChild(s);
     }
 
@@ -1189,7 +1171,6 @@
       var dateVal = document.getElementById('pendingDateValueFilter').value;
       var kw = (inputEl.value || '').trim().toUpperCase();
 
-      // 1/3 TRÊN: KPI & Ma trận Khách hàng
       var kTotal = all.length, kOver = 0, kUrg = 0, kWait = 0, kDoneTK = 0;
       var byCust = {};
       all.forEach(function(o) {
@@ -1227,7 +1208,6 @@
       });
       document.getElementById('pendingMatrixBody').innerHTML = mHtml || '<tr><td colspan="6" style="text-align:center;color:#64748b;">Không có dữ liệu</td></tr>';
 
-      // Lọc tập đơn theo bộ lọc trên cột trái
       var baseFiltered = all.filter(function(o) {
         if (custVal && o.customer !== custVal) return false;
         if (!matchTimeWindow(o, timeWin)) return false;
@@ -1257,7 +1237,6 @@
       var bodyEl = document.getElementById('drillTableBody');
       var countEl = document.getElementById('detailCountLabel');
 
-      // CHẾ ĐỘ CÂY: KHÁCH HÀNG -> SKU (hoặc TÊN SHEET) x CÁC MỐC NGÀY + TỔNG CỘNG
       if (drillMode === 'sku_tree' || drillMode === 'sheet_tree') {
         var useSheetKey = (drillMode === 'sheet_tree');
         var dateColSet = {};
@@ -1354,8 +1333,6 @@
         return;
       }
 
-      // CHẾ ĐỘ DANH SÁCH ĐƠN CHI TIẾT (Khi bấm vào ô số liệu hoặc tab Danh sách đơn)
-      var useSheetForMatch = (drillMode === 'sheet_tree');
       var finalOrders = baseFiltered.filter(function(o) {
         if (cellFilterCust && (o.customer || 'Khác') !== cellFilterCust) return false;
         if (cellFilterChild) {
@@ -1410,7 +1387,7 @@
       setRightPanelMode('design');
       inputEl.value = orderCode;
       runDesignLookup(orderCode);
-      checkOrderStageProgress(orderCode);
+      checkOrderStageProgress(orderCode, false);
     }
 
     /* --- CHUYỂN PHÂN HỆ --- */
@@ -1589,7 +1566,7 @@
       if (latestSignoffRecordId === item.recordId || activeOrderCode === item.code) {
         signoffFbEl.style.display = 'none'; btnCompleteEl.disabled = false; btnCompleteEl.classList.remove('done');
         refreshSignoffButtonState();
-        if (activeTab === 'design') checkOrderStageProgress(item.code);
+        if (activeTab === 'design') checkOrderStageProgress(item.code, true);
       }
       safeFocusInput();
     }
@@ -1840,7 +1817,7 @@
       document.body.appendChild(s);
     }
 
-    function checkOrderStageProgress(orderCode) {
+    function checkOrderStageProgress(orderCode, forceServer) {
       trackerBoxEl.style.display = 'block';
       trackerTitleEl.innerText = '📍 Tiến độ đơn #' + orderCode;
       dupWarnEl.style.display = 'none';
@@ -1858,6 +1835,7 @@
         trackerPillEl.className = 'tracker-status-pill has-data';
         trackerPillEl.innerText = '✅ Hiện tại: ' + latestCached;
         renderStageProgressSteps(cachedLogs, latestCached, orderCode);
+        if (!forceServer) return; // Có sẵn trong cache thì hiển thị ngay, không chờ gọi server
       } else {
         trackerPillEl.className = 'tracker-status-pill';
         trackerPillEl.innerText = '⏳ Đang đối soát...';
@@ -1972,7 +1950,7 @@
       fastToastEl.style.display = 'none'; fastDupBoxEl.style.display = 'none';
       setRightPanelMode('design');
       runDesignLookup(cleanCode);
-      checkOrderStageProgress(cleanCode);
+      checkOrderStageProgress(cleanCode, false);
     }
 
     function handleMainAction() {
@@ -2004,7 +1982,7 @@
       signoffUndoBtnEl.innerText = '↩️ Hoàn tác (60s)';
       signoffUndoBtnEl.onclick = function() { undoHistoryRecord(recId); };
 
-      checkOrderStageProgress(activeOrderCode);
+      checkOrderStageProgress(activeOrderCode, false);
       safeFocusInput();
     }
 
@@ -2169,7 +2147,7 @@
               designImageEl.onload = null; designImageEl.onerror = null; highResMode = false;
               renderSingleFileUrl(fileUrl, true);
             }
-          }, 2500);
+          }, 5000);
           designImageEl.src = 'https://lh3.googleusercontent.com/d/' + driveId + widthParam;
         } else {
           btnToggleViewerModeEl.innerText = '⚡ Xem nhanh (w1600)'; highResMode = false;
@@ -2386,7 +2364,7 @@
       var item = historyItems[idx]; if (!item) return;
       if (activeTab === 'pending') switchAppTab('design');
       setRightPanelMode('design');
-      runDesignLookup(item.code); checkOrderStageProgress(item.code);
+      runDesignLookup(item.code); checkOrderStageProgress(item.code, false);
     }
 
     (function enableDragToPan() {
