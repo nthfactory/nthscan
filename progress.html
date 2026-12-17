@@ -886,12 +886,23 @@
         panelM.style.display = 'none';
         panelD.style.display = 'flex';
         titleEl.innerText = '🖼️ BẢN VẼ THIẾT KẾ' + (activeOrderCode ? (' — ĐƠN #' + activeOrderCode) : '');
+        document.body.classList.add('mobile-design-focus');
+
+        if (isMobileDevice()) {
+          var rp = document.querySelector('.right-panel');
+          if (rp) {
+            setTimeout(function() {
+              rp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
+          }
+        }
       } else {
         btnD.classList.remove('active');
         btnM.classList.add('active');
         panelD.style.display = 'none';
         panelM.style.display = 'flex';
         titleEl.innerText = '📊 BẢNG TỔNG CHI TIẾT TIẾN ĐỘ CHƯA GIAO';
+        document.body.classList.remove('mobile-design-focus');
       }
     }
 
