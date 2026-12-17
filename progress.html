@@ -14,7 +14,7 @@
     html, body { width: 100%; max-width: 100%; overflow-x: hidden; background-color: #f1f5f9; color: #0f172a; }
     body { padding: 10px; }
 
-    /* BỐ CỤC NGANG: 1/4 BÊN TRÁI (ĐIỀU KHIỂN, QUÉT, LỌC) | 3/4 BÊN PHẢI (TỔNG THỂ + CHI TIẾT / BẢN VẼ) */
+    /* BỐ CỤC NGANG: 1/4 BÊN TRÁI (ĐIỀU KHIỂN, QUÉT, LỌC) | 3/4 BÊN PHẢI (1/3 TỔNG THỂ + 2/3 CHI TIẾT) */
     .main-layout {
       display: flex; gap: 12px; align-items: stretch;
       width: 100%; min-height: calc(100vh - 20px);
@@ -82,6 +82,7 @@
     .user-actions { display: flex; gap: 4px; }
     .btn-mini { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 5px; padding: 4px 7px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
     .btn-mini:hover { background: #f1f5f9; }
+    .btn-mini.active-sub { background: #7c3aed; color: #fff; border-color: #7c3aed; }
 
     /* Khung đổi mật khẩu */
     .change-pass-box { display: none; background: #f8fafc; border: 1.5px solid #93c5fd; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
@@ -233,12 +234,12 @@
     }
     .btn-mode-pill.active { background: #1e293b; color: #fff; border-color: #1e293b; }
 
-    /* CHẾ ĐỘ BẢNG TỔNG CHI TIẾT: 1/3 TRÊN TỔNG THỂ | 2/3 DƯỚI CHI TIẾT */
+    /* 1/3 TRÊN TỔNG THỂ | 2/3 DƯỚI PHÂN TẦNG SHEET/SKU & TIMELINE NGÀY */
     #rightMatrixSubPanel {
       display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden;
     }
     .top-overview-zone {
-      flex: 0 0 34%; min-height: 175px; max-height: 38%;
+      flex: 0 0 33%; min-height: 165px; max-height: 36%;
       display: flex; flex-direction: column; gap: 6px; overflow: hidden; margin-bottom: 8px;
     }
     .kpi-grid {
@@ -271,8 +272,9 @@
     }
     .detail-header-bar {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      margin-bottom: 6px; flex-shrink: 0; font-size: 12px;
+      margin-bottom: 6px; flex-shrink: 0; font-size: 11.5px; flex-wrap: wrap;
     }
+    .drill-sub-tabs { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
     .detail-table-wrap {
       flex: 1; min-height: 0; overflow: auto;
       border: 1px solid #cbd5e1; border-radius: 8px; background: #fff;
@@ -384,7 +386,7 @@
           <img src="nthfactory.png" alt="NTH Logo" class="header-logo" onerror="this.style.display='none'">
           <div class="header-text">
             <h1>NTH - Điều Khiển & Tra Cứu</h1>
-            <p>1/4 Điều khiển • 3/4 Chi tiết & Bản vẽ</p>
+            <p>1/4 Điều khiển • 3/4 Tổng thể & Chi tiết</p>
           </div>
         </div>
       </div>
@@ -492,10 +494,10 @@
             </div>
 
             <div class="filter-grid-2">
-              <select id="pendingCustomerFilter" class="select-box" style="margin-bottom:0; padding:6px 7px; font-size:11.5px;" onchange="renderPendingList()">
+              <select id="pendingCustomerFilter" class="select-box" style="margin-bottom:0; padding:6px 7px; font-size:11.5px;" onchange="renderPendingView()">
                 <option value="">-- Tất cả Khách --</option>
               </select>
-              <select id="pendingTimeWindowFilter" class="select-box" style="margin-bottom:0; padding:6px 7px; font-size:11.5px;" onchange="renderPendingList()">
+              <select id="pendingTimeWindowFilter" class="select-box" style="margin-bottom:0; padding:6px 7px; font-size:11.5px;" onchange="renderPendingView()">
                 <option value="ALL">Thời gian: Tất cả</option>
                 <option value="OVERDUE">⚠️ Quá hạn giao</option>
                 <option value="TODAY">⚡ Hạn hôm nay</option>
@@ -510,7 +512,7 @@
                 <option value="orderDate">Ngày: Đặt khách</option>
                 <option value="receivedDate">Ngày: Nhận NTH</option>
               </select>
-              <select id="pendingDateValueFilter" class="select-box" style="margin-bottom:0; padding:6px 7px; font-size:11px;" onchange="renderPendingList()">
+              <select id="pendingDateValueFilter" class="select-box" style="margin-bottom:0; padding:6px 7px; font-size:11px;" onchange="renderPendingView()">
                 <option value="">-- Ngày cụ thể --</option>
               </select>
               <button type="button" class="btn-mini" style="padding:6px 7px;" onclick="loadPendingOrders(true)">🔄</button>
@@ -600,7 +602,7 @@
       </div>
     </div>
 
-    <!-- 3/4 BÊN PHẢI: CHẾ ĐỘ BẢNG TỔNG CHI TIẾT (1/3 TRÊN TỔNG THỂ | 2/3 DƯỚI CHI TIẾT) HOẶC BẢN VẼ -->
+    <!-- 3/4 BÊN PHẢI: 1/3 TRÊN TỔNG THỂ | 2/3 DƯỚI PHÂN TẦNG SHEET/SKU & TIMELINE NGÀY -->
     <div class="right-panel">
       <div class="right-control-card">
         <div class="right-top-bar">
@@ -613,7 +615,7 @@
           </div>
         </div>
 
-        <!-- CHẾ ĐỘ BẢNG TỔNG CHI TIẾT: 1/3 TRÊN TỔNG THỂ + 2/3 DƯỚI CHI TIẾT -->
+        <!-- CHẾ ĐỘ BẢNG TỔNG CHI TIẾT: 1/3 TRÊN TỔNG THỂ + 2/3 DƯỚI PHÂN TẦNG -->
         <div id="rightMatrixSubPanel">
           <!-- 1/3 TRÊN: TỔNG THỂ (KPI + MA TRẬN KHÁCH HÀNG) -->
           <div class="top-overview-zone">
@@ -638,30 +640,23 @@
             </div>
           </div>
 
-          <!-- 2/3 DƯỚI: KHU VỰC HIỂN THỊ CHI TIẾT ĐƠN HÀNG -->
+          <!-- 2/3 DƯỚI: TỔNG THEO SHEET/SKU | TIMELINE NGÀY | CHI TIẾT ĐƠN -->
           <div class="bottom-detail-zone">
             <div class="detail-header-bar">
-              <span id="detailCountLabel" style="font-weight:700; color:#1e293b;">Chi tiết: 0 đơn</span>
-              <span style="color:#2563eb; font-weight:700;">Bấm mã Order để xem bản vẽ ➔</span>
+              <div class="drill-sub-tabs">
+                <button type="button" id="subTabSheetBtn" class="btn-mini active-sub" onclick="setDrillMode('sheet')">📦 Tổng Sheet / SKU</button>
+                <button type="button" id="subTabTimelineBtn" class="btn-mini" onclick="setDrillMode('timeline')">📅 Timeline Ngày</button>
+                <button type="button" id="subTabOrdersBtn" class="btn-mini" onclick="setDrillMode('orders')">📄 Danh sách đơn</button>
+                <button type="button" id="btnBackDrill" class="btn-mini" style="display:none; background:#fef3c7; color:#92400e;" onclick="backToGroupSummary()">⬅ Quay lại nhóm</button>
+              </div>
+              <span id="detailCountLabel" style="font-weight:700; color:#1e293b;">Đang tải...</span>
             </div>
 
             <div class="detail-table-wrap">
               <table class="dash-table">
-                <thead>
-                  <tr>
-                    <th>Mã Order</th>
-                    <th>Khách</th>
-                    <th>Sheet / SKU</th>
-                    <th style="text-align:center;">SL</th>
-                    <th>Đặt</th>
-                    <th>Nhận</th>
-                    <th>Giao DK</th>
-                    <th>Tình trạng hạn</th>
-                    <th>Thiết kế / Công đoạn</th>
-                  </tr>
-                </thead>
-                <tbody id="pendingDetailBody">
-                  <tr><td colspan="9" style="text-align:center; color:#64748b; padding:16px;">Đang tải chi tiết đơn hàng...</td></tr>
+                <thead id="drillTableHead"></thead>
+                <tbody id="drillTableBody">
+                  <tr><td colspan="7" style="text-align:center; color:#64748b; padding:16px;">Đang tải dữ liệu...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -750,6 +745,10 @@
     ];
 
     var activeTab = "pending";
+    var drillMode = "sheet"; // 'sheet' | 'timeline' | 'orders'
+    var drillFilterSheet = "";
+    var drillFilterDate = "";
+
     var currentProfile = null;
     var staffDirectory = [];
     var activeOrderCode = "";
@@ -943,10 +942,15 @@
       document.body.appendChild(s);
     }
 
-    /* --- LỌC KHÁCH HÀNG & THỜI GIAN + BẢNG TỔNG CHI TIẾT --- */
+    /* --- PHÂN TẦNG SHEET/SKU, TIMELINE NGÀY & CHI TIẾT ĐƠN --- */
     function isOverdue(status) { return String(status || '').indexOf('QUÁ HẠN') !== -1; }
     function isUrgent(status) { var s = String(status || ''); return s.indexOf('HẠN CUỐI') !== -1 || s.indexOf('HÔM NAY') !== -1; }
     function isWaitingDesign(stage) { return String(stage || '').indexOf('Chờ TK') !== -1; }
+
+    function parseQtyNum(q) {
+      var n = parseFloat(String(q || '1').replace(/,/g, '.'));
+      return isNaN(n) ? 1 : n;
+    }
 
     function parseDateSafe(dStr) {
       if (!dStr) return null;
@@ -977,28 +981,62 @@
 
     function resetPendingFilters() {
       activePendingUrgency = '';
+      drillFilterSheet = '';
+      drillFilterDate = '';
       document.getElementById('pendingCustomerFilter').value = '';
       document.getElementById('pendingTimeWindowFilter').value = 'ALL';
       document.getElementById('pendingDateValueFilter').value = '';
       inputEl.value = '';
-      renderPendingList();
+      renderPendingView();
     }
 
     function filterFromMatrix(customer, urgency) {
       document.getElementById('pendingCustomerFilter').value = customer;
       activePendingUrgency = urgency;
+      drillFilterSheet = '';
+      drillFilterDate = '';
       setRightPanelMode('matrix');
-      renderPendingList();
+      renderPendingView();
+    }
+
+    function setDrillMode(mode) {
+      drillMode = mode;
+      if (mode !== 'orders') {
+        drillFilterSheet = '';
+        drillFilterDate = '';
+      }
+      renderPendingView();
+    }
+
+    function backToGroupSummary() {
+      drillFilterSheet = '';
+      drillFilterDate = '';
+      drillMode = 'sheet';
+      renderPendingView();
+    }
+
+    function drillIntoSheet(sheetLabel) {
+      drillFilterSheet = sheetLabel;
+      drillFilterDate = '';
+      drillMode = 'orders';
+      renderPendingView();
+    }
+
+    function drillIntoDate(dateLabel) {
+      drillFilterDate = dateLabel;
+      drillFilterSheet = '';
+      drillMode = 'orders';
+      renderPendingView();
     }
 
     function loadPendingOrders(forceRefresh) {
-      var bodyEl = document.getElementById('pendingDetailBody');
+      var bodyEl = document.getElementById('drillTableBody');
       if (!forceRefresh && pendingOrdersCache.length > 0) {
         populatePendingFilters();
-        renderPendingList();
+        renderPendingView();
         return;
       }
-      bodyEl.innerHTML = '<tr><td colspan="9" style="text-align:center; color:#475569; padding:14px;">⏳ Đang tải danh sách đơn chưa giao...</td></tr>';
+      bodyEl.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#475569; padding:14px;">⏳ Đang tải danh sách đơn chưa giao...</td></tr>';
 
       var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
       var cbName = 'nthPending_' + Date.now();
@@ -1010,9 +1048,9 @@
         if (res && res.success && Array.isArray(res.orders)) {
           pendingOrdersCache = res.orders;
           populatePendingFilters();
-          renderPendingList();
+          renderPendingView();
         } else {
-          bodyEl.innerHTML = '<tr><td colspan="9" style="text-align:center; color:#b91c1c; padding:12px;">⚠️ Không tải được danh sách đơn chưa giao.</td></tr>';
+          bodyEl.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#b91c1c; padding:12px;">⚠️ Không tải được danh sách đơn chưa giao.</td></tr>';
         }
       };
 
@@ -1059,10 +1097,10 @@
         if (d === prevVal) opt.selected = true;
         dateSel.appendChild(opt);
       });
-      renderPendingList();
+      renderPendingView();
     }
 
-    function renderPendingList() {
+    function renderPendingView() {
       var all = pendingOrdersCache || [];
       var custVal = document.getElementById('pendingCustomerFilter').value;
       var timeWin = document.getElementById('pendingTimeWindowFilter').value;
@@ -1085,11 +1123,11 @@
       });
 
       document.getElementById('pendingKpiGrid').innerHTML =
-        '<div class="kpi-card' + (activePendingUrgency === '' ? ' active' : '') + '" onclick="activePendingUrgency=\'\';renderPendingList()"><div class="kpi-label">Tổng chưa giao</div><div class="kpi-num">' + kTotal.toLocaleString('vi-VN') + '</div></div>' +
-        '<div class="kpi-card danger' + (activePendingUrgency === 'OVER' ? ' active' : '') + '" onclick="activePendingUrgency=\'OVER\';renderPendingList()"><div class="kpi-label">⚠️ Quá hạn</div><div class="kpi-num">' + kOver.toLocaleString('vi-VN') + '</div></div>' +
-        '<div class="kpi-card warn' + (activePendingUrgency === 'URG' ? ' active' : '') + '" onclick="activePendingUrgency=\'URG\';renderPendingList()"><div class="kpi-label">⚡ Gấp / Hôm nay</div><div class="kpi-num">' + kUrg.toLocaleString('vi-VN') + '</div></div>' +
-        '<div class="kpi-card' + (activePendingUrgency === 'WAIT' ? ' active' : '') + '" onclick="activePendingUrgency=\'WAIT\';renderPendingList()"><div class="kpi-label">⏳ Chờ TK</div><div class="kpi-num">' + kWait.toLocaleString('vi-VN') + '</div></div>' +
-        '<div class="kpi-card ok' + (activePendingUrgency === 'DONE_TK' ? ' active' : '') + '" onclick="activePendingUrgency=\'DONE_TK\';renderPendingList()"><div class="kpi-label">🟢 Đã TK / SX</div><div class="kpi-num">' + kDoneTK.toLocaleString('vi-VN') + '</div></div>';
+        '<div class="kpi-card' + (activePendingUrgency === '' ? ' active' : '') + '" onclick="activePendingUrgency=\'\';renderPendingView()"><div class="kpi-label">Tổng chưa giao</div><div class="kpi-num">' + kTotal.toLocaleString('vi-VN') + '</div></div>' +
+        '<div class="kpi-card danger' + (activePendingUrgency === 'OVER' ? ' active' : '') + '" onclick="activePendingUrgency=\'OVER\';renderPendingView()"><div class="kpi-label">⚠️ Quá hạn</div><div class="kpi-num">' + kOver.toLocaleString('vi-VN') + '</div></div>' +
+        '<div class="kpi-card warn' + (activePendingUrgency === 'URG' ? ' active' : '') + '" onclick="activePendingUrgency=\'URG\';renderPendingView()"><div class="kpi-label">⚡ Gấp / Hôm nay</div><div class="kpi-num">' + kUrg.toLocaleString('vi-VN') + '</div></div>' +
+        '<div class="kpi-card' + (activePendingUrgency === 'WAIT' ? ' active' : '') + '" onclick="activePendingUrgency=\'WAIT\';renderPendingView()"><div class="kpi-label">⏳ Chờ TK</div><div class="kpi-num">' + kWait.toLocaleString('vi-VN') + '</div></div>' +
+        '<div class="kpi-card ok' + (activePendingUrgency === 'DONE_TK' ? ' active' : '') + '" onclick="activePendingUrgency=\'DONE_TK\';renderPendingView()"><div class="kpi-label">🟢 Đã TK / SX</div><div class="kpi-num">' + kDoneTK.toLocaleString('vi-VN') + '</div></div>';
 
       var custKeys = Object.keys(byCust).sort(function(a, b) { return byCust[b].total - byCust[a].total; });
       var mHtml = '';
@@ -1108,8 +1146,8 @@
       });
       document.getElementById('pendingMatrixBody').innerHTML = mHtml || '<tr><td colspan="6" style="text-align:center;color:#64748b;">Không có dữ liệu</td></tr>';
 
-      // 2/3 DƯỚI: Bảng chi tiết đơn hàng
-      var filtered = all.filter(function(o) {
+      // Lọc tập đơn theo bộ lọc Khách / Thời gian / Từ khóa
+      var baseFiltered = all.filter(function(o) {
         if (custVal && o.customer !== custVal) return false;
         if (!matchTimeWindow(o, timeWin)) return false;
         if (dateVal && o[dateType] !== dateVal) return false;
@@ -1125,15 +1163,150 @@
         return true;
       });
 
-      document.getElementById('detailCountLabel').innerText = 'Chi tiết: ' + filtered.length.toLocaleString('vi-VN') + ' đơn';
-      var bodyEl = document.getElementById('pendingDetailBody');
-      if (filtered.length === 0) {
-        bodyEl.innerHTML = '<tr><td colspan="9" style="text-align:center; color:#64748b; padding:16px;">Không có đơn hàng phù hợp bộ lọc.</td></tr>';
+      // Cập nhật trạng thái sub-tabs 2/3 dưới
+      var bSheet = document.getElementById('subTabSheetBtn');
+      var bTime = document.getElementById('subTabTimelineBtn');
+      var bOrd = document.getElementById('subTabOrdersBtn');
+      var bBack = document.getElementById('btnBackDrill');
+      bSheet.className = 'btn-mini' + (drillMode === 'sheet' ? ' active-sub' : '');
+      bTime.className = 'btn-mini' + (drillMode === 'timeline' ? ' active-sub' : '');
+      bOrd.className = 'btn-mini' + (drillMode === 'orders' ? ' active-sub' : '');
+      bBack.style.display = (drillFilterSheet || drillFilterDate) ? 'inline-block' : 'none';
+
+      var headEl = document.getElementById('drillTableHead');
+      var bodyEl = document.getElementById('drillTableBody');
+      var countEl = document.getElementById('detailCountLabel');
+
+      // CHẾ ĐỘ 1: TỔNG THEO SHEET / SKU (Mặc định gọn gàng, bấm dòng mới mở đơn)
+      if (drillMode === 'sheet') {
+        var sheetGroups = {};
+        baseFiltered.forEach(function(o) {
+          var key = (o.sheetName || 'Chưa phân sheet') + (o.sku ? ' • ' + o.sku : '');
+          if (!sheetGroups[key]) sheetGroups[key] = { label: key, orders: 0, qty: 0, over: 0, urg: 0, wait: 0 };
+          sheetGroups[key].orders++;
+          sheetGroups[key].qty += parseQtyNum(o.qty);
+          if (isOverdue(o.status)) sheetGroups[key].over++;
+          if (isUrgent(o.status)) sheetGroups[key].urg++;
+          if (isWaitingDesign(o.currentStage)) sheetGroups[key].wait++;
+        });
+
+        var sKeys = Object.keys(sheetGroups).sort(function(a, b) { return sheetGroups[b].orders - sheetGroups[a].orders; });
+        countEl.innerText = 'Tổng: ' + sKeys.length + ' nhóm Sheet/SKU (' + baseFiltered.length + ' đơn)';
+
+        headEl.innerHTML = '<tr>' +
+          '<th>Sheet / SKU (Bấm để xem đơn)</th>' +
+          '<th style="text-align:right;">Số đơn</th>' +
+          '<th style="text-align:right;">Tổng SL</th>' +
+          '<th style="text-align:right;">⚠️ Quá hạn</th>' +
+          '<th style="text-align:right;">⚡ Gấp</th>' +
+          '<th style="text-align:right;">⏳ Chờ TK</th>' +
+          '</tr>';
+
+        if (!sKeys.length) {
+          bodyEl.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:16px;">Không có nhóm phù hợp.</td></tr>';
+          return;
+        }
+
+        var sHtml = '';
+        sKeys.forEach(function(k) {
+          var g = sheetGroups[k];
+          var jsK = k.replace(/'/g, "\\'");
+          sHtml += '<tr>';
+          sHtml += '<td><button type="button" class="pending-code-btn" onclick="drillIntoSheet(\'' + jsK + '\')">' + escapeHtml(g.label) + '</button></td>';
+          sHtml += '<td style="text-align:right;"><b>' + g.orders + '</b></td>';
+          sHtml += '<td style="text-align:right;">' + g.qty + '</td>';
+          sHtml += '<td style="text-align:right;" class="num-danger">' + (g.over || '—') + '</td>';
+          sHtml += '<td style="text-align:right;" class="num-warn">' + (g.urg || '—') + '</td>';
+          sHtml += '<td style="text-align:right;">' + (g.wait || '—') + '</td>';
+          sHtml += '</tr>';
+        });
+        bodyEl.innerHTML = sHtml;
+        return;
+      }
+
+      // CHẾ ĐỘ 2: TIMELINE CÁC NGÀY (Giao DK / Nhận NTH / Đặt khách)
+      if (drillMode === 'timeline') {
+        var dateGroups = {};
+        baseFiltered.forEach(function(o) {
+          var dKey = o[dateType] || 'Chưa có ngày';
+          if (!dateGroups[dKey]) dateGroups[dKey] = { date: dKey, orders: 0, qty: 0, over: 0, urg: 0, wait: 0 };
+          dateGroups[dKey].orders++;
+          dateGroups[dKey].qty += parseQtyNum(o.qty);
+          if (isOverdue(o.status)) dateGroups[dKey].over++;
+          if (isUrgent(o.status)) dateGroups[dKey].urg++;
+          if (isWaitingDesign(o.currentStage)) dateGroups[dKey].wait++;
+        });
+
+        var dKeys = Object.keys(dateGroups).sort().reverse();
+        var typeTitle = dateType === 'orderDate' ? 'Ngày đặt (Khách)' : (dateType === 'receivedDate' ? 'Ngày nhận (NTH)' : 'Ngày giao dự kiến');
+        countEl.innerText = 'Timeline ' + typeTitle + ': ' + dKeys.length + ' mốc ngày';
+
+        headEl.innerHTML = '<tr>' +
+          '<th>Mốc ngày (' + typeTitle + ')</th>' +
+          '<th style="text-align:right;">Số đơn</th>' +
+          '<th style="text-align:right;">Tổng SL</th>' +
+          '<th style="text-align:right;">⚠️ Quá hạn</th>' +
+          '<th style="text-align:right;">⚡ Gấp</th>' +
+          '<th style="text-align:right;">⏳ Chờ TK</th>' +
+          '</tr>';
+
+        if (!dKeys.length) {
+          bodyEl.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:16px;">Không có mốc ngày phù hợp.</td></tr>';
+          return;
+        }
+
+        var dHtml = '';
+        dKeys.forEach(function(dk) {
+          var dg = dateGroups[dk];
+          var jsD = dk.replace(/'/g, "\\'");
+          dHtml += '<tr>';
+          dHtml += '<td><button type="button" class="pending-code-btn" onclick="drillIntoDate(\'' + jsD + '\')">📅 ' + escapeHtml(dg.date) + '</button></td>';
+          dHtml += '<td style="text-align:right;"><b>' + dg.orders + '</b></td>';
+          dHtml += '<td style="text-align:right;">' + dg.qty + '</td>';
+          dHtml += '<td style="text-align:right;" class="num-danger">' + (dg.over || '—') + '</td>';
+          dHtml += '<td style="text-align:right;" class="num-warn">' + (dg.urg || '—') + '</td>';
+          dHtml += '<td style="text-align:right;">' + (dg.wait || '—') + '</td>';
+          dHtml += '</tr>';
+        });
+        bodyEl.innerHTML = dHtml;
+        return;
+      }
+
+      // CHẾ ĐỘ 3: CHI TIẾT TỪNG ĐƠN HÀNG (Khi bấm vào 1 Sheet/SKU, 1 Ngày hoặc tab Danh sách đơn)
+      var finalOrders = baseFiltered.filter(function(o) {
+        if (drillFilterSheet) {
+          var sKey = (o.sheetName || 'Chưa phân sheet') + (o.sku ? ' • ' + o.sku : '');
+          if (sKey !== drillFilterSheet) return false;
+        }
+        if (drillFilterDate) {
+          var dKey = o[dateType] || 'Chưa có ngày';
+          if (dKey !== drillFilterDate) return false;
+        }
+        return true;
+      });
+
+      var scopeLabel = drillFilterSheet ? ('[' + drillFilterSheet + '] ') : (drillFilterDate ? ('[' + drillFilterDate + '] ') : '');
+      countEl.innerText = scopeLabel + 'Chi tiết: ' + finalOrders.length.toLocaleString('vi-VN') + ' đơn';
+
+      headEl.innerHTML = '<tr>' +
+        '<th>Mã Order</th>' +
+        '<th>Khách</th>' +
+        '<th>Sheet / SKU</th>' +
+        '<th style="text-align:center;">SL</th>' +
+        '<th>Đặt</th>' +
+        '<th>Nhận</th>' +
+        '<th>Giao DK</th>' +
+        '<th>Tình trạng hạn</th>' +
+        '<th>Thiết kế / Công đoạn</th>' +
+        '</tr>';
+
+      if (!finalOrders.length) {
+        bodyEl.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#64748b;padding:16px;">Không có đơn hàng nào.</td></tr>';
         return;
       }
 
       var rowsHtml = '';
-      filtered.slice(0, 300).forEach(function(o) {
+      finalOrders.slice(0, 300).forEach(function(o) {
         var pillCls = isOverdue(o.status) ? 'pill-overdue' : (isUrgent(o.status) ? 'pill-urgent' : 'pill-ontime');
         var stageCls = isWaitingDesign(o.currentStage) ? 'pill-wait' : 'pill-ontime';
         rowsHtml += '<tr>';
@@ -1722,7 +1895,7 @@
     function handleMainAction() {
       var val = inputEl.value.trim();
       if (activeTab === 'pending') {
-        renderPendingList();
+        renderPendingView();
         return;
       }
       if (!val) { safeFocusInput(); return; }
@@ -1730,7 +1903,7 @@
     }
 
     inputEl.addEventListener('input', function() {
-      if (activeTab === 'pending') renderPendingList();
+      if (activeTab === 'pending') renderPendingView();
     });
 
     function confirmStageComplete() {
