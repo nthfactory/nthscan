@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>NTH - Tra Cứu, QC & Tiến Độ Chưa Giao (PRO)</title>
+  <title>NTH - Tra Cứu, QC & Điều Hành Tiến Độ</title>
   <link rel="icon" type="image/png" href="nthfactory.png">
   <link rel="apple-touch-icon" href="nthfactory.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
@@ -14,14 +14,10 @@
     html, body { width: 100%; max-width: 100%; overflow-x: hidden; background-color: #f1f5f9; color: #0f172a; }
     body { padding: 10px; }
 
+    /* BỐ CỤC 2 CỘT CHUẨN: BÊN TRÁI CHI TIẾT & BỘ LỌC | BÊN PHẢI ĐIỀU HÀNH & BẢN VẼ */
     .main-layout { display: flex; gap: 12px; align-items: stretch; width: 100%; min-height: calc(100vh - 20px); }
-    .left-panel { width: 400px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; }
-    .right-panel { flex: 1; min-width: 0; width: 100%; display: flex; }
-
-    /* Chế độ Dashboard tổng thể toàn màn hình cho tab Chưa giao */
-    body.dashboard-mode .left-panel { width: 100%; max-width: 100%; }
-    body.dashboard-mode .right-panel { display: none; }
-    body.dashboard-mode .history-card { display: none; }
+    .left-panel { width: 440px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; }
+    .right-panel { flex: 1; min-width: 0; width: 100%; display: flex; flex-direction: column; gap: 10px; }
 
     /* Header */
     .header { background: #1e293b; color: #fff; padding: 10px 14px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
@@ -55,8 +51,8 @@
     .gate-desc { font-size: 11.5px; color: #475569; margin-bottom: 9px; line-height: 1.35; }
     .field-label { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 3px; }
     .select-box, .text-input {
-      width: 100%; padding: 9px 10px; font-size: 13px; border: 1.5px solid #cbd5e1;
-      border-radius: 7px; background: #fff; color: #0f172a; font-weight: 600; margin-bottom: 8px; outline: none;
+      width: 100%; padding: 8px 10px; font-size: 12.5px; border: 1.5px solid #cbd5e1;
+      border-radius: 7px; background: #fff; color: #0f172a; font-weight: 600; margin-bottom: 7px; outline: none;
     }
     .select-box:focus, .text-input:focus { border-color: #059669; }
     .pass-wrapper { position: relative; display: flex; align-items: center; margin-bottom: 8px; }
@@ -75,7 +71,8 @@
     .user-name-line { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: #064e3b; }
     .user-stage-line { font-size: 11px; font-weight: 600; color: #047857; }
     .user-actions { display: flex; gap: 4px; }
-    .btn-mini { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 5px; padding: 4px 7px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
+    .btn-mini { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 5px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .btn-mini:hover { background: #f1f5f9; }
 
     /* Khung đổi mật khẩu */
     .change-pass-box { display: none; background: #f8fafc; border: 1.5px solid #93c5fd; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
@@ -97,65 +94,32 @@
     }
     .btn-link-sm { background: none; border: none; color: #2563eb; font-weight: 700; cursor: pointer; font-size: 11px; }
 
-    /* Dashboard Tiến độ Chưa giao */
-    .pending-box { display: none; margin-bottom: 8px; }
-    .pending-filter-row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; align-items: center; }
+    /* BẢNG LỌC KHÁCH HÀNG & THỜI GIAN BÊN TRÁI */
+    .filter-panel-box {
+      display: none; background: #f8fafc; border: 1.5px solid #c4b5fd;
+      border-radius: 8px; padding: 9px; margin-bottom: 8px;
+    }
+    .filter-panel-title {
+      font-family: 'Montserrat', sans-serif; font-size: 11.5px; font-weight: 700;
+      color: #5b21b6; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .filter-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+    .filter-grid-3 { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; align-items: center; }
 
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 8px; margin-bottom: 10px;
+    .left-orders-list {
+      max-height: 360px; overflow-y: auto; border: 1px solid #cbd5e1;
+      border-radius: 8px; background: #f8fafc; padding: 6px;
     }
-    .kpi-card {
-      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 8px;
-      padding: 10px 12px; cursor: pointer; transition: all 0.15s;
+    .left-order-card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 7px;
+      padding: 7px 9px; margin-bottom: 5px; font-size: 11.5px; cursor: pointer;
+      transition: border-color 0.12s;
     }
-    .kpi-card:hover { transform: translateY(-1px); border-color: #7c3aed; }
-    .kpi-card.active { border-color: #7c3aed; background: #f5f3ff; }
-    .kpi-label { font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase; }
-    .kpi-num { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 700; color: #0f172a; margin-top: 2px; }
-    .kpi-card.danger { background: #fef2f2; border-color: #fca5a5; }
-    .kpi-card.danger .kpi-num { color: #b91c1c; }
-    .kpi-card.warn { background: #fffbeb; border-color: #fcd34d; }
-    .kpi-card.warn .kpi-num { color: #b45309; }
-    .kpi-card.ok { background: #f0fdf4; border-color: #86efac; }
-    .kpi-card.ok .kpi-num { color: #15803d; }
-
-    .matrix-wrap {
-      overflow-x: auto; margin-bottom: 10px; border: 1px solid #cbd5e1;
-      border-radius: 8px; background: #fff; max-height: 240px; overflow-y: auto;
-    }
-    .dash-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    .dash-table th {
-      background: #1e293b; color: #fff; text-align: left; padding: 8px 10px;
-      font-size: 11px; white-space: nowrap; position: sticky; top: 0; z-index: 2;
-    }
-    .dash-table td { padding: 7px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
-    .dash-table tr:hover td { background: #f8fafc; }
-    .num-btn {
-      background: none; border: none; font-weight: 700; cursor: pointer;
-      padding: 2px 6px; border-radius: 4px; font-size: 12px;
-    }
-    .num-btn:hover { background: #e2e8f0; }
-    .num-danger { color: #b91c1c; }
-    .num-warn { color: #b45309; }
-    .num-ok { color: #15803d; }
-
-    .detail-table-wrap {
-      max-height: 55vh; overflow: auto; border: 1px solid #cbd5e1;
-      border-radius: 8px; background: #fff;
-    }
-    .pending-code-btn {
-      background: none; border: none; color: #2563eb; font-weight: 700;
-      font-size: 12.5px; cursor: pointer; text-decoration: underline;
-    }
-    .pill-status {
-      display: inline-block; padding: 2px 7px; border-radius: 99px;
-      font-size: 10.5px; font-weight: 700; white-space: nowrap;
-    }
-    .pill-overdue { background: #fee2e2; color: #991b1b; }
-    .pill-urgent { background: #fef3c7; color: #92400e; }
-    .pill-ontime { background: #dcfce7; color: #166534; }
-    .pill-wait { background: #f1f5f9; color: #475569; }
+    .left-order-card:hover { border-color: #7c3aed; background: #faf5ff; }
+    .left-order-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 2px; }
+    .left-order-code { color: #2563eb; font-weight: 700; font-size: 12.5px; text-decoration: underline; }
+    .left-order-dates { color: #475569; font-size: 11px; margin-bottom: 2px; }
+    .left-order-bottom { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-size: 10.5px; }
 
     /* Camera */
     #cameraOverlay { display: none; margin-bottom: 8px; border: 3px solid #059669; border-radius: 8px; overflow: hidden; background: #000; position: relative; }
@@ -167,12 +131,12 @@
     .cam-controls .btn { flex: 1; padding: 9px; font-size: 12px; }
 
     /* Ô nhập mã & Nút thao tác */
-    .input-box { width: 100%; padding: 11px 12px; font-size: 15.5px; border: 2px solid #2563eb; border-radius: 8px; outline: none; font-weight: 700; margin-bottom: 8px; }
+    .input-box { width: 100%; padding: 10px 12px; font-size: 14.5px; border: 2px solid #2563eb; border-radius: 8px; outline: none; font-weight: 700; margin-bottom: 8px; }
     .input-box.mode-stage { border-color: #059669; background: #f0fdf4; color: #064e3b; }
-    .input-box.mode-pending { border-color: #7c3aed; background: #faf5ff; color: #4c1d95; font-size: 13.5px; }
+    .input-box.mode-pending { border-color: #7c3aed; background: #faf5ff; color: #4c1d95; font-size: 13px; }
 
     .btn-group { display: flex; gap: 6px; width: 100%; }
-    .btn { padding: 10px; font-family: 'Montserrat', sans-serif; font-size: 12.5px; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .btn { padding: 10px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
     .btn-primary { flex: 1.1; background: #2563eb; color: #fff; }
     .btn-stage-go { flex: 1.1; background: #059669; color: #fff; }
     .btn-pending-go { flex: 1.1; background: #7c3aed; color: #fff; }
@@ -257,8 +221,73 @@
     .stage-step-row.latest { border: 1.5px solid #16a34a; }
     .stage-step-meta { font-size: 10.5px; text-align: right; color: #15803d; }
 
-    /* Khung hiển thị bản vẽ thiết kế bên phải */
-    .pdf-container { background: #fff; border-radius: 10px; border: 1px solid #cbd5e1; padding: 8px; width: 100%; height: calc(100vh - 20px); position: sticky; top: 10px; display: flex; flex-direction: column; }
+    /* KHUNG BÊN PHẢI: ĐIỀU HÀNH TỔNG THỂ + BẢN VẼ THIẾT KẾ */
+    .right-control-card {
+      background: #fff; border-radius: 10px; border: 1px solid #cbd5e1;
+      padding: 12px; width: 100%; flex: 1; display: flex; flex-direction: column;
+      min-height: calc(100vh - 20px);
+    }
+    .right-top-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap;
+    }
+    .right-mode-pills { display: flex; gap: 6px; }
+    .btn-mode-pill {
+      padding: 6px 12px; border-radius: 7px; border: 1px solid #cbd5e1;
+      background: #f8fafc; color: #334155; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-mode-pill.active { background: #1e293b; color: #fff; border-color: #1e293b; }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px; margin-bottom: 10px;
+    }
+    .kpi-card {
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 8px;
+      padding: 9px 11px; cursor: pointer; transition: all 0.15s;
+    }
+    .kpi-card:hover { transform: translateY(-1px); border-color: #7c3aed; }
+    .kpi-card.active { border-color: #7c3aed; background: #f5f3ff; }
+    .kpi-label { font-size: 10.5px; font-weight: 700; color: #475569; text-transform: uppercase; }
+    .kpi-num { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 700; color: #0f172a; margin-top: 2px; }
+    .kpi-card.danger { background: #fef2f2; border-color: #fca5a5; }
+    .kpi-card.danger .kpi-num { color: #b91c1c; }
+    .kpi-card.warn { background: #fffbeb; border-color: #fcd34d; }
+    .kpi-card.warn .kpi-num { color: #b45309; }
+    .kpi-card.ok { background: #f0fdf4; border-color: #86efac; }
+    .kpi-card.ok .kpi-num { color: #15803d; }
+
+    .matrix-wrap {
+      overflow: auto; flex: 1; min-height: 240px; border: 1px solid #cbd5e1;
+      border-radius: 8px; background: #fff;
+    }
+    .dash-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .dash-table th {
+      background: #1e293b; color: #fff; text-align: left; padding: 8px 10px;
+      font-size: 11px; white-space: nowrap; position: sticky; top: 0; z-index: 2;
+    }
+    .dash-table td { padding: 7px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+    .dash-table tr:hover td { background: #f8fafc; }
+    .num-btn {
+      background: none; border: none; font-weight: 700; cursor: pointer;
+      padding: 2px 6px; border-radius: 4px; font-size: 12px;
+    }
+    .num-btn:hover { background: #e2e8f0; }
+    .num-danger { color: #b91c1c; }
+    .num-warn { color: #b45309; }
+    .num-ok { color: #15803d; }
+
+    .pill-status {
+      display: inline-block; padding: 2px 7px; border-radius: 99px;
+      font-size: 10.5px; font-weight: 700; white-space: nowrap;
+    }
+    .pill-overdue { background: #fee2e2; color: #991b1b; }
+    .pill-urgent { background: #fef3c7; color: #92400e; }
+    .pill-ontime { background: #dcfce7; color: #166534; }
+    .pill-wait { background: #f1f5f9; color: #475569; }
+
+    /* Khung Bản vẽ khi bật */
+    #designViewerSubPanel { display: none; flex: 1; flex-direction: column; min-height: 0; }
     .pdf-toolbar { display: none; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 6px; flex-wrap: wrap; flex-shrink: 0; }
     .zoom-controls, .toolbar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .btn-zoom { background: #e2e8f0; color: #0f172a; border: none; border-radius: 6px; padding: 6px 10px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; }
@@ -276,16 +305,15 @@
     .file-pill { background: #fff; color: #334155; border: 1px solid #cbd5e1; border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .file-pill.active { background: #2563eb; color: #fff; border-color: #1d4ed8; }
 
-    .pdf-scroll-wrapper { flex: 1; min-height: 0; width: 100%; height: 100%; overflow: auto; border-radius: 6px; background: #fff; position: relative; }
+    .pdf-scroll-wrapper { flex: 1; min-height: 0; width: 100%; height: 100%; overflow: auto; border-radius: 6px; background: #fff; position: relative; border: 1px solid #e2e8f0; }
     .pdf-zoom-stage { width: 100%; height: 100%; position: relative; display: flex; align-items: center; justify-content: center; }
     .pdf-frame { width: 100%; height: 100%; border: none; display: block; transform-origin: 0 0; }
     .design-img-view { width: 100%; height: 100%; object-fit: contain; display: none; transform-origin: 0 0; }
-    .pdf-empty { flex: 1; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 14px; font-style: italic; flex-direction: column; gap: 10px; text-align: center; padding: 16px; }
 
     /* Nhật ký quét */
     .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .history-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12.5px; color: #334155; text-transform: uppercase; }
-    #historyList { max-height: 240px; overflow-y: auto; }
+    #historyList { max-height: 210px; overflow-y: auto; }
     .history-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 12px; gap: 6px; }
     .history-left { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; min-width: 0; }
     .history-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
@@ -300,38 +328,34 @@
     .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       body { padding: 8px; }
       .main-layout { flex-direction: column; gap: 10px; min-height: auto; }
-      .left-panel { display: contents; }
-      .header { order: 1; }
-      .scan-card { order: 2; }
-      .right-panel { order: 3; width: 100%; display: block; }
-      .history-card { order: 4; }
-      .pdf-container { height: 76vh; position: static; padding: 6px; }
-      body.hide-design-mobile .right-panel { display: none; }
+      .left-panel { width: 100%; }
+      .right-control-card { min-height: 70vh; }
     }
   </style>
 </head>
 <body>
 
   <div class="main-layout">
+    <!-- CỘT TRÁI: BỘ LỌC KHÁCH/THỜI GIAN + DANH SÁCH CHI TIẾT + QUÉT/QC -->
     <div class="left-panel">
       <div class="header">
         <div class="header-brand">
           <img src="nthfactory.png" alt="NTH Logo" class="header-logo" onerror="this.style.display='none'">
           <div class="header-text">
-            <h1>NTH - Tra Cứu, QC & Tiến Độ <span style="font-size:10px; background:#7c3aed; padding:2px 5px; border-radius:4px;">PRO</span></h1>
-            <p>Tra cứu bản vẽ • Xác nhận PASS QC • Tiến độ Chưa giao</p>
+            <h1>NTH - Tra Cứu, QC & Điều Hành</h1>
+            <p>Trái: Chi tiết & Lọc • Phải: Điều hành & Bản vẽ</p>
           </div>
         </div>
       </div>
 
       <div class="card scan-card">
         <div class="module-tabs">
-          <button id="tabDesignBtn" class="mod-tab-btn active-design" onclick="switchAppTab('design')">🔍 Tra cứu</button>
+          <button id="tabPendingBtn" class="mod-tab-btn active-pending" onclick="switchAppTab('pending')">📋 Chưa giao</button>
+          <button id="tabDesignBtn" class="mod-tab-btn" onclick="switchAppTab('design')">🔍 Tra cứu</button>
           <button id="tabStageBtn" class="mod-tab-btn" onclick="switchAppTab('stage')">✅ PASS QC</button>
-          <button id="tabPendingBtn" class="mod-tab-btn" onclick="switchAppTab('pending')">📋 Chưa giao</button>
         </div>
 
         <div id="userBadgeBar" class="user-badge-bar">
@@ -368,7 +392,7 @@
 
         <div id="loginGateBox" class="login-gate-box">
           <div class="gate-title">🔐 Xác thực nhân sự sản xuất / QC</div>
-          <div class="gate-desc">Phân hệ <b>Tra cứu</b> & <b>Tiến độ Chưa giao</b> mở tự do. Để xác nhận hoàn thành công đoạn hoặc <b>PASS QC</b>, vui lòng đăng nhập:</div>
+          <div class="gate-desc">Xem tiến độ & tra cứu bản vẽ mở tự do. Để xác nhận hoàn thành công đoạn hoặc <b>PASS QC</b>, vui lòng đăng nhập:</div>
 
           <div class="field-label">
             <span>1. Nhân sự thực hiện:</span>
@@ -395,7 +419,7 @@
           <div id="loginErrorBox" class="msg-box msg-err"></div>
           <div style="display:flex; gap:6px;">
             <button id="loginBtn" class="btn btn-stage-go" style="flex:1; padding:10px;" onclick="verifyAndLogin()">🔓 Đăng nhập</button>
-            <button class="btn btn-snap" style="flex:0.5; padding:10px;" onclick="switchAppTab('design')">Quay lại</button>
+            <button class="btn btn-snap" style="flex:0.5; padding:10px;" onclick="switchAppTab('pending')">Quay lại</button>
           </div>
         </div>
 
@@ -422,6 +446,39 @@
             <button id="syncBtn" class="btn-link-sm" onclick="manualRefreshAll()">🔄 Làm mới</button>
           </div>
 
+          <!-- BẢNG LỌC THEO KHÁCH HÀNG & THỜI GIAN BÊN TRÁI -->
+          <div id="filterPanelBox" class="filter-panel-box">
+            <div class="filter-panel-title">
+              <span>🎛️ Lọc Khách hàng & Thời gian</span>
+              <button type="button" class="btn-link-sm" onclick="resetPendingFilters()">✖ Xóa lọc</button>
+            </div>
+
+            <div class="filter-grid-2">
+              <select id="pendingCustomerFilter" class="select-box" style="margin-bottom:0; padding:6px 8px; font-size:12px;" onchange="renderPendingList()">
+                <option value="">-- Tất cả Khách --</option>
+              </select>
+              <select id="pendingTimeWindowFilter" class="select-box" style="margin-bottom:0; padding:6px 8px; font-size:12px;" onchange="renderPendingList()">
+                <option value="ALL">Thời gian: Tất cả</option>
+                <option value="OVERDUE">⚠️ Quá hạn giao</option>
+                <option value="TODAY">⚡ Hạn hôm nay</option>
+                <option value="NEXT_3_DAYS">📅 Trong 3 ngày tới</option>
+                <option value="NEXT_7_DAYS">🗓️ Trong 7 ngày tới</option>
+              </select>
+            </div>
+
+            <div class="filter-grid-3">
+              <select id="pendingDateTypeFilter" class="select-box" style="margin-bottom:0; padding:6px 8px; font-size:11.5px;" onchange="populatePendingDateOptions()">
+                <option value="shipDate">Cột ngày: Giao DK</option>
+                <option value="orderDate">Cột ngày: Đặt khách</option>
+                <option value="receivedDate">Cột ngày: Nhận NTH</option>
+              </select>
+              <select id="pendingDateValueFilter" class="select-box" style="margin-bottom:0; padding:6px 8px; font-size:11.5px;" onchange="renderPendingList()">
+                <option value="">-- Chọn ngày cụ thể --</option>
+              </select>
+              <button type="button" class="btn-mini" style="padding:6px 8px;" onclick="loadPendingOrders(true)">🔄</button>
+            </div>
+          </div>
+
           <div id="cameraOverlay">
             <div id="camLiveBadge" class="cam-live-badge" style="display:none;">🔁 Đang quét liên tục</div>
             <div id="camFlashEffect" class="cam-flash-effect"></div>
@@ -433,7 +490,7 @@
             </div>
           </div>
 
-          <input type="text" id="orderInput" class="input-box" placeholder="Bắn mã Order để kiểm tra thiết kế..." autocomplete="off">
+          <input type="text" id="orderInput" class="input-box" placeholder="Tìm mã Order, Khách, SKU hoặc bắn mã vạch..." autocomplete="off">
 
           <div class="btn-group">
             <button id="mainActionBtn" class="btn btn-primary" onclick="handleMainAction()">🔍 Tra cứu</button>
@@ -452,63 +509,15 @@
             <span id="queueBadgeText" style="font-weight:700; color:#166534;">☁️ Đã đồng bộ Sheet</span>
           </div>
 
-          <!-- DASHBOARD TIẾN ĐỘ CHƯA GIAO TOÀN MÀN HÌNH -->
-          <div id="pendingModuleBox" class="pending-box">
-            <div id="pendingKpiGrid" class="kpi-grid"></div>
-
-            <div class="matrix-wrap">
-              <table class="dash-table" id="pendingMatrixTable">
-                <thead>
-                  <tr>
-                    <th>Khách hàng</th>
-                    <th style="text-align:right;">⚠️ Quá hạn</th>
-                    <th style="text-align:right;">⚡ Gấp / Hôm nay</th>
-                    <th style="text-align:right;">🟢 Trong hạn</th>
-                    <th style="text-align:right;">⏳ Chờ TK</th>
-                    <th style="text-align:right;">Tổng đơn</th>
-                  </tr>
-                </thead>
-                <tbody id="pendingMatrixBody"></tbody>
-              </table>
+          <!-- DANH SÁCH CHI TIẾT ĐƠN CHƯA GIAO BÊN TRÁI -->
+          <div id="leftOrdersSection" style="display:none; margin-top:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#475569; margin-bottom:4px; font-weight:700;">
+              <span id="leftOrdersCountLabel">Danh sách đơn chưa giao</span>
+              <span>Bấm mã Order để xem bản vẽ ➔</span>
             </div>
-
-            <div class="pending-filter-row">
-              <select id="pendingCustomerFilter" class="select-box" style="flex:1; min-width:160px; margin-bottom:0; padding:7px 8px; font-size:12px;" onchange="renderPendingList()">
-                <option value="">-- Tất cả Khách --</option>
-              </select>
-              <select id="pendingDateTypeFilter" class="select-box" style="flex:1; min-width:160px; margin-bottom:0; padding:7px 8px; font-size:12px;" onchange="populatePendingDateOptions()">
-                <option value="shipDate">Ngày: Giao dự kiến</option>
-                <option value="orderDate">Ngày: Đặt (Khách)</option>
-                <option value="receivedDate">Ngày: Nhận (NTH)</option>
-              </select>
-              <select id="pendingDateValueFilter" class="select-box" style="flex:1; min-width:160px; margin-bottom:0; padding:7px 8px; font-size:12px;" onchange="renderPendingList()">
-                <option value="">-- Tất cả ngày --</option>
-              </select>
-              <button type="button" class="btn-mini" style="padding:7px 12px;" onclick="resetPendingFilters()">✖ Bỏ lọc</button>
-              <button type="button" class="btn-mini" style="padding:7px 12px;" onclick="loadPendingOrders(true)">🔄 Tải lại</button>
+            <div id="leftOrdersList" class="left-orders-list">
+              <div style="text-align:center; color:#64748b; font-size:12px; padding:12px;">Đang tải danh sách...</div>
             </div>
-
-            <div class="detail-table-wrap">
-              <table class="dash-table">
-                <thead>
-                  <tr>
-                    <th>Mã Order</th>
-                    <th>Khách</th>
-                    <th>Sheet / SKU</th>
-                    <th style="text-align:center;">SL</th>
-                    <th>Đặt</th>
-                    <th>Nhận</th>
-                    <th>Giao DK</th>
-                    <th>Tình trạng hạn</th>
-                    <th>Thiết kế / Công đoạn</th>
-                  </tr>
-                </thead>
-                <tbody id="pendingDetailBody">
-                  <tr><td colspan="9" style="text-align:center; color:#64748b; padding:16px;">Đang tải dữ liệu...</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div id="pendingFooterNote" style="font-size:11px; color:#64748b; margin-top:5px; text-align:right;"></div>
           </div>
 
           <div id="fastDupBox" class="fast-dup-box">
@@ -553,7 +562,7 @@
         </div>
       </div>
 
-      <div class="card history-card" style="flex:1;">
+      <div class="card history-card">
         <div class="history-header">
           <div class="history-title">🕒 Nhật ký quét (<span id="historyCount">0</span>)</div>
           <button class="btn-link-sm" style="color:#94a3b8;" onclick="clearHistory()">Xóa danh sách</button>
@@ -564,42 +573,82 @@
       </div>
     </div>
 
+    <!-- CỘT PHẢI: ĐIỀU HÀNH TỔNG THỂ (KPI + MA TRẬN KHÁCH) & BẢN VẼ THIẾT KẾ -->
     <div class="right-panel">
-      <div class="pdf-container">
-        <div id="pdfToolbar" class="pdf-toolbar">
-          <div class="zoom-controls">
-            <button class="btn-zoom" onclick="changeZoom(-25)">➖</button>
-            <span id="zoomLevelText" class="zoom-label">100%</span>
-            <button class="btn-zoom" onclick="changeZoom(25)">➕</button>
-            <button class="btn-zoom" onclick="resetZoom()" style="font-size:11px; padding:6px 8px;">Vừa khung</button>
-            <button id="btnToggleViewerMode" class="btn-mode-view" style="display:none;" onclick="toggleDriveViewerMode()">🔍 Nét cao (w3000)</button>
+      <div class="right-control-card">
+        <div class="right-top-bar">
+          <div style="font-family:'Montserrat',sans-serif; font-size:12.5px; font-weight:700; color:#1e293b;" id="rightPanelTitle">
+            📊 BẢNG ĐIỀU HÀNH TIẾN ĐỘ CHƯA GIAO
           </div>
-          <div class="toolbar-actions">
-            <a id="btnOpenFolder" href="#" target="_blank" class="btn-folder-link" style="display:none;">📂 Mở Folder</a>
-            <a id="btnToolbarFull" href="#" target="_blank" class="btn-tab">↗ Mở gốc</a>
+          <div class="right-mode-pills">
+            <button type="button" id="btnShowMatrixMode" class="btn-mode-pill active" onclick="setRightPanelMode('matrix')">📊 Tổng thể Khách</button>
+            <button type="button" id="btnShowDesignMode" class="btn-mode-pill" onclick="setRightPanelMode('design')">🖼️ Bản vẽ thiết kế</button>
           </div>
         </div>
 
-        <div id="multiFileBar" class="multi-file-bar">
-          <div class="multi-file-header">
-            <span id="multiFileCountText">📁 Thư mục có 0 file</span>
-            <div class="multi-file-nav">
-              <button id="btnPrevFile" class="btn-file-nav" onclick="switchFolderFile(-1)">◀ Trước</button>
-              <button id="btnNextFile" class="btn-file-nav" onclick="switchFolderFile(1)">Sau ▶</button>
+        <!-- PHẦN ĐIỀU HÀNH TỔNG THỂ BÊN PHẢI -->
+        <div id="rightMatrixSubPanel" style="display:flex; flex-direction:column; flex:1; min-height:0;">
+          <div id="pendingKpiGrid" class="kpi-grid"></div>
+
+          <div class="matrix-wrap">
+            <table class="dash-table" id="pendingMatrixTable">
+              <thead>
+                <tr>
+                  <th>Khách hàng</th>
+                  <th style="text-align:right;">⚠️ Quá hạn</th>
+                  <th style="text-align:right;">⚡ Gấp / Hôm nay</th>
+                  <th style="text-align:right;">🟢 Trong hạn</th>
+                  <th style="text-align:right;">⏳ Chờ TK</th>
+                  <th style="text-align:right;">Tổng đơn</th>
+                </tr>
+              </thead>
+              <tbody id="pendingMatrixBody">
+                <tr><td colspan="6" style="text-align:center; color:#64748b; padding:16px;">Đang tải bảng điều hành tổng thể...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="font-size:11px; color:#64748b; margin-top:6px;">
+            💡 Bấm vào tên <b>Khách hàng</b> hoặc bất kỳ con số nào trên bảng điều hành để lọc chi tiết ở cột bên trái.
+          </div>
+        </div>
+
+        <!-- PHẦN BẢN VẼ THIẾT KẾ BÊN PHẢI -->
+        <div id="designViewerSubPanel">
+          <div id="pdfToolbar" class="pdf-toolbar">
+            <div class="zoom-controls">
+              <button class="btn-zoom" onclick="changeZoom(-25)">➖</button>
+              <span id="zoomLevelText" class="zoom-label">100%</span>
+              <button class="btn-zoom" onclick="changeZoom(25)">➕</button>
+              <button class="btn-zoom" onclick="resetZoom()" style="font-size:11px; padding:6px 8px;">Vừa khung</button>
+              <button id="btnToggleViewerMode" class="btn-mode-view" style="display:none;" onclick="toggleDriveViewerMode()">🔍 Nét cao (w3000)</button>
+            </div>
+            <div class="toolbar-actions">
+              <a id="btnOpenFolder" href="#" target="_blank" class="btn-folder-link" style="display:none;">📂 Mở Folder</a>
+              <a id="btnToolbarFull" href="#" target="_blank" class="btn-tab">↗ Mở gốc</a>
             </div>
           </div>
-          <div id="multiFilePills" class="multi-file-pills"></div>
-        </div>
 
-        <div id="pdfEmptyState" class="pdf-empty">
-          <div style="font-size: 40px;">⚡</div>
-          <div>Bắn mã vạch hoặc chọn mã đơn ở tab <b>Chưa giao</b> — bản vẽ thiết kế sẽ hiển thị ngay tại đây.</div>
-        </div>
+          <div id="multiFileBar" class="multi-file-bar">
+            <div class="multi-file-header">
+              <span id="multiFileCountText">📁 Thư mục có 0 file</span>
+              <div class="multi-file-nav">
+                <button id="btnPrevFile" class="btn-file-nav" onclick="switchFolderFile(-1)">◀ Trước</button>
+                <button id="btnNextFile" class="btn-file-nav" onclick="switchFolderFile(1)">Sau ▶</button>
+              </div>
+            </div>
+            <div id="multiFilePills" class="multi-file-pills"></div>
+          </div>
 
-        <div id="pdfScrollWrapper" class="pdf-scroll-wrapper" style="display:none;">
-          <div id="pdfZoomStage" class="pdf-zoom-stage">
-            <iframe id="pdfFrame" class="pdf-frame" allow="autoplay"></iframe>
-            <img id="designImage" class="design-img-view" alt="Bản vẽ thiết kế">
+          <div id="pdfEmptyState" class="pdf-empty">
+            <div style="font-size: 38px;">⚡</div>
+            <div>Bấm vào một <b>Mã Order</b> ở cột bên trái hoặc bắn mã vạch để mở bản vẽ thiết kế.</div>
+          </div>
+
+          <div id="pdfScrollWrapper" class="pdf-scroll-wrapper" style="display:none;">
+            <div id="pdfZoomStage" class="pdf-zoom-stage">
+              <iframe id="pdfFrame" class="pdf-frame" allow="autoplay"></iframe>
+              <img id="designImage" class="design-img-view" alt="Bản vẽ thiết kế">
+            </div>
           </div>
         </div>
       </div>
@@ -644,7 +693,7 @@
       { name: "Trần Quang Đức", dept: "Kho/ĐG", defaultStage: "Đóng gói / Xuất kho" }
     ];
 
-    var activeTab = "design";
+    var activeTab = "pending";
     var currentProfile = null;
     var staffDirectory = [];
     var activeOrderCode = "";
@@ -685,7 +734,8 @@
 
     var stageOptionsEl = document.getElementById('stageOptionsBox');
     var activeStageSelectEl = document.getElementById('activeStageSelect');
-    var pendingBoxEl = document.getElementById('pendingModuleBox');
+    var filterPanelBoxEl = document.getElementById('filterPanelBox');
+    var leftOrdersSectionEl = document.getElementById('leftOrdersSection');
     var inputEl = document.getElementById('orderInput');
     var mainBtnEl = document.getElementById('mainActionBtn');
     var snapBtnEl = document.getElementById('snapBtn');
@@ -751,7 +801,7 @@
     ] : [];
 
     function isMobileDevice() {
-      return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 900;
+      return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 960;
     }
     function safeFocusInput() {
       if (isMobileDevice() || isCameraRunning) return;
@@ -767,6 +817,28 @@
       var pad = function(n) { return n < 10 ? '0' + n : n; };
       return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' '
         + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    }
+
+    function setRightPanelMode(mode) {
+      var btnM = document.getElementById('btnShowMatrixMode');
+      var btnD = document.getElementById('btnShowDesignMode');
+      var panelM = document.getElementById('rightMatrixSubPanel');
+      var panelD = document.getElementById('designViewerSubPanel');
+      var titleEl = document.getElementById('rightPanelTitle');
+
+      if (mode === 'design') {
+        btnM.classList.remove('active');
+        btnD.classList.add('active');
+        panelM.style.display = 'none';
+        panelD.style.display = 'flex';
+        titleEl.innerText = '🖼️ BẢN VẼ THIẾT KẾ' + (activeOrderCode ? (' — ĐƠN #' + activeOrderCode) : '');
+      } else {
+        btnD.classList.remove('active');
+        btnM.classList.add('active');
+        panelD.style.display = 'none';
+        panelM.style.display = 'flex';
+        titleEl.innerText = '📊 BẢNG ĐIỀU HÀNH TIẾN ĐỘ CHƯA GIAO';
+      }
     }
 
     function updateCacheSummaryText() {
@@ -816,14 +888,42 @@
       document.body.appendChild(s);
     }
 
-    /* --- DASHBOARD TIẾN ĐỘ CHƯA GIAO --- */
+    /* --- LỌC KHÁCH HÀNG & THỜI GIAN + ĐIỀU HÀNH --- */
     function isOverdue(status) { return String(status || '').indexOf('QUÁ HẠN') !== -1; }
     function isUrgent(status) { var s = String(status || ''); return s.indexOf('HẠN CUỐI') !== -1 || s.indexOf('HÔM NAY') !== -1; }
     function isWaitingDesign(stage) { return String(stage || '').indexOf('Chờ TK') !== -1; }
 
+    function parseDateSafe(dStr) {
+      if (!dStr) return null;
+      var s = String(dStr).trim();
+      var m1 = s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (m1) return new Date(Number(m1[3]), Number(m1[2]) - 1, Number(m1[1]));
+      var m2 = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (m2) return new Date(Number(m2[1]), Number(m2[2]) - 1, Number(m2[3]));
+      return null;
+    }
+
+    function matchTimeWindow(o, windowKey) {
+      if (!windowKey || windowKey === 'ALL') return true;
+      if (windowKey === 'OVERDUE') return isOverdue(o.status);
+      if (windowKey === 'TODAY') return isUrgent(o.status);
+
+      var targetDate = parseDateSafe(o.shipDate) || parseDateSafe(o.receivedDate) || parseDateSafe(o.orderDate);
+      if (!targetDate) return false;
+
+      var now = new Date();
+      var startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      var diffDays = (targetDate.getTime() - startToday) / 86400000;
+
+      if (windowKey === 'NEXT_3_DAYS') return diffDays >= -1 && diffDays <= 3;
+      if (windowKey === 'NEXT_7_DAYS') return diffDays >= -1 && diffDays <= 7;
+      return true;
+    }
+
     function resetPendingFilters() {
       activePendingUrgency = '';
       document.getElementById('pendingCustomerFilter').value = '';
+      document.getElementById('pendingTimeWindowFilter').value = 'ALL';
       document.getElementById('pendingDateValueFilter').value = '';
       inputEl.value = '';
       renderPendingList();
@@ -832,17 +932,18 @@
     function filterFromMatrix(customer, urgency) {
       document.getElementById('pendingCustomerFilter').value = customer;
       activePendingUrgency = urgency;
+      setRightPanelMode('matrix');
       renderPendingList();
     }
 
     function loadPendingOrders(forceRefresh) {
-      var bodyEl = document.getElementById('pendingDetailBody');
+      var listEl = document.getElementById('leftOrdersList');
       if (!forceRefresh && pendingOrdersCache.length > 0) {
         populatePendingFilters();
         renderPendingList();
         return;
       }
-      bodyEl.innerHTML = '<tr><td colspan="9" style="text-align:center; color:#475569; padding:16px;">⏳ Đang tải dữ liệu đơn chưa giao...</td></tr>';
+      listEl.innerHTML = '<div style="text-align:center; color:#475569; font-size:12px; padding:12px;">⏳ Đang tải danh sách đơn chưa giao...</div>';
 
       var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
       var cbName = 'nthPending_' + Date.now();
@@ -856,7 +957,7 @@
           populatePendingFilters();
           renderPendingList();
         } else {
-          bodyEl.innerHTML = '<tr><td colspan="9" style="text-align:center; color:#b91c1c; padding:14px;">⚠️ Không tải được danh sách đơn chưa giao.</td></tr>';
+          listEl.innerHTML = '<div style="text-align:center; color:#b91c1c; font-size:12px; padding:10px;">⚠️ Không tải được danh sách đơn chưa giao.</div>';
         }
       };
 
@@ -909,10 +1010,12 @@
     function renderPendingList() {
       var all = pendingOrdersCache || [];
       var custVal = document.getElementById('pendingCustomerFilter').value;
+      var timeWin = document.getElementById('pendingTimeWindowFilter').value;
       var dateType = document.getElementById('pendingDateTypeFilter').value;
       var dateVal = document.getElementById('pendingDateValueFilter').value;
       var kw = (inputEl.value || '').trim().toUpperCase();
 
+      // 1. KPI & Ma trận Khách hàng bên phải
       var kTotal = all.length, kOver = 0, kUrg = 0, kWait = 0, kDoneTK = 0;
       var byCust = {};
       all.forEach(function(o) {
@@ -931,7 +1034,7 @@
         '<div class="kpi-card danger' + (activePendingUrgency === 'OVER' ? ' active' : '') + '" onclick="activePendingUrgency=\'OVER\';renderPendingList()"><div class="kpi-label">⚠️ Quá hạn</div><div class="kpi-num">' + kOver.toLocaleString('vi-VN') + '</div></div>' +
         '<div class="kpi-card warn' + (activePendingUrgency === 'URG' ? ' active' : '') + '" onclick="activePendingUrgency=\'URG\';renderPendingList()"><div class="kpi-label">⚡ Gấp / Hôm nay</div><div class="kpi-num">' + kUrg.toLocaleString('vi-VN') + '</div></div>' +
         '<div class="kpi-card' + (activePendingUrgency === 'WAIT' ? ' active' : '') + '" onclick="activePendingUrgency=\'WAIT\';renderPendingList()"><div class="kpi-label">⏳ Chờ Thiết kế</div><div class="kpi-num">' + kWait.toLocaleString('vi-VN') + '</div></div>' +
-        '<div class="kpi-card ok' + (activePendingUrgency === 'DONE_TK' ? ' active' : '') + '" onclick="activePendingUrgency=\'DONE_TK\';renderPendingList()"><div class="kpi-label">🟢 Đã TK / Đang SX</div><div class="kpi-num">' + kDoneTK.toLocaleString('vi-VN') + '</div></div>';
+        '<div class="kpi-card ok' + (activePendingUrgency === 'DONE_TK' ? ' active' : '') + '" onclick="activePendingUrgency=\'DONE_TK\';renderPendingList()"><div class="kpi-label">🟢 Đã TK / SX</div><div class="kpi-num">' + kDoneTK.toLocaleString('vi-VN') + '</div></div>';
 
       var custKeys = Object.keys(byCust).sort(function(a, b) { return byCust[b].total - byCust[a].total; });
       var mHtml = '';
@@ -950,8 +1053,10 @@
       });
       document.getElementById('pendingMatrixBody').innerHTML = mHtml || '<tr><td colspan="6" style="text-align:center;color:#64748b;">Không có dữ liệu</td></tr>';
 
+      // 2. Danh sách chi tiết bên trái
       var filtered = all.filter(function(o) {
         if (custVal && o.customer !== custVal) return false;
+        if (!matchTimeWindow(o, timeWin)) return false;
         if (dateVal && o[dateType] !== dateVal) return false;
         if (activePendingUrgency === 'OVER' && !isOverdue(o.status)) return false;
         if (activePendingUrgency === 'URG' && !isUrgent(o.status)) return false;
@@ -965,36 +1070,40 @@
         return true;
       });
 
-      var bodyEl = document.getElementById('pendingDetailBody');
+      document.getElementById('leftOrdersCountLabel').innerText = 'Chi tiết: ' + filtered.length.toLocaleString('vi-VN') + ' đơn';
+      var listEl = document.getElementById('leftOrdersList');
       if (filtered.length === 0) {
-        bodyEl.innerHTML = '<tr><td colspan="9" style="text-align:center; color:#64748b; padding:16px;">Không có đơn hàng phù hợp bộ lọc.</td></tr>';
-        document.getElementById('pendingFooterNote').innerText = '0 đơn hàng';
+        listEl.innerHTML = '<div style="text-align:center; color:#64748b; font-size:12px; padding:12px;">Không có đơn phù hợp bộ lọc.</div>';
         return;
       }
 
-      var rowsHtml = '';
-      filtered.slice(0, 300).forEach(function(o) {
+      var html = '';
+      filtered.slice(0, 150).forEach(function(o) {
         var pillCls = isOverdue(o.status) ? 'pill-overdue' : (isUrgent(o.status) ? 'pill-urgent' : 'pill-ontime');
         var stageCls = isWaitingDesign(o.currentStage) ? 'pill-wait' : 'pill-ontime';
-        rowsHtml += '<tr>';
-        rowsHtml += '<td><button type="button" class="pending-code-btn" onclick="selectPendingOrder(\'' + escapeHtml(o.code) + '\')">#' + escapeHtml(o.code) + '</button></td>';
-        rowsHtml += '<td><b>' + escapeHtml(o.customer) + '</b></td>';
-        rowsHtml += '<td>' + escapeHtml(o.sheetName ? (o.sheetName + (o.sku ? ' / ' + o.sku : '')) : (o.sku || '—')) + '</td>';
-        rowsHtml += '<td style="text-align:center;">' + escapeHtml(o.qty || '1') + '</td>';
-        rowsHtml += '<td>' + escapeHtml(o.orderDate || '—') + '</td>';
-        rowsHtml += '<td>' + escapeHtml(o.receivedDate || '—') + '</td>';
-        rowsHtml += '<td><b>' + escapeHtml(o.shipDate || '—') + '</b></td>';
-        rowsHtml += '<td><span class="pill-status ' + pillCls + '">' + escapeHtml(o.status || 'CHƯA GIAO') + '</span></td>';
-        rowsHtml += '<td><span class="pill-status ' + stageCls + '">' + escapeHtml(o.currentStage) + '</span></td>';
-        rowsHtml += '</tr>';
+        html += '<div class="left-order-card" onclick="selectPendingOrder(\'' + escapeHtml(o.code) + '\')">';
+        html += '<div class="left-order-top">';
+        html += '<span class="left-order-code">#' + escapeHtml(o.code) + '</span>';
+        html += '<span style="font-weight:700; color:#0f172a;">' + escapeHtml(o.customer) + (o.qty ? ' • SL:' + escapeHtml(o.qty) : '') + '</span>';
+        html += '</div>';
+        html += '<div class="left-order-dates">Đặt: <b>' + escapeHtml(o.orderDate || '—') + '</b> • Nhận: <b>' + escapeHtml(o.receivedDate || '—') + '</b> • Giao: <b>' + escapeHtml(o.shipDate || '—') + '</b></div>';
+        html += '<div class="left-order-bottom">';
+        html += '<span class="pill-status ' + stageCls + '">' + escapeHtml(o.currentStage) + '</span>';
+        html += '<span class="pill-status ' + pillCls + '">' + escapeHtml(o.status || 'CHƯA GIAO') + '</span>';
+        html += '</div>';
+        if (o.sku || o.sheetName) {
+          html += '<div style="font-size:10.5px; color:#64748b; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml((o.sheetName ? o.sheetName + ' • ' : '') + (o.sku || '')) + '</div>';
+        }
+        html += '</div>';
       });
-      bodyEl.innerHTML = rowsHtml;
-      document.getElementById('pendingFooterNote').innerText =
-        'Đang hiển thị ' + Math.min(filtered.length, 300) + ' / ' + filtered.length + ' đơn hàng phù hợp.';
+      if (filtered.length > 150) {
+        html += '<div style="text-align:center; font-size:11px; color:#64748b; padding:4px;">Hiển thị 150/' + filtered.length + ' đơn. Nhập từ khóa để lọc thêm.</div>';
+      }
+      listEl.innerHTML = html;
     }
 
     function selectPendingOrder(orderCode) {
-      switchAppTab('design');
+      setRightPanelMode('design');
       inputEl.value = orderCode;
       runDesignLookup(orderCode);
       checkOrderStageProgress(orderCode);
@@ -1013,8 +1122,8 @@
       tPending.className = 'mod-tab-btn';
       fastToastEl.style.display = 'none';
       fastDupBoxEl.style.display = 'none';
-      pendingBoxEl.style.display = 'none';
-      document.body.classList.remove('dashboard-mode');
+      filterPanelBoxEl.style.display = 'none';
+      leftOrdersSectionEl.style.display = 'none';
 
       if (tab === 'stage') {
         tStage.className = 'mod-tab-btn active-stage';
@@ -1024,7 +1133,6 @@
           return;
         }
         loginGateEl.style.display = 'none'; mainScanAreaEl.style.display = 'block';
-        document.body.classList.add('hide-design-mobile');
         stageOptionsEl.style.display = 'block'; signoffBoxEl.style.display = 'none';
         resultEl.style.display = 'none'; trackerBoxEl.style.display = 'none'; liveBadge.style.display = 'block';
 
@@ -1034,11 +1142,11 @@
       } else if (tab === 'pending') {
         tPending.className = 'mod-tab-btn active-pending';
         if (isCameraRunning) stopCamera();
-        document.body.classList.add('dashboard-mode');
         loginGateEl.style.display = 'none'; mainScanAreaEl.style.display = 'block';
-        document.body.classList.remove('hide-design-mobile');
-        stageOptionsEl.style.display = 'none'; pendingBoxEl.style.display = 'block'; liveBadge.style.display = 'none';
-        signoffBoxEl.style.display = 'none'; resultEl.style.display = 'none'; trackerBoxEl.style.display = 'none';
+        stageOptionsEl.style.display = 'none';
+        filterPanelBoxEl.style.display = 'block';
+        leftOrdersSectionEl.style.display = 'block';
+        liveBadge.style.display = 'none';
 
         inputEl.className = 'input-box mode-pending'; inputEl.placeholder = 'Lọc nhanh theo mã Order, Khách, SKU...';
         mainBtnEl.className = 'btn btn-pending-go'; mainBtnEl.innerHTML = '🔎 Lọc';
@@ -1046,7 +1154,6 @@
       } else {
         tDesign.className = 'mod-tab-btn active-design';
         loginGateEl.style.display = 'none'; mainScanAreaEl.style.display = 'block';
-        document.body.classList.remove('hide-design-mobile');
         stageOptionsEl.style.display = 'none'; liveBadge.style.display = 'none';
 
         inputEl.className = 'input-box'; inputEl.placeholder = 'Bắn mã Order để kiểm tra thiết kế...';
@@ -1288,7 +1395,7 @@
       if (isCameraRunning) stopCamera();
       currentProfile = null; pendingSignoffAfterLogin = false;
       try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
-      closeChangePassBox(); userBadgeEl.style.display = 'none'; switchAppTab('design');
+      closeChangePassBox(); userBadgeEl.style.display = 'none'; switchAppTab('pending');
     }
 
     function openChangePassBox() {
@@ -1559,6 +1666,7 @@
       playBeep(true); if (navigator.vibrate) navigator.vibrate(80); flashCameraGreen();
       if (isCameraRunning) stopCamera();
       fastToastEl.style.display = 'none'; fastDupBoxEl.style.display = 'none';
+      setRightPanelMode('design');
       runDesignLookup(cleanCode);
       checkOrderStageProgress(cleanCode);
     }
@@ -1790,6 +1898,7 @@
       activeOrderCode = orderCode; signoffBoxEl.style.display = 'block';
       signoffLabelEl.innerText = 'Đơn: #' + orderCode; signoffFbEl.style.display = 'none';
       btnCompleteEl.disabled = false; btnCompleteEl.classList.remove('done'); refreshSignoffButtonState();
+      document.getElementById('rightPanelTitle').innerText = '🖼️ BẢN VẼ THIẾT KẾ — ĐƠN #' + orderCode;
     }
 
     function displayOrder(orderCode, specs, pdfUrl, hasLink, folderFiles, isFolder, origUrl) {
@@ -1960,7 +2069,8 @@
     function clearHistory() { historyItems = []; try { localStorage.removeItem(HISTORY_STORAGE_KEY); } catch (e) {} renderHistory(); }
     function previewFromHistory(idx) {
       var item = historyItems[idx]; if (!item) return;
-      if (activeTab !== 'design') switchAppTab('design');
+      if (activeTab === 'pending') switchAppTab('design');
+      setRightPanelMode('design');
       runDesignLookup(item.code); checkOrderStageProgress(item.code);
     }
 
@@ -1986,7 +2096,8 @@
       try { var savedAuth = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); if (savedAuth && savedAuth.worker && savedAuth.stage) { currentProfile = savedAuth; applyLoggedInUI(); } } catch (e) {}
       try { var savedH = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || '[]'); if (Array.isArray(savedH)) { historyItems = savedH; renderHistory(); } } catch (e) {}
 
-      switchAppTab('design');
+      switchAppTab('pending');
+      setRightPanelMode('matrix');
       preloadRecentOrders(false);
       preloadAllOrderProgress(false);
       fetchStaffList(false);
