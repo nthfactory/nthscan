@@ -47,18 +47,28 @@
     .mod-tab-btn {
       flex: 1; padding: 9px 6px; border: none; border-radius: 6px;
       font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700;
-      cursor: pointer; background: #e2e8f0; color: #334155; transition: all 0.15s; line-height: 1.25;
+      cursor: pointer; background: #e2e8f0; color: #334155; transition: all 0.14s ease; line-height: 1.25;
     }
     .mod-tab-btn.btn-pending-row {
-      width: 100%; padding: 7px 6px; font-size: 10.5px;
-      background: #ede9fe; border: 1.5px solid #8b5cf6; color: #5b21b6;
+      width: 100%; padding: 8px 8px; font-size: 11px; letter-spacing: 0.2px;
+      background: #fef3c7; border: 1.5px solid #d97706; color: #92400e;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.65);
     }
     .mod-tab-btn.btn-pending-row:hover {
-      background: #ddd6fe; border-color: #7c3aed;
+      background: #fde68a; border-color: #b45309; color: #78350f;
     }
-    .mod-tab-btn.active-design { background: #2563eb; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
-    .mod-tab-btn.active-stage { background: #059669; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
-    .mod-tab-btn.active-pending { background: #7c3aed; color: #fff; border: 1.5px solid #6d28d9; box-shadow: 0 1px 3px rgba(109, 40, 217, 0.25); }
+    .mod-tab-btn.active-design {
+      background: #2563eb; color: #fff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+    }
+    .mod-tab-btn.active-stage {
+      background: #059669; color: #fff;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35);
+    }
+    .mod-tab-btn.active-pending {
+      background: #ea580c; color: #fff; border: 1.5px solid #9a3412;
+      box-shadow: 0 3px 8px rgba(234, 88, 12, 0.42);
+    }
 
     /* Cổng đăng nhập */
     .login-gate-box {
