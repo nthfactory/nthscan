@@ -2280,35 +2280,85 @@
     function toggleCamera() { isCameraRunning ? stopCamera() : startCamera(); }
     function startCamera() {
       if (typeof Html5Qrcode === "undefined") { alert('Thư viện quét camera chưa tải được.'); return; }
-      var overlay = document.getElementById('cameraOverlay'); overlay.style.display = 'block';
-      isFlashOn = false; flashBtnEl.style.display = 'none';
+      var overlay = document.getElementById('cameraOverlay');
+      overlay.style.display = 'block';
+      isFlashOn = false;
+      flashBtnEl.style.display = 'none';
+      flashBtnEl.classList.remove('active');
+      flashBtnEl.innerText = '🔦 Đèn';
+
+      if (isMobileDevice()) {
+        document.body.classList.add('mobile-cam-active');
+        try { overlay.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+      }
+
       if (!html5QrCode) {
         var qrOpts = { useBarCodeDetectorIfSupported: true, verbose: false };
         if (SUPPORTED_FORMATS.length > 0) qrOpts.formatsToSupport = SUPPORTED_FORMATS;
         html5QrCode = new Html5Qrcode("cameraView", qrOpts);
       }
-      var config = { fps: 25, qrbox: function(w, h) { return { width: Math.max(180, Math.floor(w * 0.86)), height: Math.max(90, Math.floor(h * 0.45)) }; }, videoConstraints: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } } };
-      html5QrCode.start({ facingMode: "environment" }, config, function(decodedText) { processIncomingCode(decodedText); }, function() {}).then(function() {
-        isCameraRunning = true; document.getElementById('cameraToggleBtn').innerText = '✖ Tắt Cam';
+
+      var config = {
+        fps: 25,
+        qrbox: function(w, h) {
+          return { width: Math.max(180, Math.floor(w * 0.86)), height: Math.max(90, Math.floor(h * 0.45)) };
+        },
+        videoConstraints: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } }
+      };
+
+      html5QrCode.start(
+        { facingMode: "environment" },
+        config,
+        function(decodedText) { processIncomingCode(decodedText); },
+        function() {}
+      ).then(function() {
+        isCameraRunning = true;
+        document.getElementById('cameraToggleBtn').innerText = '✖ Tắt Cam';
         try {
-          var caps = html5QrCode.getRunningTrackCapabilities(); var adv = [];
+          var caps = html5QrCode.getRunningTrackCapabilities();
+          var adv = [];
           if (caps && caps.focusMode && caps.focusMode.indexOf('continuous') !== -1) adv.push({ focusMode: 'continuous' });
           if (adv.length) html5QrCode.applyVideoConstraints({ advanced: adv }).catch(function() {});
           if (caps && caps.torch) flashBtnEl.style.display = 'inline-flex';
         } catch (e) {}
-      }).catch(function(err) { stopCamera(); alert('Không mở được Camera (' + err + ').'); });
+      }).catch(function(err) {
+        stopCamera();
+        alert('Không mở được Camera (' + err + ').');
+      });
     }
+
     function toggleFlash() {
-      if (!html5QrCode || !isCameraRunning) return; isFlashOn = !isFlashOn;
+      if (!html5QrCode || !isCameraRunning) return;
+      isFlashOn = !isFlashOn;
       html5QrCode.applyVideoConstraints({ advanced: [{ torch: isFlashOn }] }).then(function() {
-        flashBtnEl.classList.toggle('active', isFlashOn); flashBtnEl.innerText = isFlashOn ? '💡 Tắt đèn' : '🔦 Bật đèn';
-      }).catch(function() { isFlashOn = false; });
+        flashBtnEl.classList.toggle('active', isFlashOn);
+        flashBtnEl.innerText = isFlashOn ? '💡 Tắt đèn' : '🔦 Bật đèn';
+      }).catch(function() {
+        isFlashOn = false;
+        flashBtnEl.classList.remove('active');
+        flashBtnEl.innerText = '🔦 Đèn';
+      });
     }
+
     function stopCamera() {
-      var overlay = document.getElementById('cameraOverlay'); isFlashOn = false; flashBtnEl.style.display = 'none';
+      var overlay = document.getElementById('cameraOverlay');
+      isFlashOn = false;
+      flashBtnEl.style.display = 'none';
+      flashBtnEl.classList.remove('active');
+      flashBtnEl.innerText = '🔦 Đèn';
+      document.body.classList.remove('mobile-cam-active');
+
       if (html5QrCode && isCameraRunning) {
-        html5QrCode.stop().catch(function() {}).finally(function() { isCameraRunning = false; overlay.style.display = 'none'; document.getElementById('cameraToggleBtn').innerText = '📷 Quét mã'; });
-      } else { overlay.style.display = 'none'; isCameraRunning = false; document.getElementById('cameraToggleBtn').innerText = '📷 Quét mã'; }
+        html5QrCode.stop().catch(function() {}).finally(function() {
+          isCameraRunning = false;
+          overlay.style.display = 'none';
+          document.getElementById('cameraToggleBtn').innerText = '📷 Quét mã';
+        });
+      } else {
+        overlay.style.display = 'none';
+        isCameraRunning = false;
+        document.getElementById('cameraToggleBtn').innerText = '📷 Quét mã';
+      }
     }
     function triggerNativeCamera() { if (isCameraRunning) stopCamera(); var fi = document.getElementById('nativeCameraInput'); fi.value = ''; fi.click(); }
     function handleNativePhoto(e) {
