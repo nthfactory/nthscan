@@ -136,13 +136,31 @@
     .filter-grid-3 { display: grid; grid-template-columns: 1fr 1fr auto; gap: 5px; align-items: center; margin-bottom: 6px; }
 
     /* Camera */
-    #cameraOverlay { display: none; margin-bottom: 8px; border: 3px solid #059669; border-radius: 8px; overflow: hidden; background: #000; position: relative; }
-    #cameraView { width: 100%; min-height: 200px; }
-    .cam-live-badge { position: absolute; top: 8px; left: 8px; z-index: 10; background: rgba(5, 150, 105, 0.92); color: #fff; font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 5px; }
-    .cam-flash-effect { position: absolute; inset: 0; background: rgba(74, 222, 128, 0.35); pointer-events: none; opacity: 0; transition: opacity 0.2s; z-index: 9; }
-    .scan-hint { color: #fef08a; font-size: 11px; text-align: center; padding: 5px; background: #1e293b; font-weight: 700; }
-    .cam-controls { display: flex; gap: 6px; padding: 6px; background: #0f172a; }
+    #cameraOverlay {
+      display: none; flex-direction: column;
+      margin-bottom: 8px; border: 3px solid #059669; border-radius: 8px;
+      overflow: hidden; background: #000; position: relative;
+    }
+    .cam-controls {
+      order: -1; display: flex; gap: 6px; padding: 6px;
+      background: #0f172a; position: relative; z-index: 25;
+      border-bottom: 1px solid #334155;
+    }
     .cam-controls .btn { flex: 1; padding: 8px; font-size: 11.5px; }
+    #cameraView { width: 100%; min-height: 200px; position: relative; z-index: 1; }
+    .cam-live-badge {
+      position: absolute; top: 50px; left: 8px; z-index: 10;
+      background: rgba(5, 150, 105, 0.92); color: #fff;
+      font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 5px;
+    }
+    .cam-flash-effect {
+      position: absolute; inset: 0; background: rgba(74, 222, 128, 0.35);
+      pointer-events: none; opacity: 0; transition: opacity 0.2s; z-index: 9;
+    }
+    .scan-hint {
+      color: #fef08a; font-size: 11px; text-align: center;
+      padding: 5px; background: #1e293b; font-weight: 700;
+    }
 
     /* Ô nhập mã & Nút thao tác */
     .input-box { width: 100%; padding: 9px 10px; font-size: 13.5px; border: 2px solid #2563eb; border-radius: 8px; outline: none; font-weight: 700; margin-bottom: 8px; }
