@@ -14,7 +14,7 @@
     html, body { width: 100%; max-width: 100%; overflow-x: hidden; background-color: #f1f5f9; color: #0f172a; }
     body { padding: 10px; }
 
-    /* BỐ CỤC NGANG: 1/4 BÊN TRÁI (ĐIỀU KHIỂN, QUÉT, LỌC) | 3/4 BÊN PHẢI (1/3 TỔNG THỂ + 2/3 CHI TIẾT) */
+    /* BỐ CỤC NGANG: 1/4 BÊN TRÁI | 3/4 BÊN PHẢI */
     .main-layout {
       display: flex; gap: 12px; align-items: stretch;
       width: 100%; min-height: calc(100vh - 20px);
@@ -37,19 +37,25 @@
 
     .card { background: #fff; border-radius: 10px; padding: 11px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); border: 1px solid #cbd5e1; width: 100%; }
 
-    /* Thanh 3 Phân hệ */
-    .module-tabs {
-      display: flex; gap: 4px; background: #f1f5f9; padding: 4px; border-radius: 8px;
+    /* THANH PHÂN HỆ 2 HÀNG: HÀNG 1 (TRA CỨU + XONG CÔNG ĐOẠN) | HÀNG 2 (CHƯA GIAO RIÊNG) */
+    .module-tabs-wrap {
+      display: flex; flex-direction: column; gap: 5px;
+      background: #f1f5f9; padding: 5px; border-radius: 8px;
       border: 1px solid #cbd5e1; margin-bottom: 8px;
     }
+    .module-tabs-row { display: flex; gap: 5px; }
     .mod-tab-btn {
-      flex: 1; padding: 8px 4px; border: none; border-radius: 6px;
-      font-family: 'Montserrat', sans-serif; font-size: 10.5px; font-weight: 700;
-      cursor: pointer; background: transparent; color: #475569; transition: all 0.15s; line-height: 1.25;
+      flex: 1; padding: 9px 6px; border: none; border-radius: 6px;
+      font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700;
+      cursor: pointer; background: #e2e8f0; color: #334155; transition: all 0.15s; line-height: 1.25;
+    }
+    .mod-tab-btn.btn-pending-row {
+      width: 100%; padding: 7px 6px; font-size: 10.5px;
+      background: #fff; border: 1px dashed #94a3b8; color: #475569;
     }
     .mod-tab-btn.active-design { background: #2563eb; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
     .mod-tab-btn.active-stage { background: #059669; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
-    .mod-tab-btn.active-pending { background: #7c3aed; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+    .mod-tab-btn.active-pending { background: #7c3aed; color: #fff; border: 1px solid #6d28d9; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
 
     /* Cổng đăng nhập */
     .login-gate-box {
@@ -104,9 +110,9 @@
     }
     .btn-link-sm { background: none; border: none; color: #2563eb; font-weight: 700; cursor: pointer; font-size: 11px; }
 
-    /* BẢNG LỌC KHÁCH HÀNG & THỜI GIAN BÊN TRÁI */
+    /* BẢNG LỌC KHÁCH HÀNG & THỜI GIAN BÊN TRÁI (CHỈ HIỆN Ở TAB CHƯA GIAO) */
     .filter-panel-box {
-      display: none; background: #f8fafc; border: 1.5px solid #c4b5fd;
+      display: none; background: #faf5ff; border: 1.5px solid #c4b5fd;
       border-radius: 8px; padding: 8px; margin-bottom: 8px;
     }
     .filter-panel-title {
@@ -114,7 +120,7 @@
       color: #5b21b6; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;
     }
     .filter-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 5px; }
-    .filter-grid-3 { display: grid; grid-template-columns: 1fr 1fr auto; gap: 5px; align-items: center; }
+    .filter-grid-3 { display: grid; grid-template-columns: 1fr 1fr auto; gap: 5px; align-items: center; margin-bottom: 6px; }
 
     /* Camera */
     #cameraOverlay { display: none; margin-bottom: 8px; border: 3px solid #059669; border-radius: 8px; overflow: hidden; background: #000; position: relative; }
@@ -128,13 +134,11 @@
     /* Ô nhập mã & Nút thao tác */
     .input-box { width: 100%; padding: 9px 10px; font-size: 13.5px; border: 2px solid #2563eb; border-radius: 8px; outline: none; font-weight: 700; margin-bottom: 8px; }
     .input-box.mode-stage { border-color: #059669; background: #f0fdf4; color: #064e3b; }
-    .input-box.mode-pending { border-color: #7c3aed; background: #faf5ff; color: #4c1d95; font-size: 12.5px; }
 
     .btn-group { display: flex; gap: 5px; width: 100%; }
     .btn { padding: 9px 6px; font-family: 'Montserrat', sans-serif; font-size: 11.5px; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
     .btn-primary { flex: 1; background: #2563eb; color: #fff; }
     .btn-stage-go { flex: 1; background: #059669; color: #fff; }
-    .btn-pending-go { flex: 1; background: #7c3aed; color: #fff; }
     .btn-camera { flex: 1.2; background: #0f766e; color: #fff; }
     .btn-snap { flex: 0.75; background: #e2e8f0; color: #1e293b; border: 1px solid #cbd5e1; }
     .btn-danger { background: #dc2626; color: #fff; }
@@ -227,16 +231,10 @@
       padding-bottom: 7px; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0;
       flex-wrap: wrap; flex-shrink: 0;
     }
-    .right-mode-pills { display: flex; gap: 6px; }
-    .btn-mode-pill {
-      padding: 6px 11px; border-radius: 7px; border: 1px solid #cbd5e1;
-      background: #f8fafc; color: #334155; font-size: 11.5px; font-weight: 700; cursor: pointer;
-    }
-    .btn-mode-pill.active { background: #1e293b; color: #fff; border-color: #1e293b; }
 
     /* 1/3 TRÊN TỔNG THỂ | 2/3 DƯỚI CÂY SKU/SHEET x NGÀY + TỔNG CỘNG */
     #rightMatrixSubPanel {
-      display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden;
+      display: none; flex-direction: column; flex: 1; min-height: 0; overflow: hidden;
     }
     .top-overview-zone {
       flex: 0 0 32%; min-height: 155px; max-height: 35%;
@@ -331,7 +329,7 @@
 
     /* KHUNG BẢN VẼ GỌN GÀNG BÊN PHẢI */
     #designViewerSubPanel {
-      display: none; flex: 1; flex-direction: column;
+      display: flex; flex: 1; flex-direction: column;
       min-height: 0; max-height: 100%; overflow: hidden;
     }
     .pdf-toolbar { display: none; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 6px; flex-wrap: wrap; flex-shrink: 0; }
@@ -426,10 +424,13 @@
       </div>
 
       <div class="card scan-card">
-        <div class="module-tabs">
-          <button id="tabPendingBtn" class="mod-tab-btn active-pending" onclick="switchAppTab('pending')">📋 CHƯA GIAO</button>
-          <button id="tabDesignBtn" class="mod-tab-btn" onclick="switchAppTab('design')">🔍 TRA CỨU</button>
-          <button id="tabStageBtn" class="mod-tab-btn" onclick="switchAppTab('stage')">✅ XONG CÔNG ĐOẠN</button>
+        <!-- TÁCH RIÊNG HÀNG 1 (TRA CỨU + XONG CÔNG ĐOẠN) | HÀNG 2 (BÁO CÁO CHƯA GIAO) -->
+        <div class="module-tabs-wrap">
+          <div class="module-tabs-row">
+            <button id="tabDesignBtn" class="mod-tab-btn active-design" onclick="switchAppTab('design')">🔍 TRA CỨU</button>
+            <button id="tabStageBtn" class="mod-tab-btn" onclick="switchAppTab('stage')">✅ XONG CÔNG ĐOẠN</button>
+          </div>
+          <button id="tabPendingBtn" class="mod-tab-btn btn-pending-row" onclick="switchAppTab('pending')">📋 BÁO CÁO CHƯA GIAO (Tách riêng)</button>
         </div>
 
         <div id="userBadgeBar" class="user-badge-bar">
@@ -493,7 +494,7 @@
           <div id="loginErrorBox" class="msg-box msg-err"></div>
           <div style="display:flex; gap:6px;">
             <button id="loginBtn" class="btn btn-stage-go" style="flex:1; padding:9px;" onclick="verifyAndLogin()">🔓 Đăng nhập</button>
-            <button class="btn btn-snap" style="flex:0.5; padding:9px;" onclick="switchAppTab('pending')">Quay lại</button>
+            <button class="btn btn-snap" style="flex:0.5; padding:9px;" onclick="switchAppTab('design')">Quay lại</button>
           </div>
         </div>
 
@@ -520,9 +521,10 @@
             <button id="syncBtn" class="btn-link-sm" onclick="manualRefreshAll()">🔄 Làm mới</button>
           </div>
 
+          <!-- BỘ LỌC RIÊNG CHO BÁO CÁO CHƯA GIAO (TÁCH BIỆT VỚI Ô QUÉT MÃ QR) -->
           <div id="filterPanelBox" class="filter-panel-box">
             <div class="filter-panel-title">
-              <span>🎛️ Lọc Khách hàng & Thời gian</span>
+              <span>🎛️ Lọc Báo cáo Chưa giao</span>
               <button type="button" class="btn-link-sm" onclick="resetPendingFilters()">✖ Xóa lọc</button>
             </div>
 
@@ -550,6 +552,8 @@
               </select>
               <button type="button" class="btn-mini" style="padding:6px 7px;" onclick="loadPendingOrders(true)">🔄</button>
             </div>
+
+            <input type="text" id="pendingSearchInput" class="text-input" style="margin-bottom:0; padding:6px 8px; font-size:11.5px; border-color:#a78bfa;" placeholder="🔎 Lọc từ khóa trong bảng Chưa giao..." oninput="renderPendingView()">
           </div>
 
           <div id="cameraOverlay">
@@ -563,12 +567,15 @@
             </div>
           </div>
 
-          <input type="text" id="orderInput" class="input-box" placeholder="Tìm mã Order, SKU, Khách hoặc bắn mã..." autocomplete="off">
+          <!-- Ô QUÉT / TRA CỨU MÃ QR (KHÔNG BAO GIỜ LỌC NHẦM BẢNG CHƯA GIAO) -->
+          <div id="scanControlsBlock">
+            <input type="text" id="orderInput" class="input-box" placeholder="Bắn mã Order để kiểm tra thiết kế..." autocomplete="off">
 
-          <div class="btn-group">
-            <button id="mainActionBtn" class="btn btn-primary" onclick="handleMainAction()">🔍 Tra cứu</button>
-            <button id="cameraToggleBtn" class="btn btn-camera" onclick="toggleCamera()">📷 Quét mã</button>
-            <button id="snapBtn" class="btn btn-snap" onclick="triggerNativeCamera()">🖼️ Ảnh</button>
+            <div class="btn-group">
+              <button id="mainActionBtn" class="btn btn-primary" onclick="handleMainAction()">🔍 Tra cứu</button>
+              <button id="cameraToggleBtn" class="btn btn-camera" onclick="toggleCamera()">📷 Quét mã</button>
+              <button id="snapBtn" class="btn btn-snap" onclick="triggerNativeCamera()">🖼️ Ảnh</button>
+            </div>
           </div>
 
           <input type="file" id="nativeCameraInput" accept="image/*" style="display:none;" onchange="handleNativePhoto(event)">
@@ -635,16 +642,12 @@
       </div>
     </div>
 
-    <!-- 3/4 BÊN PHẢI -->
+    <!-- 3/4 BÊN PHẢI (TỰ ĐỘNG THEO TAB BÊN TRÁI — KHÔNG CÒN 2 NÚT NGƯỢC LOGIC Ở GÓC PHẢI) -->
     <div class="right-panel">
       <div class="right-control-card">
         <div class="right-top-bar">
           <div style="font-family:'Montserrat',sans-serif; font-size:12.5px; font-weight:700; color:#1e293b;" id="rightPanelTitle">
-            📊 BẢNG TỔNG CHI TIẾT TIẾN ĐỘ CHƯA GIAO
-          </div>
-          <div class="right-mode-pills">
-            <button type="button" id="btnShowMatrixMode" class="btn-mode-pill active" onclick="setRightPanelMode('matrix')">📊 Bảng tổng chi tiết</button>
-            <button type="button" id="btnShowDesignMode" class="btn-mode-pill" onclick="setRightPanelMode('design')">🖼️ Bản vẽ thiết kế</button>
+            🖼️ BẢN VẼ THIẾT KẾ
           </div>
         </div>
 
@@ -722,7 +725,7 @@
 
           <div id="pdfEmptyState" class="pdf-empty">
             <div style="font-size: 36px;">⚡</div>
-            <div>Bấm vào một <b>Mã Order</b> ở bảng chi tiết hoặc bắn mã vạch để mở bản vẽ thiết kế.</div>
+            <div>Bắn mã vạch / QR hoặc nhập mã Order để mở bản vẽ thiết kế.</div>
           </div>
 
           <div id="pdfScrollWrapper" class="pdf-scroll-wrapper" style="display:none;">
@@ -747,6 +750,7 @@
     var SYNC_QUEUE_KEY = "nth_all_queue_v4";
     var PRELOAD_STORAGE_KEY = "nth_scan_preload_tracuu_v1";
     var PROGRESS_PRELOAD_KEY = "nth_progress_preload_cache_v2";
+    var PENDING_CACHE_KEY = "nth_pending_orders_cache_v1";
 
     var PRODUCTION_STAGES = [
       { key: "Thiết kế", icon: "🎨" },
@@ -775,7 +779,7 @@
       { name: "Trần Quang Đức", dept: "Kho/ĐG", defaultStage: "Đóng gói / Xuất kho" }
     ];
 
-    var activeTab = "pending";
+    var activeTab = "design";
     var drillMode = "sku_tree";
     var expandedCustomers = {};
     var allExpanded = true;
@@ -814,6 +818,7 @@
 
     var loginGateEl = document.getElementById('loginGateBox');
     var mainScanAreaEl = document.getElementById('mainScanArea');
+    var scanControlsBlockEl = document.getElementById('scanControlsBlock');
     var userBadgeEl = document.getElementById('userBadgeBar');
     var workerSelectEl = document.getElementById('workerSelect');
     var passwordInputEl = document.getElementById('passwordInput');
@@ -825,6 +830,7 @@
     var activeStageSelectEl = document.getElementById('activeStageSelect');
     var filterPanelBoxEl = document.getElementById('filterPanelBox');
     var inputEl = document.getElementById('orderInput');
+    var pendingSearchInputEl = document.getElementById('pendingSearchInput');
     var mainBtnEl = document.getElementById('mainActionBtn');
     var snapBtnEl = document.getElementById('snapBtn');
     var flashBtnEl = document.getElementById('flashBtn');
@@ -892,7 +898,7 @@
       return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 960;
     }
     function safeFocusInput() {
-      if (isMobileDevice() || isCameraRunning) return;
+      if (isMobileDevice() || isCameraRunning || activeTab === 'pending') return;
       try { inputEl.focus(); } catch (e) {}
     }
     function escapeHtml(str) {
@@ -911,15 +917,11 @@
     }
 
     function setRightPanelMode(mode) {
-      var btnM = document.getElementById('btnShowMatrixMode');
-      var btnD = document.getElementById('btnShowDesignMode');
       var panelM = document.getElementById('rightMatrixSubPanel');
       var panelD = document.getElementById('designViewerSubPanel');
       var titleEl = document.getElementById('rightPanelTitle');
 
       if (mode === 'design') {
-        btnM.classList.remove('active');
-        btnD.classList.add('active');
         panelM.style.display = 'none';
         panelD.style.display = 'flex';
         titleEl.innerText = '🖼️ BẢN VẼ THIẾT KẾ' + (activeOrderCode ? (' — ĐƠN #' + activeOrderCode) : '');
@@ -934,8 +936,6 @@
           }
         }
       } else {
-        btnD.classList.remove('active');
-        btnM.classList.add('active');
         panelD.style.display = 'none';
         panelM.style.display = 'flex';
         titleEl.innerText = '📊 BẢNG TỔNG CHI TIẾT TIẾN ĐỘ CHƯA GIAO';
@@ -966,6 +966,15 @@
       try {
         var parsed = JSON.parse(localStorage.getItem(PROGRESS_PRELOAD_KEY) || 'null');
         if (parsed && parsed.map) progressPreloadCount = indexPreloadedProgressMap(parsed.map);
+      } catch (e) {}
+    })();
+
+    (function restorePendingCache() {
+      try {
+        var parsedP = JSON.parse(localStorage.getItem(PENDING_CACHE_KEY) || 'null');
+        if (parsedP && Array.isArray(parsedP.orders)) {
+          pendingOrdersCache = parsedP.orders;
+        }
       } catch (e) {}
     })();
 
@@ -1040,7 +1049,7 @@
       document.getElementById('pendingCustomerFilter').value = '';
       document.getElementById('pendingTimeWindowFilter').value = 'ALL';
       document.getElementById('pendingDateValueFilter').value = '';
-      inputEl.value = '';
+      pendingSearchInputEl.value = '';
       renderPendingView();
     }
 
@@ -1094,12 +1103,13 @@
 
     function loadPendingOrders(forceRefresh) {
       var bodyEl = document.getElementById('drillTableBody');
-      if (!forceRefresh && pendingOrdersCache.length > 0) {
+      if (pendingOrdersCache.length > 0) {
         populatePendingFilters();
         renderPendingView();
-        return;
+        if (!forceRefresh) return;
+      } else {
+        bodyEl.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#475569; padding:14px;">⏳ Đang tải danh sách đơn chưa giao...</td></tr>';
       }
-      bodyEl.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#475569; padding:14px;">⏳ Đang tải danh sách đơn chưa giao...</td></tr>';
 
       var cleanUrl = GAS_STAGE_URL.replace(/\/u\/\d+\//, '/');
       var cbName = 'nthPending_' + Date.now();
@@ -1110,9 +1120,12 @@
         if (s.parentNode) s.parentNode.removeChild(s);
         if (res && res.success && Array.isArray(res.orders)) {
           pendingOrdersCache = res.orders;
+          try {
+            localStorage.setItem(PENDING_CACHE_KEY, JSON.stringify({ orders: res.orders, ts: Date.now() }));
+          } catch (e) {}
           populatePendingFilters();
           renderPendingView();
-        } else {
+        } else if (pendingOrdersCache.length === 0) {
           bodyEl.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#b91c1c; padding:12px;">⚠️ Không tải được danh sách đơn chưa giao.</td></tr>';
         }
       };
@@ -1169,7 +1182,8 @@
       var timeWin = document.getElementById('pendingTimeWindowFilter').value;
       var dateType = document.getElementById('pendingDateTypeFilter').value;
       var dateVal = document.getElementById('pendingDateValueFilter').value;
-      var kw = (inputEl.value || '').trim().toUpperCase();
+      // Dùng ô lọc RIÊNG của tab Chưa giao — KHÔNG dính với mã QR đã quét
+      var kw = (pendingSearchInputEl.value || '').trim().toUpperCase();
 
       var kTotal = all.length, kOver = 0, kUrg = 0, kWait = 0, kDoneTK = 0;
       var byCust = {};
@@ -1384,8 +1398,13 @@
     }
 
     function selectPendingOrder(orderCode) {
+      activeTab = 'design';
+      document.getElementById('tabDesignBtn').className = 'mod-tab-btn active-design';
+      document.getElementById('tabStageBtn').className = 'mod-tab-btn';
+      document.getElementById('tabPendingBtn').className = 'mod-tab-btn btn-pending-row';
+      filterPanelBoxEl.style.display = 'none';
+      scanControlsBlockEl.style.display = 'block';
       setRightPanelMode('design');
-      inputEl.value = orderCode;
       runDesignLookup(orderCode);
       checkOrderStageProgress(orderCode, false);
     }
@@ -1400,10 +1419,11 @@
 
       tDesign.className = 'mod-tab-btn';
       tStage.className = 'mod-tab-btn';
-      tPending.className = 'mod-tab-btn';
+      tPending.className = 'mod-tab-btn btn-pending-row';
       fastToastEl.style.display = 'none';
       fastDupBoxEl.style.display = 'none';
       filterPanelBoxEl.style.display = 'none';
+      scanControlsBlockEl.style.display = 'block';
       document.body.classList.remove('mobile-design-focus');
 
       if (tab === 'stage') {
@@ -1420,16 +1440,16 @@
         inputEl.className = 'input-box mode-stage'; inputEl.placeholder = '⚡ Bắn mã liên tiếp để ghi nhận / PASS...';
         mainBtnEl.className = 'btn btn-stage-go'; mainBtnEl.innerHTML = '✅ Ghi nhận / PASS';
         document.getElementById('scanHintText').innerText = '⚡ Camera mở liên tục — tự động cảnh báo trùng 0 giây';
+        setRightPanelMode('design');
       } else if (tab === 'pending') {
-        tPending.className = 'mod-tab-btn active-pending';
+        tPending.className = 'mod-tab-btn btn-pending-row active-pending';
         if (isCameraRunning) stopCamera();
         loginGateEl.style.display = 'none'; mainScanAreaEl.style.display = 'block';
         stageOptionsEl.style.display = 'none';
         filterPanelBoxEl.style.display = 'block';
+        scanControlsBlockEl.style.display = 'none';
         liveBadge.style.display = 'none';
 
-        inputEl.className = 'input-box mode-pending'; inputEl.placeholder = 'Lọc nhanh theo mã Order, SKU, Khách...';
-        mainBtnEl.className = 'btn btn-pending-go'; mainBtnEl.innerHTML = '🔎 Lọc';
         setRightPanelMode('matrix');
         loadPendingOrders(false);
       } else {
@@ -1440,6 +1460,7 @@
         inputEl.className = 'input-box'; inputEl.placeholder = 'Bắn mã Order để kiểm tra thiết kế...';
         mainBtnEl.className = 'btn btn-primary'; mainBtnEl.innerHTML = '🔍 Tra cứu';
         document.getElementById('scanHintText').innerText = 'Đưa mã vạch / QR vào khung sáng';
+        setRightPanelMode('design');
       }
       refreshSignoffButtonState(); safeFocusInput();
     }
@@ -1676,7 +1697,7 @@
       if (isCameraRunning) stopCamera();
       currentProfile = null; pendingSignoffAfterLogin = false;
       try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
-      closeChangePassBox(); userBadgeEl.style.display = 'none'; switchAppTab('pending');
+      closeChangePassBox(); userBadgeEl.style.display = 'none'; switchAppTab('design');
     }
 
     function openChangePassBox() {
@@ -1835,7 +1856,7 @@
         trackerPillEl.className = 'tracker-status-pill has-data';
         trackerPillEl.innerText = '✅ Hiện tại: ' + latestCached;
         renderStageProgressSteps(cachedLogs, latestCached, orderCode);
-        if (!forceServer) return; // Có sẵn trong cache thì hiển thị ngay, không chờ gọi server
+        if (!forceServer) return;
       } else {
         trackerPillEl.className = 'tracker-status-pill';
         trackerPillEl.innerText = '⏳ Đang đối soát...';
@@ -1940,11 +1961,6 @@
         return;
       }
 
-      if (activeTab === 'pending') {
-        selectPendingOrder(cleanCode);
-        return;
-      }
-
       playBeep(true); if (navigator.vibrate) navigator.vibrate(80); flashCameraGreen();
       if (isCameraRunning) stopCamera();
       fastToastEl.style.display = 'none'; fastDupBoxEl.style.display = 'none';
@@ -1955,17 +1971,9 @@
 
     function handleMainAction() {
       var val = inputEl.value.trim();
-      if (activeTab === 'pending') {
-        renderPendingView();
-        return;
-      }
       if (!val) { safeFocusInput(); return; }
       processIncomingCode(val);
     }
-
-    inputEl.addEventListener('input', function() {
-      if (activeTab === 'pending') renderPendingView();
-    });
 
     function confirmStageComplete() {
       if (!activeOrderCode || !currentProfile) return;
@@ -2362,7 +2370,12 @@
     function clearHistory() { historyItems = []; try { localStorage.removeItem(HISTORY_STORAGE_KEY); } catch (e) {} renderHistory(); }
     function previewFromHistory(idx) {
       var item = historyItems[idx]; if (!item) return;
-      if (activeTab === 'pending') switchAppTab('design');
+      activeTab = 'design';
+      document.getElementById('tabDesignBtn').className = 'mod-tab-btn active-design';
+      document.getElementById('tabStageBtn').className = 'mod-tab-btn';
+      document.getElementById('tabPendingBtn').className = 'mod-tab-btn btn-pending-row';
+      filterPanelBoxEl.style.display = 'none';
+      scanControlsBlockEl.style.display = 'block';
       setRightPanelMode('design');
       runDesignLookup(item.code); checkOrderStageProgress(item.code, false);
     }
@@ -2389,12 +2402,19 @@
       try { var savedAuth = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); if (savedAuth && savedAuth.worker && savedAuth.stage) { currentProfile = savedAuth; applyLoggedInUI(); } } catch (e) {}
       try { var savedH = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || '[]'); if (Array.isArray(savedH)) { historyItems = savedH; renderHistory(); } } catch (e) {}
 
-      switchAppTab('pending');
-      setRightPanelMode('matrix');
+      // Mặc định mở thẳng TRA CỨU để tập trung quét/xem thiết kế
+      switchAppTab('design');
       preloadRecentOrders(false);
       preloadAllOrderProgress(false);
       fetchStaffList(false);
       if (syncQueue.length > 0) flushSyncQueue(false);
+
+      // Ngầm làm mới danh sách Chưa giao nếu chưa có cache
+      setTimeout(function() {
+        if (pendingOrdersCache.length === 0) {
+          loadPendingOrders(false);
+        }
+      }, 1500);
     })();
   </script>
 </body>
